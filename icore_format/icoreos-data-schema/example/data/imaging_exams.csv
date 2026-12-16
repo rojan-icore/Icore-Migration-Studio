@@ -1,0 +1,2 @@
+source_id,patient_source_id,location_source_id,exam_date,imaging_system,template,description
+EX-1,P1002,1,2026-12-01T15:40:00,dexis,2 BW,Bitewings

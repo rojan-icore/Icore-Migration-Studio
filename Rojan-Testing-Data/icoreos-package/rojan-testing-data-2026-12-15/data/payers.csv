@@ -1,0 +1,5 @@
+source_id,name,edi_payer_id,payer_type,phone,claim_submission_address,website,timely_filing_days,paper_only
+1,Bluebonnet Dental PPO,BBD01,dental,5125550190,"PO Box 1001, Austin, TX 78701",,,
+2,Lone Star Dental Mutual,LSD02,dental,5125550191,"PO Box 2002, Dallas, TX 75201",,,
+3,Pecan Valley Indemnity,PVI03,dental,5125550192,"PO Box 3003, San Antonio, TX 78205",,,
+4,Texas Kids Dental Medicaid (Synthetic),TKM04,dental,5125550193,"PO Box 4004, Austin, TX 78701",,,

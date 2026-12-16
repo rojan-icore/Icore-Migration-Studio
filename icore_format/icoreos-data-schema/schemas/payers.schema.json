@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:payers.schema.json",
+  "title": "payers.csv",
+  "description": "Insurance carriers. Required if insurance_plans.csv or insurance_policies.csv is present. Target table: payers. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/payers.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "name",
+    "edi_payer_id",
+    "payer_type",
+    "phone",
+    "claim_submission_address",
+    "website",
+    "timely_filing_days",
+    "paper_only"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Carrier ID in the source system. → payers.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "name": {
+      "type": "string",
+      "description": "→ payers.name",
+      "maxLength": 128,
+      "x-type": "string"
+    },
+    "edi_payer_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Electronic payer ID (e.g. `CDCA1`). Needed for e-claims. → payers.edi_payer_id",
+          "maxLength": 20,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Electronic payer ID (e.g. `CDCA1`). Needed for e-claims. → payers.edi_payer_id"
+    },
+    "payer_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `dental`. → payers.payer_type",
+          "enum": [
+            "dental",
+            "medical"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `dental`. → payers.payer_type"
+    },
+    "phone": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ payers.phone",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ payers.phone"
+    },
+    "claim_submission_address": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Paper-claims mailing address, one line. → payers.claim_submission_address",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Paper-claims mailing address, one line. → payers.claim_submission_address"
+    },
+    "website": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ payers.website",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ payers.website"
+    },
+    "timely_filing_days": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ payers.timely_filing_days",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ payers.timely_filing_days"
+    },
+    "paper_only": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ payers.paper_only",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ payers.paper_only"
+    }
+  },
+  "required": [
+    "source_id",
+    "name"
+  ],
+  "additionalProperties": false
+}

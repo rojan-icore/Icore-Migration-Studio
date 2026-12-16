@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:operatories.schema.json",
+  "title": "operatories.csv",
+  "description": "Chairs / rooms that appointments are booked into. Target table: operatories. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/operatories.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "location_source_id",
+    "name",
+    "abbreviation",
+    "assigned_provider_source_id",
+    "sort_order",
+    "active"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "assigned_provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ operatories.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "location_source_id": {
+      "type": "string",
+      "description": "Office the chair is in. → operatories.location_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "locations.source_id",
+      "x-type": "ref"
+    },
+    "name": {
+      "type": "string",
+      "description": "→ operatories.name",
+      "maxLength": 64,
+      "x-type": "string"
+    },
+    "abbreviation": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ operatories.abbreviation",
+          "maxLength": 8,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ operatories.abbreviation"
+    },
+    "assigned_provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default provider for the chair. → operatories.assigned_provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default provider for the chair. → operatories.assigned_provider_id"
+    },
+    "sort_order": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Left-to-right position on the schedule. → operatories.sort_order",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Left-to-right position on the schedule. → operatories.sort_order"
+    },
+    "active": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `true`. → operatories.active",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `true`. → operatories.active"
+    }
+  },
+  "required": [
+    "source_id",
+    "location_source_id",
+    "name"
+  ],
+  "additionalProperties": false
+}

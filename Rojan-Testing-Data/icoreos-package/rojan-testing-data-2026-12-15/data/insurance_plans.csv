@@ -1,0 +1,6 @@
+source_id,payer_source_id,name,plan_type,group_number,employer_name,fee_schedule_name,annual_max,ortho_max,deductible,family_deductible,coinsurance_preventive,coinsurance_basic,coinsurance_major,benefit_renewal_month,note
+1,1,Acme Logistics - Bluebonnet Dental PPO,ppo,G1001,Acme Logistics,Bluebonnet PPO,1500.00,,50.00,,100,80,50,1,
+2,1,Hill Country Schools - Bluebonnet Dental PPO,ppo,G2002,Hill Country Schools,Bluebonnet PPO,2000.00,,50.00,,100,80,50,1,
+3,2,Riverbend Hospital - Lone Star Dental Mutual,ppo,G3003,Riverbend Hospital,,1500.00,,75.00,,100,80,50,1,
+4,3,Self-employed (individual) - Pecan Valley Indemnity,indemnity,IND-44,Self-employed (individual),,1000.00,,100.00,,100,80,50,1,
+5,4,Texas Kids Medicaid - Texas Kids Dental Medicaid (Synthetic),medicaid,MCD,Texas Kids Medicaid,Medicaid,,,,,100,100,100,1,

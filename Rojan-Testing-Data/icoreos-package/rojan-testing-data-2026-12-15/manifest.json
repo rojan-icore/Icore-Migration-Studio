@@ -1,0 +1,142 @@
+{
+  "spec_version": "1.0.0",
+  "package_id": "rojan-testing-data-2026-12-15",
+  "practice": {
+    "name": "Rojan Testing Data"
+  },
+  "source": {
+    "system": "eaglesoft",
+    "version": "synthetic",
+    "imaging_system": "other"
+  },
+  "extracted_at": "2026-12-15T18:00:00-06:00",
+  "cutover_date": "2026-12-15",
+  "ledger_mode": "full_history",
+  "files": [
+    {
+      "name": "locations.csv",
+      "rows": 1,
+      "sha256": "f1529ccc18d48abcc36076f63b0543224d693f98a1410030529b214c4b454b03"
+    },
+    {
+      "name": "providers.csv",
+      "rows": 5,
+      "sha256": "d4a39c98484ee48d58bd99fddc00fb03b0dff1021c2c384aaaf8657fa9f9d5e7"
+    },
+    {
+      "name": "operatories.csv",
+      "rows": 4,
+      "sha256": "a4fa111eab1acba36efda95dc1a997014889f548972c113b86cc8c914dc63622"
+    },
+    {
+      "name": "patients.csv",
+      "rows": 101,
+      "sha256": "02f34b3ca1a9c74e3923797c862b925b52bd3f03d8b8a5957de90dd9d569a916"
+    },
+    {
+      "name": "patient_guardians.csv",
+      "rows": 6,
+      "sha256": "56f353628057ca5b7d1a22b00da2fcc67d79cf954f1e0105bb26e1672fbc4bc2"
+    },
+    {
+      "name": "payers.csv",
+      "rows": 4,
+      "sha256": "272ec285709f0f58c24c32a296afb17ce668637a8bab6ee746abb96ac7d17967"
+    },
+    {
+      "name": "insurance_plans.csv",
+      "rows": 5,
+      "sha256": "e99ffd3d06b5caf638907da5aae78f8d14fed382daf21a410f1c949673e91b7f"
+    },
+    {
+      "name": "insurance_policies.csv",
+      "rows": 65,
+      "sha256": "53e0db8db67cb263494579b487f2dfdf84cb255a0d6c7fba77647bd5b9842997"
+    },
+    {
+      "name": "fee_schedules.csv",
+      "rows": 89,
+      "sha256": "7686636635747d793b391ec8bb76f2f2a9f5c397ca30580201b59bdefd8b4b88"
+    },
+    {
+      "name": "appointments.csv",
+      "rows": 553,
+      "sha256": "232546ed38fea38f3a825bbe9d4f643dafebe8dc98da6e73adeb49f059e8cf23"
+    },
+    {
+      "name": "procedures.csv",
+      "rows": 1144,
+      "sha256": "5fafe6c937229c707fb6d363d4396ee07744cd99583db6bf7ea81701df39bbd6"
+    },
+    {
+      "name": "claims.csv",
+      "rows": 288,
+      "sha256": "5f8bb013e50546ce1ec94543e89de6723f363fd18f21ca7d5a1c840aa920be1c"
+    },
+    {
+      "name": "claim_procedures.csv",
+      "rows": 699,
+      "sha256": "16a8ba402a75cd44bb2eee7e1f953fca3d3dc5817e15229116f524a0095538d5"
+    },
+    {
+      "name": "ledger_transactions.csv",
+      "rows": 1859,
+      "sha256": "0b0b06978db910dd03269d1034c3a46ba01612a9a6cd9d8d3851b15ce7f91d78"
+    },
+    {
+      "name": "tooth_conditions.csv",
+      "rows": 13,
+      "sha256": "a7a86a840f082416fb9c27cea2969f05ae97fc6028207cb7f6ecc2b6f797d430"
+    },
+    {
+      "name": "perio_measurements.csv",
+      "rows": 336,
+      "sha256": "3ba5290b78e0f4bfa24ecaa40b9d82d5b7f6dc176739232d4205d9816e77bf2d"
+    },
+    {
+      "name": "perio_tooth_findings.csv",
+      "rows": 8,
+      "sha256": "15467849e055a21e2a2f61bc84a1eb7b5742272a81f6c66f288ba5efcfc5963b"
+    },
+    {
+      "name": "clinical_notes.csv",
+      "rows": 152,
+      "sha256": "2716d2b599646e7c18920c47cae625c60d169a300618035f3d0dcef13964d1e7"
+    },
+    {
+      "name": "patient_notes.csv",
+      "rows": 5,
+      "sha256": "348f6aa7dd5c053afa2e4b965f25446f03f63ee6c67b5a14fc9c957e6e740662"
+    },
+    {
+      "name": "medical_alerts.csv",
+      "rows": 23,
+      "sha256": "d772eddb68414f982bea44964c2df96c8306efd43d7b3d00d7f8671fd92149c4"
+    },
+    {
+      "name": "recalls.csv",
+      "rows": 196,
+      "sha256": "9ee8ca938771f32ba489d431b4466c7c712403b6009ace7b276f3bb157c86b14"
+    },
+    {
+      "name": "documents.csv",
+      "rows": 5,
+      "sha256": "9ed741a3e2b4b4bedf057f2f4024722881fdb0bc8e190dcbf890a686978c956c"
+    },
+    {
+      "name": "imaging_exams.csv",
+      "rows": 3,
+      "sha256": "4b42c40fd4e0afb144c2d6100bb0be34a81a541722866b2b5f9d05939b9b1de3"
+    },
+    {
+      "name": "imaging_images.csv",
+      "rows": 4,
+      "sha256": "d25cd8ff1f1cdd31159c80c8e21f06fe18f4996fc6202945de45b75762f72f2b"
+    }
+  ],
+  "notes": "Synthetic test data. No real patients.",
+  "attachments": {
+    "file_count": 9,
+    "total_bytes": 252
+  }
+}

@@ -1,0 +1,7 @@
+guardian_source_id,dependent_source_id,access_type,is_emergency_contact
+1001,1003,full,true
+1002,1003,full,true
+1001,1004,full,true
+1002,1004,full,true
+2001,1010,full,true
+1026,1025,full,true

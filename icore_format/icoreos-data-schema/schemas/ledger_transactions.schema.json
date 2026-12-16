@@ -1,0 +1,394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:ledger_transactions.schema.json",
+  "title": "ledger_transactions.csv",
+  "description": "The patient ledger: charges, payments, adjustments, write-offs. For a balance-forward conversion, one `charge` (or `credit`) per guarantor with `is_opening_balance` = `true` is enough. Target table: patient_transactions. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/ledger_transactions.csv",
+  "x-required-file": true,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "kind",
+    "amount",
+    "posted_date",
+    "service_date",
+    "procedure_source_id",
+    "claim_source_id",
+    "claim_procedure_source_id",
+    "appointment_source_id",
+    "provider_source_id",
+    "location_source_id",
+    "payment_method",
+    "insurance_payment_rank",
+    "writeoff_reason",
+    "reference",
+    "payment_group_id",
+    "tooth",
+    "description",
+    "note",
+    "is_opening_balance"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "procedure_source_id",
+      "references": "procedures.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "claim_source_id",
+      "references": "claims.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "claim_procedure_source_id",
+      "references": "claim_procedures.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "appointment_source_id",
+      "references": "appointments.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ patient_transactions.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "Patient the line belongs to. → patient_transactions.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "kind": {
+      "type": "string",
+      "description": "→ patient_transactions.kind",
+      "enum": [
+        "charge",
+        "patient_payment",
+        "insurance_payment",
+        "adjustment_production",
+        "adjustment_collection",
+        "writeoff",
+        "refund",
+        "credit",
+        "transfer",
+        "deposit",
+        "unearned"
+      ],
+      "x-type": "enum"
+    },
+    "amount": {
+      "type": "string",
+      "description": "SIGNED: `+` = patient owes more (charges), `−` = owes less (payments, write-offs, credits). → patient_transactions.amount",
+      "pattern": "^-?\\d+(\\.\\d{1,2})?$",
+      "x-type": "money"
+    },
+    "posted_date": {
+      "type": "string",
+      "description": "Day it was entered/posted. → patient_transactions.posted_at",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "x-type": "date"
+    },
+    "service_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Production day for charges. → patient_transactions.production_day",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Production day for charges. → patient_transactions.production_day"
+    },
+    "procedure_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "For a charge: the completed procedure. → patient_transactions.treatment_plan_item_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "procedures.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "For a charge: the completed procedure. → patient_transactions.treatment_plan_item_id"
+    },
+    "claim_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "For an insurance payment / write-off. → patient_transactions.claim_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "claims.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "For an insurance payment / write-off. → patient_transactions.claim_id"
+    },
+    "claim_procedure_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_transactions.claim_procedure_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "claim_procedures.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_transactions.claim_procedure_id"
+    },
+    "appointment_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_transactions.appointment_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "appointments.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_transactions.appointment_id"
+    },
+    "provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Provider credited with the production/collection. → patient_transactions.provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Provider credited with the production/collection. → patient_transactions.provider_id"
+    },
+    "location_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_transactions.location_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "locations.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_transactions.location_id"
+    },
+    "payment_method": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Expected for payments and refunds. → patient_transactions.payment_method",
+          "enum": [
+            "cash",
+            "check",
+            "card",
+            "ach",
+            "eft",
+            "insurance",
+            "credit",
+            "other",
+            "carecredit",
+            "hfd",
+            "klarna",
+            "affirm",
+            "cherry",
+            "clerri",
+            "vyne_trellis",
+            "sunbit"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Expected for payments and refunds. → patient_transactions.payment_method"
+    },
+    "insurance_payment_rank": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "For insurance payments. → patient_transactions.insurance_payment_rank",
+          "enum": [
+            "primary",
+            "secondary"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "For insurance payments. → patient_transactions.insurance_payment_rank"
+    },
+    "writeoff_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "For write-offs. → patient_transactions.writeoff_reason",
+          "enum": [
+            "ppo_contractual",
+            "courtesy",
+            "bad_debt",
+            "denial",
+            "financing_fee",
+            "short_pay",
+            "plan_non_billable",
+            "benefit_max_met",
+            "late_filing"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "For write-offs. → patient_transactions.writeoff_reason"
+    },
+    "reference": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Check number, card last 4, EFT trace. → patient_transactions.reference",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Check number, card last 4, EFT trace. → patient_transactions.reference"
+    },
+    "payment_group_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Same value on every line split from one payment / one insurance check. → patient_transactions.payment_group_key",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Same value on every line split from one payment / one insurance check. → patient_transactions.payment_group_key"
+    },
+    "tooth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_transactions.tooth_number",
+          "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])$",
+          "x-type": "tooth"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_transactions.tooth_number"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Text shown on the ledger/statement. → patient_transactions.description_override",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Text shown on the ledger/statement. → patient_transactions.description_override"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_transactions.note",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_transactions.note"
+    },
+    "is_opening_balance": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "`true` for a balance-forward line created for the conversion. → patient_transactions.pre_conversion",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "`true` for a balance-forward line created for the conversion. → patient_transactions.pre_conversion"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "kind",
+    "amount",
+    "posted_date"
+  ],
+  "additionalProperties": false
+}

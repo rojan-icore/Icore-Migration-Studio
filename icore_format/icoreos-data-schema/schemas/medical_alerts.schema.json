@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:medical_alerts.schema.json",
+  "title": "medical_alerts.csv",
+  "description": "Allergies, medications, medical conditions, premedication flags. Target table: patient_medical_alerts. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/medical_alerts.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "kind",
+    "value",
+    "severity",
+    "recorded_date",
+    "active",
+    "note"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ patient_medical_alerts.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ patient_medical_alerts.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "kind": {
+      "type": "string",
+      "description": "→ patient_medical_alerts.kind",
+      "enum": [
+        "allergy",
+        "medication",
+        "condition",
+        "precaution",
+        "premedication"
+      ],
+      "x-type": "enum"
+    },
+    "value": {
+      "type": "string",
+      "description": "e.g. `Penicillin`, `Lisinopril 10mg`, `Hypertension`. → patient_medical_alerts.value",
+      "maxLength": 255,
+      "x-type": "string"
+    },
+    "severity": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_medical_alerts.severity",
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "severe"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_medical_alerts.severity"
+    },
+    "recorded_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Blank = unknown. → patient_medical_alerts.recorded_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Blank = unknown. → patient_medical_alerts.recorded_at"
+    },
+    "active": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `true`. `false` = resolved / no longer taking. → patient_medical_alerts.cleared_at",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `true`. `false` = resolved / no longer taking. → patient_medical_alerts.cleared_at"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_medical_alerts.note",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_medical_alerts.note"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "kind",
+    "value"
+  ],
+  "additionalProperties": false
+}

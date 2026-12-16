@@ -1,0 +1,4 @@
+source_id,patient_source_id,kind,value,severity,recorded_date,active,note
+MA-1,P1001,allergy,Penicillin,high,2019-04-02,true,
+MA-2,P1000,medication,Lisinopril 10mg,,2025-06-01,true,
+MA-3,P1000,condition,Hypertension,moderate,,true,

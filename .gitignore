@@ -1,0 +1,14 @@
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+backend/.env
+.env
+.env.*
+!.env.example
+backend/.venv/
+backend/.cache/
+backend/*.egg-info/
+.pytest_cache/
+run/
+*-run/

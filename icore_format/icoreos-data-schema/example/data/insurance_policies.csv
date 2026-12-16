@@ -1,0 +1,4 @@
+source_id,patient_source_id,payer_source_id,plan_source_id,rank,member_id,group_number,group_name,status,plan_type,network_status,effective_date,termination_date,subscriber_relationship,subscriber_source_id,subscriber_first_name,subscriber_last_name,subscriber_dob,subscriber_gender,cob_type,annual_max,annual_max_used,deductible,deductible_met,ortho_max,ortho_max_used,coinsurance_preventive,coinsurance_basic,coinsurance_major,benefit_renewal_month,fee_schedule_name,assignment_of_benefits,release_info,plan_note
+POL-1,P1000,CAR-7,PLAN-55,primary,DD1001002,GRP-2201,,active,ppo,in_network,2022-01-01,,self,P1000,,,,,,,0,,0,,,,,,,,,,
+POL-2,P1001,CAR-7,PLAN-55,primary,DD1001002,GRP-2201,,active,ppo,in_network,2022-01-01,,spouse,P1000,,,,,,,146,,0,,,,,,,,,,
+POL-3,P1002,CAR-7,PLAN-55,primary,DD1001002,GRP-2201,,active,ppo,in_network,2022-01-01,,child,P1000,,,,,,,,,,,,,,,,,,,

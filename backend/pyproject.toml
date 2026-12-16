@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pms2icore"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["openai>=2.0", "jsonschema>=4.0"]
+
+[project.scripts]
+pms2icore = "pms2icore.cli:entry"
+
+[tool.setuptools.package-data]
+pms2icore = ["mapping_schema.json", "hints/*.md", "templates/*.json"]
+
+[tool.setuptools.packages.find]
+include = ["pms2icore*"]

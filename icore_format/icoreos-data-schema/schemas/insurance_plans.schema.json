@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:insurance_plans.schema.json",
+  "title": "insurance_plans.csv",
+  "description": "Employer/group plans (benefit templates). Many patients' policies share one plan. Target table: insurance_plans. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/insurance_plans.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "payer_source_id",
+    "name",
+    "plan_type",
+    "group_number",
+    "employer_name",
+    "fee_schedule_name",
+    "annual_max",
+    "ortho_max",
+    "deductible",
+    "family_deductible",
+    "coinsurance_preventive",
+    "coinsurance_basic",
+    "coinsurance_major",
+    "benefit_renewal_month",
+    "note"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "payer_source_id",
+      "references": "payers.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ insurance_plans.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "payer_source_id": {
+      "type": "string",
+      "description": "→ insurance_plans.payer_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "payers.source_id",
+      "x-type": "ref"
+    },
+    "name": {
+      "type": "string",
+      "description": "Plan name (often the employer). → insurance_plans.name",
+      "maxLength": 200,
+      "x-type": "string"
+    },
+    "plan_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `unknown`. → insurance_plans.plan_type",
+          "enum": [
+            "ppo",
+            "dhmo",
+            "epo",
+            "indemnity",
+            "discount",
+            "medicaid",
+            "medicare",
+            "tricare",
+            "self_pay",
+            "other",
+            "unknown"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `unknown`. → insurance_plans.plan_type"
+    },
+    "group_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_plans.group_number",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_plans.group_number"
+    },
+    "employer_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_plans.employer_name",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_plans.employer_name"
+    },
+    "fee_schedule_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Must match a `schedule_name` in fee_schedules.csv. → insurance_plans.fee_schedule_name",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Must match a `schedule_name` in fee_schedules.csv. → insurance_plans.fee_schedule_name"
+    },
+    "annual_max": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_plans.annual_max",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_plans.annual_max"
+    },
+    "ortho_max": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Lifetime. → insurance_plans.ortho_max",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Lifetime. → insurance_plans.ortho_max"
+    },
+    "deductible": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Individual. → insurance_plans.deductible",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Individual. → insurance_plans.deductible"
+    },
+    "family_deductible": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_plans.family_deductible",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_plans.family_deductible"
+    },
+    "coinsurance_preventive": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "% the plan pays. → insurance_plans.coinsurance_preventive",
+          "pattern": "^(100|[1-9]?\\d)$",
+          "x-type": "percent"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "% the plan pays. → insurance_plans.coinsurance_preventive"
+    },
+    "coinsurance_basic": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_plans.coinsurance_basic",
+          "pattern": "^(100|[1-9]?\\d)$",
+          "x-type": "percent"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_plans.coinsurance_basic"
+    },
+    "coinsurance_major": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_plans.coinsurance_major",
+          "pattern": "^(100|[1-9]?\\d)$",
+          "x-type": "percent"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_plans.coinsurance_major"
+    },
+    "benefit_renewal_month": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "1–12. 1 = calendar year. → insurance_plans.benefit_renewal_month",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "1–12. 1 = calendar year. → insurance_plans.benefit_renewal_month"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_plans.note",
+          "maxLength": 10000,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_plans.note"
+    }
+  },
+  "required": [
+    "source_id",
+    "payer_source_id",
+    "name"
+  ],
+  "additionalProperties": false
+}

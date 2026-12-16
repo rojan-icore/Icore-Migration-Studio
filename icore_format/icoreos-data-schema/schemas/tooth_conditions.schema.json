@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:tooth_conditions.schema.json",
+  "title": "tooth_conditions.csv",
+  "description": "Odontogram: existing restorations, missing teeth, watches, etc. (separate from procedures). Target table: tooth_conditions. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/tooth_conditions.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "tooth",
+    "condition",
+    "custom_label",
+    "surfaces",
+    "material",
+    "provenance",
+    "charted_date",
+    "provider_source_id",
+    "note"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ tooth_conditions.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ tooth_conditions.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "tooth": {
+      "type": "string",
+      "description": "→ tooth_conditions.tooth_number",
+      "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])$",
+      "x-type": "tooth"
+    },
+    "condition": {
+      "type": "string",
+      "description": "→ tooth_conditions.condition",
+      "enum": [
+        "healthy",
+        "caries",
+        "restored",
+        "veneer",
+        "crown",
+        "buildup",
+        "bridge",
+        "implant",
+        "missing",
+        "extracted",
+        "root_canal",
+        "sealant",
+        "watch",
+        "impacted",
+        "unerupted",
+        "space_maintainer",
+        "fractured",
+        "fused",
+        "pontic",
+        "abfraction",
+        "referred",
+        "peg_lateral",
+        "custom"
+      ],
+      "x-type": "enum"
+    },
+    "custom_label": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Required when `condition` = `custom`. → tooth_conditions.custom_label",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Required when `condition` = `custom`. → tooth_conditions.custom_label"
+    },
+    "surfaces": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `whole`. → tooth_conditions.surfaces",
+          "pattern": "^(whole|mesial|occlusal|distal|buccal|facial|lingual|incisal)(\\|(whole|mesial|occlusal|distal|buccal|facial|lingual|incisal))*$",
+          "x-type": "enum_list"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `whole`. → tooth_conditions.surfaces"
+    },
+    "material": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ tooth_conditions.material",
+          "enum": [
+            "gold",
+            "silver",
+            "white"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ tooth_conditions.material"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `existing`. → tooth_conditions.provenance",
+          "enum": [
+            "existing",
+            "completed",
+            "planned"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `existing`. → tooth_conditions.provenance"
+    },
+    "charted_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ tooth_conditions.charted_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ tooth_conditions.charted_at"
+    },
+    "provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ tooth_conditions.updated_by_provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ tooth_conditions.updated_by_provider_id"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ tooth_conditions.note",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ tooth_conditions.note"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "tooth",
+    "condition"
+  ],
+  "additionalProperties": false
+}

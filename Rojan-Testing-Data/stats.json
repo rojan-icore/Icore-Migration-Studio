@@ -1,0 +1,13 @@
+{
+  "patients": 100,
+  "non_patients": 1,
+  "appointments": 543,
+  "blocks": 10,
+  "procedures_completed": 1128,
+  "procedures_planned": 16,
+  "claims_primary": 286,
+  "claims_secondary": 2,
+  "ledger_lines": 1859,
+  "ledger_total": 5464.12,
+  "clinical_notes": 152
+}

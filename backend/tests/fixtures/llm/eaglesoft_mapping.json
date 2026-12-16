@@ -1,0 +1,2351 @@
+{
+  "schema_fingerprint": "e0f7f682beb9c36e4c68e738a78626992697c6983a78bc5f90a2df7d1e14610d",
+  "source_system": "eaglesoft",
+  "source_confidence": 1.0,
+  "practice_name": "Rojan Testing Data",
+  "ledger_mode": "full_history",
+  "cutover_date": "2026-12-15",
+  "extracted_at": "2026-12-15T18:00:00Z",
+  "files": {
+    "locations.csv": {
+      "target": "locations.csv",
+      "sources": [
+        {
+          "name": "practice",
+          "from": "practice",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "practice.practice_id"
+                }
+              ]
+            },
+            "name": {
+              "col": "practice.name_1"
+            },
+            "timezone": {
+              "const": "America/Chicago"
+            },
+            "address_line1": null,
+            "address_line2": null,
+            "city": null,
+            "state": null,
+            "zip": null,
+            "phone": null,
+            "fax": null,
+            "email": null,
+            "npi": null,
+            "tax_id": null,
+            "taxonomy_code": null,
+            "archived": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "providers.csv": {
+      "target": "providers.csv",
+      "sources": [
+        {
+          "name": "provider",
+          "from": "provider",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "provider.provider_id"
+                }
+              ]
+            },
+            "first_name": {
+              "col": "provider.first_name"
+            },
+            "middle_name": null,
+            "last_name": {
+              "col": "provider.last_name"
+            },
+            "role": {
+              "op": "case",
+              "cases": [
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "regex_extract",
+                        "args": [
+                          {
+                            "col": "provider.provider_id"
+                          }
+                        ],
+                        "pattern": "^(DR)",
+                        "group": 1
+                      },
+                      {
+                        "const": "DR"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "dentist"
+                  }
+                },
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "regex_extract",
+                        "args": [
+                          {
+                            "col": "provider.provider_id"
+                          }
+                        ],
+                        "pattern": "^(HY)",
+                        "group": 1
+                      },
+                      {
+                        "const": "HY"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "hygienist"
+                  }
+                }
+              ],
+              "else": {
+                "const": "assistant"
+              }
+            },
+            "kind": {
+              "const": "clinician"
+            },
+            "specialty": null,
+            "npi": null,
+            "dea": null,
+            "state_license": null,
+            "license_state": null,
+            "email": null,
+            "color": null,
+            "billing_provider_source_id": null,
+            "location_source_ids": {
+              "const": "1"
+            },
+            "archived": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "operatories.csv": {
+      "target": "operatories.csv",
+      "sources": [
+        {
+          "name": "chairs",
+          "from": "chairs",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "chairs.chair_num"
+                }
+              ]
+            },
+            "location_source_id": {
+              "const": "1"
+            },
+            "name": {
+              "col": "chairs.chair_name"
+            },
+            "abbreviation": null,
+            "assigned_provider_source_id": null,
+            "sort_order": null,
+            "active": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "patients.csv": {
+      "target": "patients.csv",
+      "sources": [
+        {
+          "name": "patient",
+          "from": "patient",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient.patient_id"
+                }
+              ]
+            },
+            "chart_number": {
+              "col": "patient.chart_id"
+            },
+            "first_name": {
+              "col": "patient.first_name"
+            },
+            "middle_name": null,
+            "last_name": {
+              "col": "patient.last_name"
+            },
+            "preferred_name": null,
+            "date_of_birth": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "patient.birth_date"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "gender": {
+              "op": "value_map",
+              "args": [
+                {
+                  "col": "patient.sex"
+                }
+              ],
+              "map": "gender"
+            },
+            "marital_status": null,
+            "patient_status": {
+              "op": "case",
+              "cases": [
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "patient.death_indicator"
+                      },
+                      {
+                        "const": "Y"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "deceased"
+                  }
+                },
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "patient.patient_status"
+                      },
+                      {
+                        "const": "N"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "non_patient"
+                  }
+                },
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "patient.status"
+                      },
+                      {
+                        "const": "I"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "inactive"
+                  }
+                }
+              ],
+              "else": {
+                "const": "active"
+              }
+            },
+            "email": {
+              "col": "patient.email_address"
+            },
+            "phone_mobile": {
+              "op": "phone10",
+              "args": [
+                {
+                  "col": "patient.cell_phone"
+                }
+              ]
+            },
+            "phone_home": null,
+            "phone_work": null,
+            "address_line1": null,
+            "address_line2": null,
+            "city": null,
+            "state": null,
+            "zip": null,
+            "preferred_language": null,
+            "preferred_channel": null,
+            "do_not_text": null,
+            "do_not_call": null,
+            "do_not_email": null,
+            "primary_location_source_id": null,
+            "preferred_provider_source_id": null,
+            "preferred_hygienist_source_id": null,
+            "guarantor_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient.responsible_party"
+                }
+              ]
+            },
+            "guarantor_relationship": null,
+            "referral_source": null,
+            "emergency_contact_name": null,
+            "emergency_contact_relation": null,
+            "emergency_contact_phone": null,
+            "primary_physician_name": null,
+            "primary_physician_phone": null,
+            "pharmacy_name": null,
+            "pharmacy_phone": null,
+            "ssn": null,
+            "first_visit_date": null,
+            "notes": {
+              "col": "patient.notes"
+            }
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "patient_guardians.csv": {
+      "target": "patient_guardians.csv",
+      "sources": [],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "payers.csv": {
+      "target": "payers.csv",
+      "sources": [
+        {
+          "name": "insurance_company",
+          "from": "insurance_company",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_company.insurance_company_id"
+                }
+              ]
+            },
+            "name": {
+              "col": "insurance_company.name"
+            },
+            "edi_payer_id": null,
+            "payer_type": null,
+            "phone": null,
+            "claim_submission_address": null,
+            "website": null,
+            "timely_filing_days": null,
+            "paper_only": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "insurance_plans.csv": {
+      "target": "insurance_plans.csv",
+      "sources": [
+        {
+          "name": "employer",
+          "from": "employer",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "employer.employer_id"
+                }
+              ]
+            },
+            "payer_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "employer.insurance_company_id"
+                }
+              ]
+            },
+            "name": {
+              "col": "employer.name"
+            },
+            "plan_type": null,
+            "group_number": null,
+            "employer_name": null,
+            "fee_schedule_name": null,
+            "annual_max": null,
+            "ortho_max": null,
+            "deductible": null,
+            "family_deductible": null,
+            "coinsurance_preventive": null,
+            "coinsurance_basic": null,
+            "coinsurance_major": null,
+            "benefit_renewal_month": null,
+            "note": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "insurance_policies.csv": {
+      "target": "insurance_policies.csv",
+      "sources": [
+        {
+          "name": "patient",
+          "from": "patient",
+          "joins": [
+            {
+              "table": "employer",
+              "type": "inner",
+              "on": [
+                [
+                  "patient.prim_employer_id",
+                  "employer.employer_id"
+                ]
+              ]
+            }
+          ],
+          "where": {
+            "op": "not_blank",
+            "args": [
+              {
+                "col": "patient.prim_employer_id"
+              }
+            ]
+          },
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-PRI-"
+                },
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient.prim_employer_id"
+                    }
+                  ]
+                }
+              ],
+              "sep": ""
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient.patient_id"
+                }
+              ]
+            },
+            "payer_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "employer.insurance_company_id"
+                }
+              ]
+            },
+            "plan_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient.prim_employer_id"
+                }
+              ]
+            },
+            "rank": {
+              "const": "primary"
+            },
+            "member_id": null,
+            "group_number": null,
+            "group_name": null,
+            "status": {
+              "op": "case",
+              "cases": [
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "patient.status"
+                      },
+                      {
+                        "const": "I"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "terminated"
+                  }
+                }
+              ],
+              "else": {
+                "const": "active"
+              }
+            },
+            "plan_type": null,
+            "network_status": null,
+            "effective_date": null,
+            "termination_date": null,
+            "subscriber_relationship": {
+              "op": "value_map",
+              "args": [
+                {
+                  "col": "patient.prim_relationship"
+                }
+              ],
+              "map": "relationship"
+            },
+            "subscriber_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient.prim_responsible_id"
+                }
+              ]
+            },
+            "subscriber_first_name": null,
+            "subscriber_last_name": null,
+            "subscriber_dob": null,
+            "subscriber_gender": null,
+            "cob_type": null,
+            "annual_max": null,
+            "annual_max_used": null,
+            "deductible": null,
+            "deductible_met": null,
+            "ortho_max": null,
+            "ortho_max_used": null,
+            "coinsurance_preventive": null,
+            "coinsurance_basic": null,
+            "coinsurance_major": null,
+            "benefit_renewal_month": null,
+            "fee_schedule_name": null,
+            "assignment_of_benefits": null,
+            "release_info": null,
+            "plan_note": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        },
+        {
+          "name": "patient",
+          "from": "patient",
+          "joins": [
+            {
+              "table": "employer",
+              "type": "inner",
+              "on": [
+                [
+                  "patient.sec_employer_id",
+                  "employer.employer_id"
+                ]
+              ]
+            }
+          ],
+          "where": {
+            "op": "not_blank",
+            "args": [
+              {
+                "col": "patient.sec_employer_id"
+              }
+            ]
+          },
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-SEC-"
+                },
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient.sec_employer_id"
+                    }
+                  ]
+                }
+              ],
+              "sep": ""
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient.patient_id"
+                }
+              ]
+            },
+            "payer_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "employer.insurance_company_id"
+                }
+              ]
+            },
+            "plan_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient.sec_employer_id"
+                }
+              ]
+            },
+            "rank": {
+              "const": "secondary"
+            },
+            "member_id": null,
+            "group_number": null,
+            "group_name": null,
+            "status": {
+              "const": "active"
+            },
+            "plan_type": null,
+            "network_status": null,
+            "effective_date": null,
+            "termination_date": null,
+            "subscriber_relationship": {
+              "op": "value_map",
+              "args": [
+                {
+                  "col": "patient.sec_relationship"
+                }
+              ],
+              "map": "relationship"
+            },
+            "subscriber_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient.sec_responsible_id"
+                }
+              ]
+            },
+            "subscriber_first_name": null,
+            "subscriber_last_name": null,
+            "subscriber_dob": null,
+            "subscriber_gender": null,
+            "cob_type": null,
+            "annual_max": null,
+            "annual_max_used": null,
+            "deductible": null,
+            "deductible_met": null,
+            "ortho_max": null,
+            "ortho_max_used": null,
+            "coinsurance_preventive": null,
+            "coinsurance_basic": null,
+            "coinsurance_major": null,
+            "benefit_renewal_month": null,
+            "fee_schedule_name": null,
+            "assignment_of_benefits": null,
+            "release_info": null,
+            "plan_note": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        },
+        {
+          "name": "insurance_claim",
+          "from": "insurance_claim",
+          "joins": [
+            {
+              "table": "patient",
+              "type": "inner",
+              "on": [
+                [
+                  "insurance_claim.patient_id",
+                  "patient.patient_id"
+                ]
+              ]
+            }
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "not_blank",
+                "args": [
+                  {
+                    "col": "insurance_claim.prim_employer_id"
+                  }
+                ]
+              },
+              {
+                "op": "ne",
+                "args": [
+                  {
+                    "col": "insurance_claim.prim_employer_id"
+                  },
+                  {
+                    "col": "patient.prim_employer_id"
+                  }
+                ]
+              }
+            ]
+          },
+          "group_by": [
+            {
+              "col": "insurance_claim.patient_id"
+            },
+            {
+              "col": "insurance_claim.prim_employer_id"
+            }
+          ],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "insurance_claim.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-PRI-"
+                },
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "insurance_claim.prim_employer_id"
+                    }
+                  ]
+                }
+              ],
+              "sep": ""
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_claim.patient_id"
+                }
+              ]
+            },
+            "payer_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_claim.prim_insurance_company_id"
+                }
+              ]
+            },
+            "plan_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_claim.prim_employer_id"
+                }
+              ]
+            },
+            "rank": {
+              "const": "primary"
+            },
+            "member_id": null,
+            "group_number": null,
+            "group_name": null,
+            "status": {
+              "const": "terminated"
+            },
+            "plan_type": null,
+            "network_status": null,
+            "effective_date": null,
+            "termination_date": null,
+            "subscriber_relationship": {
+              "op": "value_map",
+              "args": [
+                {
+                  "col": "insurance_claim.prim_relationship"
+                }
+              ],
+              "map": "relationship"
+            },
+            "subscriber_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_claim.prim_responsible_id"
+                }
+              ]
+            },
+            "subscriber_first_name": null,
+            "subscriber_last_name": null,
+            "subscriber_dob": null,
+            "subscriber_gender": null,
+            "cob_type": null,
+            "annual_max": null,
+            "annual_max_used": null,
+            "deductible": null,
+            "deductible_met": null,
+            "ortho_max": null,
+            "ortho_max_used": null,
+            "coinsurance_preventive": null,
+            "coinsurance_basic": null,
+            "coinsurance_major": null,
+            "benefit_renewal_month": null,
+            "fee_schedule_name": null,
+            "assignment_of_benefits": null,
+            "release_info": null,
+            "plan_note": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "fee_schedules.csv": {
+      "target": "fee_schedules.csv",
+      "sources": [
+        {
+          "name": "fees",
+          "from": "fees",
+          "joins": [
+            {
+              "table": "fee_schedule",
+              "type": "inner",
+              "on": [
+                [
+                  "fees.fee_id",
+                  "fee_schedule.fee_id"
+                ]
+              ]
+            }
+          ],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "schedule_name": {
+              "col": "fee_schedule.name"
+            },
+            "network_type": {
+              "const": "in_network"
+            },
+            "code": {
+              "col": "fees.service_code"
+            },
+            "fee": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "fees.fee"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "location_source_id": null,
+            "provider_source_id": null,
+            "description": null,
+            "effective_from": null,
+            "effective_until": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        },
+        {
+          "name": "services",
+          "from": "services",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "schedule_name": {
+              "const": "Office Fee Schedule"
+            },
+            "network_type": {
+              "const": "ucr"
+            },
+            "code": {
+              "col": "services.service_code"
+            },
+            "fee": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "services.fee"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "location_source_id": null,
+            "provider_source_id": null,
+            "description": null,
+            "effective_from": null,
+            "effective_until": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "appointments.csv": {
+      "target": "appointments.csv",
+      "sources": [
+        {
+          "name": "appointment",
+          "from": "appointment",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "appointment.appointment_id"
+                }
+              ]
+            },
+            "location_source_id": {
+              "const": "1"
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "appointment.patient_id"
+                }
+              ]
+            },
+            "provider_source_id": null,
+            "hygienist_source_id": null,
+            "operatory_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "appointment.location_id"
+                }
+              ]
+            },
+            "start_at": {
+              "op": "parse_datetime",
+              "args": [
+                {
+                  "col": "appointment.start_time"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "end_at": {
+              "op": "parse_datetime",
+              "args": [
+                {
+                  "col": "appointment.end_time"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "status": {
+              "op": "case",
+              "cases": [
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "appointment.arrival_status"
+                      },
+                      {
+                        "const": "5"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "cancelled"
+                  }
+                },
+                {
+                  "when": {
+                    "op": "not_blank",
+                    "args": [
+                      {
+                        "col": "appointment.walkout_time"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "completed"
+                  }
+                },
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "appointment.arrival_status"
+                      },
+                      {
+                        "const": "4"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "completed"
+                  }
+                },
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "appointment.confirmation_status"
+                      },
+                      {
+                        "const": "1"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "confirmed"
+                  }
+                },
+                {
+                  "when": {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "col": "appointment.start_time"
+                      },
+                      {
+                        "const": "2026-12-15"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "no_show"
+                  }
+                }
+              ],
+              "else": {
+                "const": "scheduled"
+              }
+            },
+            "cancelled_at": null,
+            "cancellation_reason": null,
+            "confirmed": null,
+            "block_label": {
+              "op": "case",
+              "cases": [
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "appointment.classification"
+                      },
+                      {
+                        "const": "2"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "col": "appointment.description"
+                  }
+                }
+              ],
+              "else": {
+                "const": ""
+              }
+            },
+            "color": null,
+            "notes": null,
+            "primary_policy_source_id": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "procedures.csv": {
+      "target": "procedures.csv",
+      "sources": [
+        {
+          "name": "existing_services",
+          "from": "existing_services",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "existing_services.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-"
+                },
+                {
+                  "col": "existing_services.line_number"
+                }
+              ],
+              "sep": ""
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "existing_services.patient_id"
+                }
+              ]
+            },
+            "code": {
+              "col": "existing_services.service_code"
+            },
+            "description": null,
+            "status": {
+              "const": "completed"
+            },
+            "provenance": null,
+            "fee": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "existing_services.fee"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "tooth": {
+              "col": "existing_services.tooth"
+            },
+            "teeth": null,
+            "surfaces": {
+              "op": "surfaces",
+              "args": [
+                {
+                  "col": "existing_services.surface"
+                }
+              ]
+            },
+            "quadrant_or_arch": null,
+            "provider_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "existing_services.provider_id"
+                }
+              ]
+            },
+            "location_source_id": null,
+            "appointment_source_id": null,
+            "service_date": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "existing_services.date_completed"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "planned_date": null,
+            "phase": null,
+            "priority": null,
+            "insurance_estimate": null,
+            "secondary_insurance_estimate": null,
+            "patient_estimate": null,
+            "discount": null,
+            "material": null,
+            "note": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        },
+        {
+          "name": "planned_services",
+          "from": "planned_services",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "planned_services.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-PLAN-"
+                },
+                {
+                  "col": "planned_services.line_number"
+                }
+              ],
+              "sep": ""
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "planned_services.patient_id"
+                }
+              ]
+            },
+            "code": {
+              "col": "planned_services.service_code"
+            },
+            "description": null,
+            "status": {
+              "op": "value_map",
+              "args": [
+                {
+                  "col": "planned_services.status"
+                }
+              ],
+              "map": "plan_status"
+            },
+            "provenance": null,
+            "fee": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "planned_services.fee"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "tooth": {
+              "col": "planned_services.tooth"
+            },
+            "teeth": null,
+            "surfaces": {
+              "op": "surfaces",
+              "args": [
+                {
+                  "col": "planned_services.surface"
+                }
+              ]
+            },
+            "quadrant_or_arch": null,
+            "provider_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "planned_services.provider_id"
+                }
+              ]
+            },
+            "location_source_id": null,
+            "appointment_source_id": null,
+            "service_date": null,
+            "planned_date": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "planned_services.date_planned"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "phase": null,
+            "priority": null,
+            "insurance_estimate": null,
+            "secondary_insurance_estimate": null,
+            "patient_estimate": null,
+            "discount": null,
+            "material": null,
+            "note": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "claims.csv": {
+      "target": "claims.csv",
+      "sources": [
+        {
+          "name": "insurance_claim",
+          "from": "insurance_claim",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_claim.claim_id"
+                }
+              ]
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_claim.patient_id"
+                }
+              ]
+            },
+            "policy_source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "insurance_claim.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-PRI-"
+                },
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "insurance_claim.prim_employer_id"
+                    }
+                  ]
+                }
+              ],
+              "sep": ""
+            },
+            "location_source_id": null,
+            "status": {
+              "op": "case",
+              "cases": [
+                {
+                  "when": {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "col": "insurance_claim.prim_status"
+                      },
+                      {
+                        "const": "O"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "submitted"
+                  }
+                },
+                {
+                  "when": {
+                    "op": "gt",
+                    "args": [
+                      {
+                        "col": "insurance_claim.prim_total_paid"
+                      },
+                      {
+                        "const": "0"
+                      }
+                    ]
+                  },
+                  "then": {
+                    "const": "paid"
+                  }
+                }
+              ],
+              "else": {
+                "const": "closed"
+              }
+            },
+            "service_date": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "insurance_claim.date_created"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "submitted_at": null,
+            "total_amount": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "insurance_claim.prim_submitted_total"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "paid_amount": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "insurance_claim.prim_total_paid"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "rendering_provider_source_id": null,
+            "billing_provider_source_id": null,
+            "primary_claim_source_id": null,
+            "payer_claim_number": null,
+            "pms_claim_number": null,
+            "prior_authorization_number": null,
+            "place_of_service": null,
+            "filing_code": null,
+            "narrative": null,
+            "remarks": null,
+            "denial_reason": null,
+            "closed_at": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        },
+        {
+          "name": "insurance_claim",
+          "from": "insurance_claim",
+          "joins": [
+            {
+              "table": "patient",
+              "type": "inner",
+              "on": [
+                [
+                  "insurance_claim.patient_id",
+                  "patient.patient_id"
+                ]
+              ]
+            }
+          ],
+          "where": {
+            "op": "not_blank",
+            "args": [
+              {
+                "col": "insurance_claim.sec_status"
+              }
+            ]
+          },
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "insurance_claim.claim_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-SEC"
+                }
+              ],
+              "sep": ""
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_claim.patient_id"
+                }
+              ]
+            },
+            "policy_source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "insurance_claim.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-SEC-"
+                },
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient.sec_employer_id"
+                    }
+                  ]
+                }
+              ],
+              "sep": ""
+            },
+            "location_source_id": null,
+            "status": {
+              "const": "paid"
+            },
+            "service_date": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "insurance_claim.date_created"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "submitted_at": null,
+            "total_amount": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "insurance_claim.sec_submitted_total"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "paid_amount": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "insurance_claim.sec_total_paid"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "rendering_provider_source_id": null,
+            "billing_provider_source_id": null,
+            "primary_claim_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "insurance_claim.claim_id"
+                }
+              ]
+            },
+            "payer_claim_number": null,
+            "pms_claim_number": null,
+            "prior_authorization_number": null,
+            "place_of_service": null,
+            "filing_code": null,
+            "narrative": null,
+            "remarks": null,
+            "denial_reason": null,
+            "closed_at": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "claim_procedures.csv": {
+      "target": "claim_procedures.csv",
+      "sources": [
+        {
+          "name": "transactions_header",
+          "from": "transactions_header",
+          "joins": [],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "col": "transactions_header.type"
+                  },
+                  {
+                    "const": "S"
+                  }
+                ]
+              },
+              {
+                "op": "not_blank",
+                "args": [
+                  {
+                    "col": "transactions_header.claim_id"
+                  }
+                ]
+              }
+            ]
+          },
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "transactions_header.tran_num"
+                }
+              ]
+            },
+            "claim_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "transactions_header.claim_id"
+                }
+              ]
+            },
+            "procedure_source_id": null,
+            "line_number": null,
+            "code": {
+              "col": "transactions_header.service_code"
+            },
+            "description": null,
+            "service_date": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "transactions_header.tran_date"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "tooth": null,
+            "surfaces": null,
+            "provider_source_id": null,
+            "fee": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "transactions_header.fee"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "insurance_estimate": null,
+            "allowed_amount": null,
+            "deductible": null,
+            "insurance_paid": null,
+            "writeoff": null,
+            "patient_portion": null,
+            "remarks": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        },
+        {
+          "name": "transactions_header",
+          "from": "transactions_header",
+          "joins": [
+            {
+              "table": "insurance_claim",
+              "type": "inner",
+              "on": [
+                [
+                  "transactions_header.claim_id",
+                  "insurance_claim.claim_id"
+                ]
+              ]
+            }
+          ],
+          "where": {
+            "op": "and",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "col": "transactions_header.type"
+                  },
+                  {
+                    "const": "S"
+                  }
+                ]
+              },
+              {
+                "op": "not_blank",
+                "args": [
+                  {
+                    "col": "insurance_claim.sec_status"
+                  }
+                ]
+              }
+            ]
+          },
+          "group_by": [
+            {
+              "col": "transactions_header.claim_id"
+            }
+          ],
+          "aggregates": [
+            {
+              "name": "first_code",
+              "op": "first",
+              "expr": {
+                "col": "transactions_header.service_code"
+              }
+            }
+          ],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "transactions_header.claim_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-SEC-L1"
+                }
+              ],
+              "sep": ""
+            },
+            "claim_source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "transactions_header.claim_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-SEC"
+                }
+              ],
+              "sep": ""
+            },
+            "procedure_source_id": null,
+            "line_number": null,
+            "code": {
+              "col": "agg.first_code"
+            },
+            "description": null,
+            "service_date": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "insurance_claim.date_created"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "tooth": null,
+            "surfaces": null,
+            "provider_source_id": null,
+            "fee": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "insurance_claim.sec_submitted_total"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "insurance_estimate": null,
+            "allowed_amount": null,
+            "deductible": null,
+            "insurance_paid": null,
+            "writeoff": null,
+            "patient_portion": null,
+            "remarks": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "ledger_transactions.csv": {
+      "target": "ledger_transactions.csv",
+      "sources": [
+        {
+          "name": "transactions_header",
+          "from": "transactions_header",
+          "joins": [
+            {
+              "table": "transactions_detail",
+              "type": "inner",
+              "on": [
+                [
+                  "transactions_header.tran_num",
+                  "transactions_detail.tran_num"
+                ]
+              ]
+            }
+          ],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "transactions_header.tran_num"
+                }
+              ]
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "transactions_detail.patient_id"
+                }
+              ]
+            },
+            "kind": {
+              "op": "value_map",
+              "args": [
+                {
+                  "col": "transactions_header.type"
+                }
+              ],
+              "map": "transaction_kind"
+            },
+            "amount": {
+              "op": "money",
+              "args": [
+                {
+                  "col": "transactions_header.amount"
+                }
+              ],
+              "negate": false,
+              "abs": false
+            },
+            "posted_date": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "transactions_header.date_entered"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "service_date": {
+              "op": "parse_date",
+              "args": [
+                {
+                  "col": "transactions_header.tran_date"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "procedure_source_id": null,
+            "claim_source_id": null,
+            "claim_procedure_source_id": null,
+            "appointment_source_id": null,
+            "provider_source_id": null,
+            "location_source_id": null,
+            "payment_method": {
+              "const": "other"
+            },
+            "insurance_payment_rank": null,
+            "writeoff_reason": null,
+            "reference": null,
+            "payment_group_id": null,
+            "tooth": null,
+            "description": null,
+            "note": null,
+            "is_opening_balance": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "tooth_conditions.csv": {
+      "target": "tooth_conditions.csv",
+      "sources": [],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "perio_measurements.csv": {
+      "target": "perio_measurements.csv",
+      "sources": [],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "perio_tooth_findings.csv": {
+      "target": "perio_tooth_findings.csv",
+      "sources": [],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "clinical_notes.csv": {
+      "target": "clinical_notes.csv",
+      "sources": [
+        {
+          "name": "operatory_notes",
+          "from": "operatory_notes",
+          "joins": [],
+          "where": {
+            "op": "eq",
+            "args": [
+              {
+                "col": "operatory_notes.note_type"
+              },
+              {
+                "const": "C"
+              }
+            ]
+          },
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "operatory_notes.note_id"
+                }
+              ]
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "operatory_notes.patient_id"
+                }
+              ]
+            },
+            "provider_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "operatory_notes.user_id"
+                }
+              ]
+            },
+            "note_date": {
+              "op": "parse_datetime",
+              "args": [
+                {
+                  "col": "operatory_notes.date_entered"
+                }
+              ],
+              "format": "%Y-%m-%d %H:%M:%S.%f"
+            },
+            "service_date": null,
+            "note_type": null,
+            "status": {
+              "const": "locked"
+            },
+            "appointment_source_id": null,
+            "procedure_source_ids": null,
+            "tooth": null,
+            "code": null,
+            "content": {
+              "col": "operatory_notes.note"
+            },
+            "signed_at": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "patient_notes.csv": {
+      "target": "patient_notes.csv",
+      "sources": [
+        {
+          "name": "operatory_notes",
+          "from": "operatory_notes",
+          "joins": [],
+          "where": {
+            "op": "eq",
+            "args": [
+              {
+                "col": "operatory_notes.note_type"
+              },
+              {
+                "const": "A"
+              }
+            ]
+          },
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "operatory_notes.note_id"
+                }
+              ]
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "operatory_notes.patient_id"
+                }
+              ]
+            },
+            "category": null,
+            "content": {
+              "col": "operatory_notes.note"
+            },
+            "created_at": null,
+            "author_name": null,
+            "claim_source_id": null,
+            "appointment_source_id": null,
+            "pinned": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "medical_alerts.csv": {
+      "target": "medical_alerts.csv",
+      "sources": [
+        {
+          "name": "patient_alerts",
+          "from": "patient_alerts",
+          "joins": [
+            {
+              "table": "alert",
+              "type": "inner",
+              "on": [
+                [
+                  "patient_alerts.alert_id",
+                  "alert.alert_id"
+                ]
+              ]
+            }
+          ],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient_alerts.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-A"
+                },
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient_alerts.alert_id"
+                    }
+                  ]
+                }
+              ],
+              "sep": ""
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient_alerts.patient_id"
+                }
+              ]
+            },
+            "kind": {
+              "const": "condition"
+            },
+            "value": {
+              "col": "alert.description"
+            },
+            "severity": null,
+            "recorded_date": null,
+            "active": null,
+            "note": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "recalls.csv": {
+      "target": "recalls.csv",
+      "sources": [
+        {
+          "name": "patient_recalls",
+          "from": "patient_recalls",
+          "joins": [],
+          "where": null,
+          "group_by": [],
+          "aggregates": [],
+          "columns": {
+            "source_id": {
+              "op": "concat",
+              "args": [
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient_recalls.patient_id"
+                    }
+                  ]
+                },
+                {
+                  "const": "-R"
+                },
+                {
+                  "op": "trim",
+                  "args": [
+                    {
+                      "col": "patient_recalls.recall_id"
+                    }
+                  ]
+                }
+              ],
+              "sep": ""
+            },
+            "patient_source_id": {
+              "op": "trim",
+              "args": [
+                {
+                  "col": "patient_recalls.patient_id"
+                }
+              ]
+            },
+            "type": {
+              "const": "prophy"
+            },
+            "interval_months": null,
+            "interval_days": null,
+            "due_date": null,
+            "disabled": null
+          },
+          "file_paths": [],
+          "reviews": [],
+          "confidence": 0.95,
+          "reason": "Recorded synthetic Eaglesoft mapping."
+        }
+      ],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "documents.csv": {
+      "target": "documents.csv",
+      "sources": [],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "imaging_exams.csv": {
+      "target": "imaging_exams.csv",
+      "sources": [],
+      "unmapped_required": [],
+      "notes": ""
+    },
+    "imaging_images.csv": {
+      "target": "imaging_images.csv",
+      "sources": [],
+      "unmapped_required": [],
+      "notes": ""
+    }
+  },
+  "value_maps": {
+    "gender": {
+      "values": {
+        "M": "male",
+        "F": "female"
+      },
+      "default": "unknown"
+    },
+    "relationship": {
+      "values": {
+        "S": "self",
+        "W": "spouse",
+        "C": "child",
+        "O": "other"
+      },
+      "default": "other"
+    },
+    "plan_status": {
+      "values": {
+        "P": "proposed",
+        "A": "accepted",
+        "R": "declined"
+      },
+      "default": "proposed"
+    },
+    "transaction_kind": {
+      "values": {
+        "S": "charge",
+        "P": "patient_payment",
+        "I": "insurance_payment",
+        "W": "writeoff",
+        "R": "refund",
+        "C": "adjustment_collection",
+        "A": "adjustment_collection",
+        "D": "transfer"
+      },
+      "default": "adjustment_collection"
+    }
+  },
+  "identification": {
+    "system": "eaglesoft",
+    "confidence": 1.0,
+    "tables": []
+  }
+}

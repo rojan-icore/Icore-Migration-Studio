@@ -1,0 +1,6 @@
+source_id,first_name,middle_name,last_name,role,kind,specialty,npi,dea,state_license,license_state,email,color,billing_provider_source_id,location_source_ids,archived
+DR1,Avery,,Lindqvist,dentist_owner,clinician,general,1234567893,,TX-41022,TX,avery@rojantesting.example.com,#2563eb,,1,
+DR2,Mateo,,Reyes,dentist,clinician,general,1588667638,,TX-52817,TX,mateo@rojantesting.example.com,#7c3aed,,1,
+HY1,Priya,,Natarajan,hygienist,clinician,,1306849450,,TX-RDH-9031,TX,priya@rojantesting.example.com,#16a34a,DR1,1,
+HY2,Jordan,,Blake,hygienist,clinician,,1497758544,,TX-RDH-9177,TX,jordan@rojantesting.example.com,#0891b2,DR1,1,
+AS1,Casey,,Morgan,assistant,clinician,,,,,,casey@rojantesting.example.com,#d97706,DR1,1,

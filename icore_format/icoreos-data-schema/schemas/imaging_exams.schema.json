@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:imaging_exams.schema.json",
+  "title": "imaging_exams.csv",
+  "description": "X-ray / photo studies (one row per exam: an FMX, a pano, a set of BWs). Target table: imaging_exams. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/imaging_exams.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "location_source_id",
+    "exam_date",
+    "imaging_system",
+    "template",
+    "description"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Exam ID in the imaging system. → imaging_exams.vendor_exam_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ imaging_exams.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "location_source_id": {
+      "type": "string",
+      "description": "→ imaging_exams.location_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "locations.source_id",
+      "x-type": "ref"
+    },
+    "exam_date": {
+      "type": "string",
+      "description": "→ imaging_exams.exam_date",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+      "x-type": "datetime"
+    },
+    "imaging_system": {
+      "type": "string",
+      "description": "Source software, e.g. `dexis`, `sidexis`, `romexis`, `eaglesoft`. → imaging_exams.provider",
+      "maxLength": 100,
+      "x-type": "string"
+    },
+    "template": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Mount/template name, e.g. `FMX 18`. → imaging_exams.template",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Mount/template name, e.g. `FMX 18`. → imaging_exams.template"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ imaging_exams.description",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ imaging_exams.description"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "location_source_id",
+    "exam_date",
+    "imaging_system"
+  ],
+  "additionalProperties": false
+}

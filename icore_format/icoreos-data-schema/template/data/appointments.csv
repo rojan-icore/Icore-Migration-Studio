@@ -1,0 +1,1 @@
+source_id,location_source_id,patient_source_id,provider_source_id,hygienist_source_id,operatory_source_id,start_at,end_at,status,cancelled_at,cancellation_reason,confirmed,block_label,color,notes,primary_policy_source_id

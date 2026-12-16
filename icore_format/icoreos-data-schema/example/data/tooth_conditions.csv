@@ -1,0 +1,4 @@
+source_id,patient_source_id,tooth,condition,custom_label,surfaces,material,provenance,charted_date,provider_source_id,note
+TC-1,P1001,30,crown,,whole,,existing,2023-05-10,,
+TC-2,P1001,1,missing,,,,existing,,,
+TC-3,P1001,19,caries,,mesial|occlusal,,existing,2026-11-03,DR1,

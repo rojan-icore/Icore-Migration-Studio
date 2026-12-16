@@ -1,0 +1,7 @@
+paytype_id,description
+1,Cash
+2,Check
+3,Visa/MC
+4,CareCredit
+5,Insurance Check
+6,Refund Check

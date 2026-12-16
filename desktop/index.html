@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+  <title>Icore Migration Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-logo-wrap"><img class="brand-logo" src="icore-logo.png" alt="iCore"></div><small>Migration Studio</small></div>
+      <div class="workspace-label">WORKSPACE <span>01 / LOCAL</span></div>
+      <nav class="step-nav" aria-label="Workflow">
+        <button class="step active" data-view="source"><span class="step-index">01</span><span><strong>Source data</strong><small>Select PMS & export</small></span></button>
+        <button class="step" data-view="detect"><span class="step-index">02</span><span><strong>Schema detection</strong><small>Tables & columns</small></span></button>
+        <button class="step" data-view="map"><span class="step-index">03</span><span><strong>Schema mapping</strong><small>iCoreOS fields</small></span></button>
+        <button class="step" data-view="transform"><span class="step-index">04</span><span><strong>Transform</strong><small>Build package</small></span></button>
+        <button class="step" data-view="reconcile"><span class="step-index">05</span><span><strong>Reconciliation</strong><small>Counts & balances</small></span></button>
+        <button class="step" data-view="report"><span class="step-index">06</span><span><strong>Validation report</strong><small>Review exceptions</small></span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="local-dot"></div><span>Local processing</span><small>Spec v1.0.0</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">DATA MIGRATION / NEW WORKSPACE</span><h1 id="page-title">Source data</h1></div><div class="top-actions"><span class="privacy-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="11" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Patient rows stay local</span><span class="avatar">IC</span></div></header>
+      <div id="notice" class="notice hidden" role="status"></div>
+
+      <section id="source-view" class="view active">
+        <div class="hero"><div><span class="eyebrow light">START A NEW MIGRATION</span><h2>Bring your practice data<br>into focus.</h2><p>Choose the source system and add an export. We’ll inspect its tables and guide you through the iCoreOS format.</p></div><div class="hero-illustration" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="floating-card card-back"><span>◇</span><i></i><i></i></div><div class="floating-card card-front"><span>≡</span><i></i><i></i><i></i></div></div></div>
+        <div class="section-heading"><div><span class="eyebrow">STEP 01</span><h3>Configure your source</h3><p>Start with an export from Eaglesoft or Dentrix.</p></div></div>
+        <div class="source-grid">
+          <div class="panel"><label class="field-label" for="pms">Practice management system</label><select id="pms"><option value="">Select a PMS</option><option value="eaglesoft">Eaglesoft</option><option value="dentrix">Dentrix</option></select><p class="field-hint">The selected PMS is recorded in the package manifest.</p><label class="field-label spaced" for="practice-name">Practice name</label><input id="practice-name" placeholder="e.g. Lakeside Dental" autocomplete="off"><p class="field-hint">Use the name the practice recognizes.</p></div>
+          <div class="panel upload-panel"><div class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></div><h4>Add source export</h4><p>Choose a CSV or TSV file, a ZIP of tables, or a folder of CSV files.</p><div class="upload-actions"><button id="choose-file" class="primary">Choose file or ZIP</button><button id="choose-folder" class="secondary">Choose folder</button></div><div id="source-selection" class="selected-file hidden"></div></div>
+        </div>
+        <div class="info-strip"><div class="info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div><p><strong>What happens next?</strong> Inspect tables and columns, map fields to the iCoreOS schema, build a local package, then review reconciliation and validation.</p></div>
+        <div class="footer-actions"><span>Source exports may contain patient information. Choose a local destination you control.</span><button id="inspect-button" class="primary arrow">Inspect source <span>→</span></button></div>
+      </section>
+
+      <section id="detect-view" class="view"><div class="section-heading"><div><span class="eyebrow">STEP 02 / SCHEMA DETECTION</span><h3>Detected source tables</h3><p>Review the export structure before mapping it to iCoreOS.</p></div><div id="detect-summary" class="metric-pills"></div></div><div id="detected-tables" class="table-grid"></div><div class="footer-actions"><span>Column names and record counts are shown here. Patient rows stay local.</span><button class="primary arrow" data-go="map">Continue to mapping <span>→</span></button></div></section>
+
+      <section id="map-view" class="view"><div class="section-heading"><div><span class="eyebrow">STEP 03 / AI SCHEMA MAPPING</span><h3>Map to iCoreOS</h3><p>OpenAI compares the local source profile with all 24 iCoreOS target files. It returns mapping rules; patient rows stay local.</p></div></div><div id="map-status" class="info-strip">AI mapping starts when you open this step. It may take several minutes for a new PMS export.</div><div class="mapping-layout"><div class="entity-list"><div class="list-title">TARGET TABLES <span id="map-progress"></span></div><div id="entity-buttons"></div></div><div class="mapping-content"><div id="mapping-header"></div><div class="mapping-legend"><span><b class="required-dot"></b> Required field</span><span>Review confidence below 0.80 and unmapped required fields.</span></div><div id="mapping-fields"></div></div></div><div class="footer-actions"><span id="mapping-help">The mapping spec and review report are saved locally.</span><div class="upload-actions"><button id="open-mapping" class="secondary" disabled>Open mapping JSON</button><button id="open-review" class="secondary" disabled>Open review report</button><button id="retry-mapping" class="secondary hidden">Retry mapping</button><button id="mapping-next" class="primary arrow" disabled>Continue to transform <span>→</span></button></div></div></section>
+
+      <section id="transform-view" class="view"><div class="section-heading"><div><span class="eyebrow">STEP 04 / ETL TRANSFORM</span><h3>Build an import package</h3><p>The app writes CSVs with exact iCoreOS headers, creates a manifest, then runs the provided validator.</p></div></div><div class="two-column"><div class="panel form-panel"><label class="field-label" for="package-id">Package ID</label><input id="package-id" placeholder="lakeside-dental-2026-12-15"><p class="field-hint">Lower-case letters, digits, and hyphens. The package folder uses this name.</p><label class="field-label spaced" for="cutover">Cutover date</label><input id="cutover" type="date"><label class="field-label spaced" for="ledger-mode">Ledger mode</label><select id="ledger-mode"><option value="full_history">Full history</option><option value="balance_forward">Balance forward</option></select><p class="field-hint">Choose the mode that matches the source export.</p><label class="field-label spaced">Output folder</label><div class="folder-picker"><input id="output-path" readonly placeholder="Choose a local folder"><button id="choose-output" class="secondary">Browse</button></div></div><div class="panel readiness"><span class="eyebrow">PACKAGE CHECKLIST</span><div id="readiness-list"></div><div class="divider"></div><p>Output is generated locally. A failed validation leaves the package folder available for correction and review.</p></div></div><div class="footer-actions"><span id="build-state">Ready when mapping and destination are selected.</span><button id="build-button" class="primary arrow">Build & validate <span>→</span></button></div></section>
+
+      <section id="reconcile-view" class="view"><div class="section-heading"><div><span class="eyebrow">STEP 05 / DATA RECONCILIATION</span><h3>Compare what moved</h3><p>Check source and output counts, plus the signed ledger total. Clinical and financial acceptance still need practice review.</p></div></div><div id="reconcile-content" class="empty-state">Build a package to see reconciliation.</div></section>
+
+      <section id="report-view" class="view"><div class="section-heading"><div><span class="eyebrow">STEP 06 / VALIDATION REPORT</span><h3>Review the result</h3><p>The package is checked against the supplied iCoreOS validator. Resolve every error before import.</p></div></div><div id="report-content" class="empty-state">Build a package to see validation results.</div></section>
+    </main>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>

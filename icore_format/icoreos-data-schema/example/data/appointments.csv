@@ -1,0 +1,6 @@
+source_id,location_source_id,patient_source_id,provider_source_id,hygienist_source_id,operatory_source_id,start_at,end_at,status,cancelled_at,cancellation_reason,confirmed,block_label,color,notes,primary_policy_source_id
+A-500,1,P1001,HY1,,OP2,2026-11-03T09:00:00,2026-11-03T10:00:00,completed,,,,,,,POL-2
+A-501,1,P1001,DR1,,OP1,2027-01-12T14:00:00,2027-01-12T15:00:00,scheduled,,,false,,,Filling #19 MO,POL-2
+A-502,1,P1002,HY1,,OP2,2026-10-14T15:30:00,2026-10-14T16:15:00,no_show,,,,,,,
+A-503,1,,DR1,,OP1,2027-01-12T12:00:00,2027-01-12T13:00:00,scheduled,,,,Lunch,,,
+A-504,1,P1002,HY1,,OP2,2026-12-01T15:30:00,2026-12-01T16:15:00,completed,,,,,,,POL-3

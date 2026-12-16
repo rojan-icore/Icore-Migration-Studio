@@ -1,0 +1,1 @@
+source_id,patient_source_id,kind,amount,posted_date,service_date,procedure_source_id,claim_source_id,claim_procedure_source_id,appointment_source_id,provider_source_id,location_source_id,payment_method,insurance_payment_rank,writeoff_reason,reference,payment_group_id,tooth,description,note,is_opening_balance

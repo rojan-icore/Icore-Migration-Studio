@@ -1,0 +1,8 @@
+source_id,patient_source_id,code,description,status,provenance,fee,tooth,teeth,surfaces,quadrant_or_arch,provider_source_id,location_source_id,appointment_source_id,service_date,planned_date,phase,priority,insurance_estimate,secondary_insurance_estimate,patient_estimate,discount,material,note
+PR-1,P1001,D0120,Periodic oral evaluation,completed,,65,,,,,DR1,1,A-500,2026-11-03,,,,,,,,,
+PR-2,P1001,D1110,Prophylaxis - adult,completed,,120,,,,,HY1,1,A-500,2026-11-03,,,,,,,,,
+PR-3,P1001,D0274,Bitewings - four films,completed,,85,,,,,HY1,1,A-500,2026-11-03,,,,,,,,,
+PR-4,P1001,D2392,"Resin composite - two surfaces, posterior",scheduled,,245,19,,mesial|occlusal,,DR1,1,A-501,,2026-11-03,1,1,134.40,,33.60,,white,
+PR-5,P1001,D2750,Crown - porcelain fused to high noble,completed,pre_existing,0,30,,,,,,,,,,,,,,,,
+PR-6,P1002,D1120,Prophylaxis - child,completed,,90,,,,,HY1,1,A-504,2026-12-01,,,,,,,,,
+PR-7,P1002,D0272,Bitewings - two films,completed,,55,,,,,HY1,1,A-504,2026-12-01,,,,,,,,,

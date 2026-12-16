@@ -1,0 +1,5 @@
+source_id,location_source_id,name,abbreviation,assigned_provider_source_id,sort_order,active
+1,1,OP 1 - Dr,,DR1,1,true
+2,1,OP 2 - Dr,,DR2,2,true
+3,1,HYG 1,,HY1,3,true
+4,1,HYG 2,,HY2,4,true

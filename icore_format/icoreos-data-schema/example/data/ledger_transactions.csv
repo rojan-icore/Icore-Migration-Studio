@@ -1,0 +1,10 @@
+source_id,patient_source_id,kind,amount,posted_date,service_date,procedure_source_id,claim_source_id,claim_procedure_source_id,appointment_source_id,provider_source_id,location_source_id,payment_method,insurance_payment_rank,writeoff_reason,reference,payment_group_id,tooth,description,note,is_opening_balance
+T-1,P1001,charge,65.00,2026-11-03,2026-11-03,PR-1,,,A-500,DR1,1,,,,,,,D0120 Periodic oral evaluation,,
+T-2,P1001,charge,120.00,2026-11-03,2026-11-03,PR-2,,,A-500,HY1,1,,,,,,,,,
+T-3,P1001,charge,85.00,2026-11-03,2026-11-03,PR-3,,,A-500,HY1,1,,,,,,,,,
+T-4,P1001,insurance_payment,-188.00,2026-11-24,,,CL-900,,,DR1,1,eft,primary,,TRN 1234567890,EFT-1234567890,,,,
+T-5,P1001,writeoff,-82.00,2026-11-24,,,CL-900,,,,1,,,ppo_contractual,,EFT-1234567890,,,,
+T-6,P1002,charge,90.00,2026-12-01,2026-12-01,PR-6,,,A-504,HY1,1,,,,,,,,,
+T-7,P1002,charge,55.00,2026-12-01,2026-12-01,PR-7,,,A-504,HY1,1,,,,,,,,,
+T-8,P1002,patient_payment,-25.00,2026-12-01,,,,,,,1,card,,,VISA 4242,,,Copay,,
+T-9,P1000,charge,40.00,2026-12-14,,,,,,,,,,,,,,Balance forward from prior system,,true

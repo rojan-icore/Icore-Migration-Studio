@@ -1,0 +1,3 @@
+source_id,first_name,middle_name,last_name,role,kind,specialty,npi,dea,state_license,license_state,email,color,billing_provider_source_id,location_source_ids,archived
+DR1,Alex,,Rivera,dentist_owner,clinician,general,1588667638,,TX12345,TX,,#2E86DE,DR1,1,
+HY1,Jordan,,Lee,hygienist,,general,,,,,,#27AE60,,1,

@@ -1,0 +1,1129 @@
+patient_id,line_number,service_code,description,tooth,surface,date_completed,fee,provider_id
+1001,1,D0120,Periodic oral evaluation,,,2025-02-04 00:00:00.000,65.00,DR1
+1001,2,D1110,Prophylaxis - adult,,,2025-02-04 00:00:00.000,120.00,HY1
+1001,3,D0274,Bitewings - four images,,,2025-02-04 00:00:00.000,75.00,HY1
+1001,4,D0120,Periodic oral evaluation,,,2025-08-04 00:00:00.000,65.00,DR1
+1001,5,D1110,Prophylaxis - adult,,,2025-08-04 00:00:00.000,120.00,HY1
+1001,6,D0120,Periodic oral evaluation,,,2026-02-19 00:00:00.000,65.00,DR1
+1001,7,D1110,Prophylaxis - adult,,,2026-02-19 00:00:00.000,120.00,HY1
+1001,8,D0274,Bitewings - four images,,,2026-02-19 00:00:00.000,75.00,HY1
+1001,9,D2391,"Resin-based composite - one surface, posterior",19,M,2026-03-09 00:00:00.000,175.00,DR1
+1001,10,D0120,Periodic oral evaluation,,,2026-08-28 00:00:00.000,65.00,DR1
+1001,11,D1110,Prophylaxis - adult,,,2026-08-28 00:00:00.000,120.00,HY1
+1002,1,D0120,Periodic oral evaluation,,,2025-01-14 00:00:00.000,65.00,DR2
+1002,2,D1110,Prophylaxis - adult,,,2025-01-14 00:00:00.000,120.00,HY1
+1002,3,D0274,Bitewings - four images,,,2025-01-14 00:00:00.000,75.00,HY1
+1002,4,D0120,Periodic oral evaluation,,,2025-07-11 00:00:00.000,65.00,DR2
+1002,5,D1110,Prophylaxis - adult,,,2025-07-11 00:00:00.000,120.00,HY1
+1002,6,D0120,Periodic oral evaluation,,,2025-12-31 00:00:00.000,65.00,DR2
+1002,7,D1110,Prophylaxis - adult,,,2025-12-31 00:00:00.000,120.00,HY1
+1002,8,D0274,Bitewings - four images,,,2025-12-31 00:00:00.000,75.00,HY1
+1002,9,D0120,Periodic oral evaluation,,,2026-07-15 00:00:00.000,65.00,DR2
+1002,10,D1110,Prophylaxis - adult,,,2026-07-15 00:00:00.000,120.00,HY1
+1003,1,D0120,Periodic oral evaluation,,,2025-01-27 00:00:00.000,65.00,DR1
+1003,2,D1120,Prophylaxis - child,,,2025-01-27 00:00:00.000,85.00,HY1
+1003,3,D1206,Topical application of fluoride varnish,,,2025-01-27 00:00:00.000,45.00,HY1
+1003,4,D1351,Sealant - per tooth,14,,2025-01-27 00:00:00.000,55.00,HY1
+1003,5,D0120,Periodic oral evaluation,,,2025-08-06 00:00:00.000,65.00,DR1
+1003,6,D1120,Prophylaxis - child,,,2025-08-06 00:00:00.000,85.00,HY1
+1003,7,D1206,Topical application of fluoride varnish,,,2025-08-06 00:00:00.000,45.00,HY1
+1003,8,D2393,"Resin-based composite - three surfaces, posterior",3,MBO,2025-08-28 00:00:00.000,255.00,DR1
+1003,9,D0120,Periodic oral evaluation,,,2026-02-03 00:00:00.000,65.00,DR1
+1003,10,D1120,Prophylaxis - child,,,2026-02-03 00:00:00.000,85.00,HY1
+1003,11,D1206,Topical application of fluoride varnish,,,2026-02-03 00:00:00.000,45.00,HY1
+1003,12,D0120,Periodic oral evaluation,,,2026-07-24 00:00:00.000,65.00,DR1
+1003,13,D1120,Prophylaxis - child,,,2026-07-24 00:00:00.000,85.00,HY1
+1003,14,D1206,Topical application of fluoride varnish,,,2026-07-24 00:00:00.000,45.00,HY1
+1004,1,D0120,Periodic oral evaluation,,,2025-02-10 00:00:00.000,65.00,DR1
+1004,2,D1120,Prophylaxis - child,,,2025-02-10 00:00:00.000,85.00,HY1
+1004,3,D1206,Topical application of fluoride varnish,,,2025-02-10 00:00:00.000,45.00,HY1
+1004,4,D0120,Periodic oral evaluation,,,2025-08-12 00:00:00.000,65.00,DR1
+1004,5,D1120,Prophylaxis - child,,,2025-08-12 00:00:00.000,85.00,HY1
+1004,6,D1206,Topical application of fluoride varnish,,,2025-08-12 00:00:00.000,45.00,HY1
+1004,7,D0120,Periodic oral evaluation,,,2026-02-23 00:00:00.000,65.00,DR1
+1004,8,D1120,Prophylaxis - child,,,2026-02-23 00:00:00.000,85.00,HY1
+1004,9,D1206,Topical application of fluoride varnish,,,2026-02-23 00:00:00.000,45.00,HY1
+1004,10,D0120,Periodic oral evaluation,,,2026-09-03 00:00:00.000,65.00,DR1
+1004,11,D1120,Prophylaxis - child,,,2026-09-03 00:00:00.000,85.00,HY1
+1004,12,D1206,Topical application of fluoride varnish,,,2026-09-03 00:00:00.000,45.00,HY1
+1005,1,D0120,Periodic oral evaluation,,,2025-01-15 00:00:00.000,65.00,DR2
+1005,2,D1110,Prophylaxis - adult,,,2025-01-15 00:00:00.000,120.00,HY1
+1005,3,D0274,Bitewings - four images,,,2025-01-15 00:00:00.000,75.00,HY1
+1005,4,D2393,"Resin-based composite - three surfaces, posterior",29,MDO,2025-01-30 00:00:00.000,255.00,DR2
+1005,5,D0120,Periodic oral evaluation,,,2025-07-23 00:00:00.000,65.00,DR2
+1005,6,D1110,Prophylaxis - adult,,,2025-07-23 00:00:00.000,120.00,HY1
+1005,7,D0120,Periodic oral evaluation,,,2026-02-10 00:00:00.000,65.00,DR2
+1005,8,D1110,Prophylaxis - adult,,,2026-02-10 00:00:00.000,120.00,HY1
+1005,9,D0274,Bitewings - four images,,,2026-02-10 00:00:00.000,75.00,HY1
+1005,10,D0120,Periodic oral evaluation,,,2026-08-25 00:00:00.000,65.00,DR2
+1005,11,D1110,Prophylaxis - adult,,,2026-08-25 00:00:00.000,120.00,HY1
+1006,1,D0120,Periodic oral evaluation,,,2025-02-05 00:00:00.000,65.00,DR1
+1006,2,D1120,Prophylaxis - child,,,2025-02-05 00:00:00.000,85.00,HY2
+1006,3,D1206,Topical application of fluoride varnish,,,2025-02-05 00:00:00.000,45.00,HY2
+1006,4,D1351,Sealant - per tooth,3,,2025-02-05 00:00:00.000,55.00,HY2
+1006,5,D2150,"Amalgam - two surfaces, primary or permanent",19,LO,2025-02-24 00:00:00.000,180.00,DR1
+1006,6,D0120,Periodic oral evaluation,,,2025-08-25 00:00:00.000,65.00,DR1
+1006,7,D1110,Prophylaxis - adult,,,2025-08-25 00:00:00.000,120.00,HY2
+1006,8,D0120,Periodic oral evaluation,,,2026-03-04 00:00:00.000,65.00,DR1
+1006,9,D1110,Prophylaxis - adult,,,2026-03-04 00:00:00.000,120.00,HY2
+1006,10,D0274,Bitewings - four images,,,2026-03-04 00:00:00.000,75.00,HY2
+1006,11,D0120,Periodic oral evaluation,,,2026-08-28 00:00:00.000,65.00,DR1
+1006,12,D1110,Prophylaxis - adult,,,2026-08-28 00:00:00.000,120.00,HY2
+1007,1,D0120,Periodic oral evaluation,,,2025-02-14 00:00:00.000,65.00,DR1
+1007,2,D1110,Prophylaxis - adult,,,2025-02-14 00:00:00.000,120.00,HY1
+1007,3,D0274,Bitewings - four images,,,2025-02-14 00:00:00.000,75.00,HY1
+1007,4,D0120,Periodic oral evaluation,,,2025-08-19 00:00:00.000,65.00,DR1
+1007,5,D1110,Prophylaxis - adult,,,2025-08-19 00:00:00.000,120.00,HY1
+1007,6,D0120,Periodic oral evaluation,,,2026-03-04 00:00:00.000,65.00,DR1
+1007,7,D1110,Prophylaxis - adult,,,2026-03-04 00:00:00.000,120.00,HY1
+1007,8,D0274,Bitewings - four images,,,2026-03-04 00:00:00.000,75.00,HY1
+1007,9,D0120,Periodic oral evaluation,,,2026-08-31 00:00:00.000,65.00,DR1
+1007,10,D1110,Prophylaxis - adult,,,2026-08-31 00:00:00.000,120.00,HY1
+1008,1,D0120,Periodic oral evaluation,,,2025-02-10 00:00:00.000,65.00,DR1
+1008,2,D1110,Prophylaxis - adult,,,2025-02-10 00:00:00.000,120.00,HY2
+1008,3,D0274,Bitewings - four images,,,2025-02-10 00:00:00.000,75.00,HY2
+1008,4,D0120,Periodic oral evaluation,,,2025-08-26 00:00:00.000,65.00,DR1
+1008,5,D1110,Prophylaxis - adult,,,2025-08-26 00:00:00.000,120.00,HY2
+1008,6,D2393,"Resin-based composite - three surfaces, posterior",29,MOL,2025-09-05 00:00:00.000,255.00,DR1
+1008,7,D0120,Periodic oral evaluation,,,2026-02-16 00:00:00.000,65.00,DR1
+1008,8,D1110,Prophylaxis - adult,,,2026-02-16 00:00:00.000,120.00,HY2
+1008,9,D0274,Bitewings - four images,,,2026-02-16 00:00:00.000,75.00,HY2
+1008,10,D0120,Periodic oral evaluation,,,2026-08-17 00:00:00.000,65.00,DR1
+1008,11,D1110,Prophylaxis - adult,,,2026-08-17 00:00:00.000,120.00,HY2
+1009,1,D0120,Periodic oral evaluation,,,2025-02-07 00:00:00.000,65.00,DR1
+1009,2,D1110,Prophylaxis - adult,,,2025-02-07 00:00:00.000,120.00,HY2
+1009,3,D0274,Bitewings - four images,,,2025-02-07 00:00:00.000,75.00,HY2
+1009,4,D0120,Periodic oral evaluation,,,2025-08-22 00:00:00.000,65.00,DR1
+1009,5,D1110,Prophylaxis - adult,,,2025-08-22 00:00:00.000,120.00,HY2
+1009,6,D0120,Periodic oral evaluation,,,2026-02-13 00:00:00.000,65.00,DR1
+1009,7,D1110,Prophylaxis - adult,,,2026-02-13 00:00:00.000,120.00,HY2
+1009,8,D0274,Bitewings - four images,,,2026-02-13 00:00:00.000,75.00,HY2
+1009,9,D0120,Periodic oral evaluation,,,2026-08-06 00:00:00.000,65.00,DR1
+1009,10,D1110,Prophylaxis - adult,,,2026-08-06 00:00:00.000,120.00,HY2
+1010,1,D0120,Periodic oral evaluation,,,2025-01-17 00:00:00.000,65.00,DR2
+1010,2,D1120,Prophylaxis - child,,,2025-01-17 00:00:00.000,85.00,HY1
+1010,3,D1206,Topical application of fluoride varnish,,,2025-01-17 00:00:00.000,45.00,HY1
+1010,4,D1351,Sealant - per tooth,3,,2025-01-17 00:00:00.000,55.00,HY1
+1010,5,D0120,Periodic oral evaluation,,,2025-07-28 00:00:00.000,65.00,DR2
+1010,6,D1120,Prophylaxis - child,,,2025-07-28 00:00:00.000,85.00,HY1
+1010,7,D1206,Topical application of fluoride varnish,,,2025-07-28 00:00:00.000,45.00,HY1
+1010,8,D0120,Periodic oral evaluation,,,2026-01-26 00:00:00.000,65.00,DR2
+1010,9,D1120,Prophylaxis - child,,,2026-01-26 00:00:00.000,85.00,HY1
+1010,10,D1206,Topical application of fluoride varnish,,,2026-01-26 00:00:00.000,45.00,HY1
+1010,11,D0120,Periodic oral evaluation,,,2026-07-21 00:00:00.000,65.00,DR2
+1010,12,D1120,Prophylaxis - child,,,2026-07-21 00:00:00.000,85.00,HY1
+1010,13,D1206,Topical application of fluoride varnish,,,2026-07-21 00:00:00.000,45.00,HY1
+1011,1,D0120,Periodic oral evaluation,,,2025-01-27 00:00:00.000,65.00,DR1
+1011,2,D1110,Prophylaxis - adult,,,2025-01-27 00:00:00.000,120.00,HY2
+1011,3,D0274,Bitewings - four images,,,2025-01-27 00:00:00.000,75.00,HY2
+1011,4,D0120,Periodic oral evaluation,,,2025-08-01 00:00:00.000,65.00,DR1
+1011,5,D1110,Prophylaxis - adult,,,2025-08-01 00:00:00.000,120.00,HY2
+1011,6,D0120,Periodic oral evaluation,,,2026-01-22 00:00:00.000,65.00,DR1
+1011,7,D1110,Prophylaxis - adult,,,2026-01-22 00:00:00.000,120.00,HY2
+1011,8,D0274,Bitewings - four images,,,2026-01-22 00:00:00.000,75.00,HY2
+1013,1,D0120,Periodic oral evaluation,,,2025-01-15 00:00:00.000,65.00,DR2
+1013,2,D1110,Prophylaxis - adult,,,2025-01-15 00:00:00.000,120.00,HY1
+1013,3,D0274,Bitewings - four images,,,2025-01-15 00:00:00.000,75.00,HY1
+1013,4,D2392,"Resin-based composite - two surfaces, posterior",3,BO,2025-01-22 00:00:00.000,210.00,DR2
+1013,5,D0120,Periodic oral evaluation,,,2025-07-29 00:00:00.000,65.00,DR2
+1013,6,D1110,Prophylaxis - adult,,,2025-07-29 00:00:00.000,120.00,HY1
+1013,7,D0120,Periodic oral evaluation,,,2026-02-09 00:00:00.000,65.00,DR2
+1013,8,D1110,Prophylaxis - adult,,,2026-02-09 00:00:00.000,120.00,HY1
+1013,9,D0274,Bitewings - four images,,,2026-02-09 00:00:00.000,75.00,HY1
+1013,10,D0120,Periodic oral evaluation,,,2026-08-17 00:00:00.000,65.00,DR2
+1013,11,D1110,Prophylaxis - adult,,,2026-08-17 00:00:00.000,120.00,HY1
+1014,1,D0120,Periodic oral evaluation,,,2025-01-30 00:00:00.000,65.00,DR1
+1014,2,D1110,Prophylaxis - adult,,,2025-01-30 00:00:00.000,120.00,HY1
+1014,3,D0274,Bitewings - four images,,,2025-01-30 00:00:00.000,75.00,HY1
+1014,4,D0120,Periodic oral evaluation,,,2025-08-13 00:00:00.000,65.00,DR1
+1014,5,D1110,Prophylaxis - adult,,,2025-08-13 00:00:00.000,120.00,HY1
+1014,6,D0120,Periodic oral evaluation,,,2026-02-02 00:00:00.000,65.00,DR1
+1014,7,D1110,Prophylaxis - adult,,,2026-02-02 00:00:00.000,120.00,HY1
+1014,8,D0274,Bitewings - four images,,,2026-02-02 00:00:00.000,75.00,HY1
+1014,9,D2393,"Resin-based composite - three surfaces, posterior",3,OMB,2026-02-20 00:00:00.000,255.00,DR1
+1014,10,D0120,Periodic oral evaluation,,,2026-07-28 00:00:00.000,65.00,DR1
+1014,11,D1110,Prophylaxis - adult,,,2026-07-28 00:00:00.000,120.00,HY1
+1015,1,D0120,Periodic oral evaluation,,,2025-02-03 00:00:00.000,65.00,DR1
+1015,2,D1110,Prophylaxis - adult,,,2025-02-03 00:00:00.000,120.00,HY1
+1015,3,D0274,Bitewings - four images,,,2025-02-03 00:00:00.000,75.00,HY1
+1015,4,D0120,Periodic oral evaluation,,,2025-07-30 00:00:00.000,65.00,DR1
+1015,5,D1110,Prophylaxis - adult,,,2025-07-30 00:00:00.000,120.00,HY1
+1015,6,D0120,Periodic oral evaluation,,,2026-01-23 00:00:00.000,65.00,DR1
+1015,7,D1110,Prophylaxis - adult,,,2026-01-23 00:00:00.000,120.00,HY1
+1015,8,D0274,Bitewings - four images,,,2026-01-23 00:00:00.000,75.00,HY1
+1015,9,D0120,Periodic oral evaluation,,,2026-07-14 00:00:00.000,65.00,DR1
+1015,10,D1110,Prophylaxis - adult,,,2026-07-14 00:00:00.000,120.00,HY1
+1016,1,D0120,Periodic oral evaluation,,,2025-01-06 00:00:00.000,65.00,DR2
+1016,2,D1110,Prophylaxis - adult,,,2025-01-06 00:00:00.000,120.00,HY1
+1016,3,D0274,Bitewings - four images,,,2025-01-06 00:00:00.000,75.00,HY1
+1016,4,D0120,Periodic oral evaluation,,,2025-07-07 00:00:00.000,65.00,DR2
+1016,5,D1110,Prophylaxis - adult,,,2025-07-07 00:00:00.000,120.00,HY1
+1016,6,D2393,"Resin-based composite - three surfaces, posterior",12,MBD,2025-07-21 00:00:00.000,255.00,DR2
+1016,7,D0120,Periodic oral evaluation,,,2026-01-02 00:00:00.000,65.00,DR2
+1016,8,D1110,Prophylaxis - adult,,,2026-01-02 00:00:00.000,120.00,HY1
+1016,9,D0274,Bitewings - four images,,,2026-01-02 00:00:00.000,75.00,HY1
+1016,10,D0120,Periodic oral evaluation,,,2026-07-02 00:00:00.000,65.00,DR2
+1016,11,D1110,Prophylaxis - adult,,,2026-07-02 00:00:00.000,120.00,HY1
+1017,1,D0120,Periodic oral evaluation,,,2025-01-16 00:00:00.000,65.00,DR1
+1017,2,D1110,Prophylaxis - adult,,,2025-01-16 00:00:00.000,120.00,HY1
+1017,3,D0274,Bitewings - four images,,,2025-01-16 00:00:00.000,75.00,HY1
+1017,4,D0120,Periodic oral evaluation,,,2025-07-14 00:00:00.000,65.00,DR1
+1017,5,D1110,Prophylaxis - adult,,,2025-07-14 00:00:00.000,120.00,HY1
+1017,6,D0120,Periodic oral evaluation,,,2026-01-12 00:00:00.000,65.00,DR1
+1017,7,D1110,Prophylaxis - adult,,,2026-01-12 00:00:00.000,120.00,HY1
+1017,8,D0274,Bitewings - four images,,,2026-01-12 00:00:00.000,75.00,HY1
+1017,9,D2150,"Amalgam - two surfaces, primary or permanent",30,BO,2026-01-29 00:00:00.000,180.00,DR1
+1017,10,D0120,Periodic oral evaluation,,,2026-07-30 00:00:00.000,65.00,DR1
+1017,11,D1110,Prophylaxis - adult,,,2026-07-30 00:00:00.000,120.00,HY1
+1017,12,D2392,"Resin-based composite - two surfaces, posterior",19,MD,2026-08-10 00:00:00.000,210.00,DR1
+1018,1,D0120,Periodic oral evaluation,,,2025-01-22 00:00:00.000,65.00,DR2
+1018,2,D1110,Prophylaxis - adult,,,2025-01-22 00:00:00.000,120.00,HY1
+1018,3,D0274,Bitewings - four images,,,2025-01-22 00:00:00.000,75.00,HY1
+1018,4,D0120,Periodic oral evaluation,,,2025-07-24 00:00:00.000,65.00,DR2
+1018,5,D1110,Prophylaxis - adult,,,2025-07-24 00:00:00.000,120.00,HY1
+1018,6,D0120,Periodic oral evaluation,,,2026-01-26 00:00:00.000,65.00,DR2
+1018,7,D1110,Prophylaxis - adult,,,2026-01-26 00:00:00.000,120.00,HY1
+1018,8,D0274,Bitewings - four images,,,2026-01-26 00:00:00.000,75.00,HY1
+1018,9,D0120,Periodic oral evaluation,,,2026-08-05 00:00:00.000,65.00,DR2
+1018,10,D1110,Prophylaxis - adult,,,2026-08-05 00:00:00.000,120.00,HY1
+1019,1,D0120,Periodic oral evaluation,,,2025-01-24 00:00:00.000,65.00,DR1
+1019,2,D1110,Prophylaxis - adult,,,2025-01-24 00:00:00.000,120.00,HY2
+1019,3,D0274,Bitewings - four images,,,2025-01-24 00:00:00.000,75.00,HY2
+1019,4,D0120,Periodic oral evaluation,,,2025-07-15 00:00:00.000,65.00,DR1
+1019,5,D1110,Prophylaxis - adult,,,2025-07-15 00:00:00.000,120.00,HY2
+1019,6,D0120,Periodic oral evaluation,,,2026-01-05 00:00:00.000,65.00,DR1
+1019,7,D1110,Prophylaxis - adult,,,2026-01-05 00:00:00.000,120.00,HY2
+1019,8,D0274,Bitewings - four images,,,2026-01-05 00:00:00.000,75.00,HY2
+1019,9,D0120,Periodic oral evaluation,,,2026-07-03 00:00:00.000,65.00,DR1
+1019,10,D1110,Prophylaxis - adult,,,2026-07-03 00:00:00.000,120.00,HY2
+1020,1,D0120,Periodic oral evaluation,,,2025-01-06 00:00:00.000,65.00,DR2
+1020,2,D1110,Prophylaxis - adult,,,2025-01-06 00:00:00.000,120.00,HY1
+1020,3,D0274,Bitewings - four images,,,2025-01-06 00:00:00.000,75.00,HY1
+1020,4,D2392,"Resin-based composite - two surfaces, posterior",12,LD,2025-01-27 00:00:00.000,210.00,DR2
+1020,5,D0120,Periodic oral evaluation,,,2025-07-04 00:00:00.000,65.00,DR2
+1020,6,D1110,Prophylaxis - adult,,,2025-07-04 00:00:00.000,120.00,HY1
+1020,7,D0120,Periodic oral evaluation,,,2025-12-22 00:00:00.000,65.00,DR2
+1020,8,D1110,Prophylaxis - adult,,,2025-12-22 00:00:00.000,120.00,HY1
+1020,9,D0274,Bitewings - four images,,,2025-12-22 00:00:00.000,75.00,HY1
+1020,10,D0120,Periodic oral evaluation,,,2026-06-10 00:00:00.000,65.00,DR2
+1020,11,D1110,Prophylaxis - adult,,,2026-06-10 00:00:00.000,120.00,HY1
+1021,1,D0120,Periodic oral evaluation,,,2025-02-12 00:00:00.000,65.00,DR2
+1021,2,D1110,Prophylaxis - adult,,,2025-02-12 00:00:00.000,120.00,HY1
+1021,3,D0274,Bitewings - four images,,,2025-02-12 00:00:00.000,75.00,HY1
+1021,4,D0120,Periodic oral evaluation,,,2025-08-18 00:00:00.000,65.00,DR2
+1021,5,D1110,Prophylaxis - adult,,,2025-08-18 00:00:00.000,120.00,HY1
+1021,6,D0120,Periodic oral evaluation,,,2026-02-25 00:00:00.000,65.00,DR2
+1021,7,D1110,Prophylaxis - adult,,,2026-02-25 00:00:00.000,120.00,HY1
+1021,8,D0274,Bitewings - four images,,,2026-02-25 00:00:00.000,75.00,HY1
+1021,9,D0120,Periodic oral evaluation,,,2026-09-11 00:00:00.000,65.00,DR2
+1021,10,D1110,Prophylaxis - adult,,,2026-09-11 00:00:00.000,120.00,HY1
+1021,11,D2393,"Resin-based composite - three surfaces, posterior",2,DOM,2026-09-21 00:00:00.000,255.00,DR2
+1022,1,D0120,Periodic oral evaluation,,,2025-01-31 00:00:00.000,65.00,DR1
+1022,2,D1110,Prophylaxis - adult,,,2025-01-31 00:00:00.000,120.00,HY1
+1022,3,D0274,Bitewings - four images,,,2025-01-31 00:00:00.000,75.00,HY1
+1022,4,D0120,Periodic oral evaluation,,,2025-08-11 00:00:00.000,65.00,DR1
+1022,5,D1110,Prophylaxis - adult,,,2025-08-11 00:00:00.000,120.00,HY1
+1022,6,D0120,Periodic oral evaluation,,,2026-02-24 00:00:00.000,65.00,DR1
+1022,7,D1110,Prophylaxis - adult,,,2026-02-24 00:00:00.000,120.00,HY1
+1022,8,D0274,Bitewings - four images,,,2026-02-24 00:00:00.000,75.00,HY1
+1022,9,D0120,Periodic oral evaluation,,,2026-08-24 00:00:00.000,65.00,DR1
+1022,10,D1110,Prophylaxis - adult,,,2026-08-24 00:00:00.000,120.00,HY1
+1022,11,D2393,"Resin-based composite - three surfaces, posterior",21,MOD,2026-09-17 00:00:00.000,255.00,DR1
+1023,1,D0120,Periodic oral evaluation,,,2025-01-29 00:00:00.000,65.00,DR1
+1023,2,D1110,Prophylaxis - adult,,,2025-01-29 00:00:00.000,120.00,HY1
+1023,3,D0274,Bitewings - four images,,,2025-01-29 00:00:00.000,75.00,HY1
+1023,4,D0120,Periodic oral evaluation,,,2025-08-04 00:00:00.000,65.00,DR1
+1023,5,D1110,Prophylaxis - adult,,,2025-08-04 00:00:00.000,120.00,HY1
+1023,6,D0120,Periodic oral evaluation,,,2026-01-28 00:00:00.000,65.00,DR1
+1023,7,D1110,Prophylaxis - adult,,,2026-01-28 00:00:00.000,120.00,HY1
+1023,8,D0274,Bitewings - four images,,,2026-01-28 00:00:00.000,75.00,HY1
+1023,9,D0120,Periodic oral evaluation,,,2026-08-12 00:00:00.000,65.00,DR1
+1023,10,D1110,Prophylaxis - adult,,,2026-08-12 00:00:00.000,120.00,HY1
+1024,1,D0120,Periodic oral evaluation,,,2025-02-10 00:00:00.000,65.00,DR1
+1024,2,D1110,Prophylaxis - adult,,,2025-02-10 00:00:00.000,120.00,HY2
+1024,3,D0274,Bitewings - four images,,,2025-02-10 00:00:00.000,75.00,HY2
+1024,4,D2393,"Resin-based composite - three surfaces, posterior",4,OBL,2025-02-28 00:00:00.000,255.00,DR1
+1024,5,D0120,Periodic oral evaluation,,,2025-08-04 00:00:00.000,65.00,DR1
+1024,6,D1110,Prophylaxis - adult,,,2025-08-04 00:00:00.000,120.00,HY2
+1024,7,D0120,Periodic oral evaluation,,,2026-02-12 00:00:00.000,65.00,DR1
+1024,8,D1110,Prophylaxis - adult,,,2026-02-12 00:00:00.000,120.00,HY2
+1024,9,D0274,Bitewings - four images,,,2026-02-12 00:00:00.000,75.00,HY2
+1024,10,D0120,Periodic oral evaluation,,,2026-08-13 00:00:00.000,65.00,DR1
+1024,11,D1110,Prophylaxis - adult,,,2026-08-13 00:00:00.000,120.00,HY2
+1024,12,D2392,"Resin-based composite - two surfaces, posterior",13,LM,2026-08-25 00:00:00.000,210.00,DR1
+1025,1,D0120,Periodic oral evaluation,,,2025-02-18 00:00:00.000,65.00,DR2
+1025,2,D1120,Prophylaxis - child,,,2025-02-18 00:00:00.000,85.00,HY1
+1025,3,D1206,Topical application of fluoride varnish,,,2025-02-18 00:00:00.000,45.00,HY1
+1025,4,D0120,Periodic oral evaluation,,,2025-08-20 00:00:00.000,65.00,DR2
+1025,5,D1120,Prophylaxis - child,,,2025-08-20 00:00:00.000,85.00,HY1
+1025,6,D1206,Topical application of fluoride varnish,,,2025-08-20 00:00:00.000,45.00,HY1
+1025,7,D0120,Periodic oral evaluation,,,2026-02-09 00:00:00.000,65.00,DR2
+1025,8,D1120,Prophylaxis - child,,,2026-02-09 00:00:00.000,85.00,HY1
+1025,9,D1206,Topical application of fluoride varnish,,,2026-02-09 00:00:00.000,45.00,HY1
+1025,10,D0120,Periodic oral evaluation,,,2026-08-20 00:00:00.000,65.00,DR2
+1025,11,D1120,Prophylaxis - child,,,2026-08-20 00:00:00.000,85.00,HY1
+1025,12,D1206,Topical application of fluoride varnish,,,2026-08-20 00:00:00.000,45.00,HY1
+1026,1,D0120,Periodic oral evaluation,,,2025-01-16 00:00:00.000,65.00,DR2
+1026,2,D1110,Prophylaxis - adult,,,2025-01-16 00:00:00.000,120.00,HY1
+1026,3,D0274,Bitewings - four images,,,2025-01-16 00:00:00.000,75.00,HY1
+1026,4,D0120,Periodic oral evaluation,,,2025-07-07 00:00:00.000,65.00,DR2
+1026,5,D1110,Prophylaxis - adult,,,2025-07-07 00:00:00.000,120.00,HY1
+1026,6,D0120,Periodic oral evaluation,,,2026-01-13 00:00:00.000,65.00,DR2
+1026,7,D1110,Prophylaxis - adult,,,2026-01-13 00:00:00.000,120.00,HY1
+1026,8,D0274,Bitewings - four images,,,2026-01-13 00:00:00.000,75.00,HY1
+1026,9,D0120,Periodic oral evaluation,,,2026-08-03 00:00:00.000,65.00,DR2
+1026,10,D1110,Prophylaxis - adult,,,2026-08-03 00:00:00.000,120.00,HY1
+1027,1,D0180,Comprehensive periodontal evaluation,,,2025-01-07 00:00:00.000,120.00,DR2
+1027,2,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,,,2025-01-07 00:00:00.000,255.00,HY2
+1027,3,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,,,2025-01-14 00:00:00.000,255.00,HY2
+1027,4,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,,,2025-01-21 00:00:00.000,255.00,HY2
+1027,5,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,,,2025-01-28 00:00:00.000,255.00,HY2
+1027,6,D4910,Periodontal maintenance,,,2025-04-07 00:00:00.000,145.00,HY2
+1027,7,D0120,Periodic oral evaluation,,,2025-04-07 00:00:00.000,65.00,DR2
+1027,8,D0274,Bitewings - four images,,,2025-04-07 00:00:00.000,75.00,HY2
+1027,9,D4910,Periodontal maintenance,,,2025-07-17 00:00:00.000,145.00,HY2
+1027,10,D0120,Periodic oral evaluation,,,2025-07-17 00:00:00.000,65.00,DR2
+1027,11,D4910,Periodontal maintenance,,,2025-10-16 00:00:00.000,145.00,HY2
+1027,12,D0120,Periodic oral evaluation,,,2025-10-16 00:00:00.000,65.00,DR2
+1027,13,D4910,Periodontal maintenance,,,2026-02-03 00:00:00.000,145.00,HY2
+1027,14,D0120,Periodic oral evaluation,,,2026-02-03 00:00:00.000,65.00,DR2
+1027,15,D4910,Periodontal maintenance,,,2026-05-12 00:00:00.000,145.00,HY2
+1027,16,D0120,Periodic oral evaluation,,,2026-05-12 00:00:00.000,65.00,DR2
+1027,17,D0274,Bitewings - four images,,,2026-05-12 00:00:00.000,75.00,HY2
+1027,18,D4910,Periodontal maintenance,,,2026-08-24 00:00:00.000,145.00,HY2
+1027,19,D0120,Periodic oral evaluation,,,2026-08-24 00:00:00.000,65.00,DR2
+1027,20,D4910,Periodontal maintenance,,,2026-12-01 00:00:00.000,145.00,HY2
+1027,21,D0120,Periodic oral evaluation,,,2026-12-01 00:00:00.000,65.00,DR2
+1028,1,D0180,Comprehensive periodontal evaluation,,,2025-01-27 00:00:00.000,120.00,DR2
+1028,2,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,,,2025-01-27 00:00:00.000,255.00,HY2
+1028,3,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,,,2025-02-03 00:00:00.000,255.00,HY2
+1028,4,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,,,2025-02-10 00:00:00.000,255.00,HY2
+1028,5,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,,,2025-02-17 00:00:00.000,255.00,HY2
+1028,6,D4910,Periodontal maintenance,,,2025-04-28 00:00:00.000,145.00,HY2
+1028,7,D0120,Periodic oral evaluation,,,2025-04-28 00:00:00.000,65.00,DR2
+1028,8,D0274,Bitewings - four images,,,2025-04-28 00:00:00.000,75.00,HY2
+1028,9,D4910,Periodontal maintenance,,,2025-08-04 00:00:00.000,145.00,HY2
+1028,10,D0120,Periodic oral evaluation,,,2025-08-04 00:00:00.000,65.00,DR2
+1028,11,D4910,Periodontal maintenance,,,2025-11-11 00:00:00.000,145.00,HY2
+1028,12,D0120,Periodic oral evaluation,,,2025-11-11 00:00:00.000,65.00,DR2
+1028,13,D4910,Periodontal maintenance,,,2026-02-26 00:00:00.000,145.00,HY2
+1028,14,D0120,Periodic oral evaluation,,,2026-02-26 00:00:00.000,65.00,DR2
+1028,15,D4910,Periodontal maintenance,,,2026-06-08 00:00:00.000,145.00,HY2
+1028,16,D0120,Periodic oral evaluation,,,2026-06-08 00:00:00.000,65.00,DR2
+1028,17,D0274,Bitewings - four images,,,2026-06-08 00:00:00.000,75.00,HY2
+1028,18,D4910,Periodontal maintenance,,,2026-09-08 00:00:00.000,145.00,HY2
+1028,19,D0120,Periodic oral evaluation,,,2026-09-08 00:00:00.000,65.00,DR2
+1029,1,D0120,Periodic oral evaluation,,,2025-01-20 00:00:00.000,65.00,DR1
+1029,2,D1110,Prophylaxis - adult,,,2025-01-20 00:00:00.000,120.00,HY1
+1029,3,D0274,Bitewings - four images,,,2025-01-20 00:00:00.000,75.00,HY1
+1029,4,D0120,Periodic oral evaluation,,,2025-07-09 00:00:00.000,65.00,DR1
+1029,5,D1110,Prophylaxis - adult,,,2025-07-09 00:00:00.000,120.00,HY1
+1029,6,D0120,Periodic oral evaluation,,,2025-12-30 00:00:00.000,65.00,DR1
+1029,7,D1110,Prophylaxis - adult,,,2025-12-30 00:00:00.000,120.00,HY1
+1029,8,D0274,Bitewings - four images,,,2025-12-30 00:00:00.000,75.00,HY1
+1029,9,D0120,Periodic oral evaluation,,,2026-06-26 00:00:00.000,65.00,DR1
+1029,10,D1110,Prophylaxis - adult,,,2026-06-26 00:00:00.000,120.00,HY1
+1030,1,D0120,Periodic oral evaluation,,,2025-01-15 00:00:00.000,65.00,DR2
+1030,2,D1110,Prophylaxis - adult,,,2025-01-15 00:00:00.000,120.00,HY1
+1030,3,D0274,Bitewings - four images,,,2025-01-15 00:00:00.000,75.00,HY1
+1030,4,D0120,Periodic oral evaluation,,,2025-08-05 00:00:00.000,65.00,DR2
+1030,5,D1110,Prophylaxis - adult,,,2025-08-05 00:00:00.000,120.00,HY1
+1030,6,D0120,Periodic oral evaluation,,,2026-01-27 00:00:00.000,65.00,DR2
+1030,7,D1110,Prophylaxis - adult,,,2026-01-27 00:00:00.000,120.00,HY1
+1030,8,D0274,Bitewings - four images,,,2026-01-27 00:00:00.000,75.00,HY1
+1030,9,D0120,Periodic oral evaluation,,,2026-07-27 00:00:00.000,65.00,DR2
+1030,10,D1110,Prophylaxis - adult,,,2026-07-27 00:00:00.000,120.00,HY1
+1031,1,D0120,Periodic oral evaluation,,,2025-01-13 00:00:00.000,65.00,DR1
+1031,2,D1110,Prophylaxis - adult,,,2025-01-13 00:00:00.000,120.00,HY2
+1031,3,D0274,Bitewings - four images,,,2025-01-13 00:00:00.000,75.00,HY2
+1031,4,D0120,Periodic oral evaluation,,,2025-08-04 00:00:00.000,65.00,DR1
+1031,5,D1110,Prophylaxis - adult,,,2025-08-04 00:00:00.000,120.00,HY2
+1031,6,D2391,"Resin-based composite - one surface, posterior",29,O,2025-08-25 00:00:00.000,175.00,DR1
+1031,7,D0120,Periodic oral evaluation,,,2026-02-03 00:00:00.000,65.00,DR1
+1031,8,D1110,Prophylaxis - adult,,,2026-02-03 00:00:00.000,120.00,HY2
+1031,9,D0274,Bitewings - four images,,,2026-02-03 00:00:00.000,75.00,HY2
+1031,10,D0120,Periodic oral evaluation,,,2026-08-18 00:00:00.000,65.00,DR1
+1031,11,D1110,Prophylaxis - adult,,,2026-08-18 00:00:00.000,120.00,HY2
+1032,1,D0120,Periodic oral evaluation,,,2025-01-14 00:00:00.000,65.00,DR1
+1032,2,D1110,Prophylaxis - adult,,,2025-01-14 00:00:00.000,120.00,HY1
+1032,3,D0274,Bitewings - four images,,,2025-01-14 00:00:00.000,75.00,HY1
+1032,4,D0120,Periodic oral evaluation,,,2025-07-29 00:00:00.000,65.00,DR1
+1032,5,D1110,Prophylaxis - adult,,,2025-07-29 00:00:00.000,120.00,HY1
+1032,6,D2392,"Resin-based composite - two surfaces, posterior",13,ML,2025-08-12 00:00:00.000,210.00,DR1
+1032,7,D0120,Periodic oral evaluation,,,2026-01-27 00:00:00.000,65.00,DR1
+1032,8,D1110,Prophylaxis - adult,,,2026-01-27 00:00:00.000,120.00,HY1
+1032,9,D0274,Bitewings - four images,,,2026-01-27 00:00:00.000,75.00,HY1
+1032,10,D0120,Periodic oral evaluation,,,2026-08-07 00:00:00.000,65.00,DR1
+1032,11,D1110,Prophylaxis - adult,,,2026-08-07 00:00:00.000,120.00,HY1
+1033,1,D0120,Periodic oral evaluation,,,2025-01-28 00:00:00.000,65.00,DR1
+1033,2,D1110,Prophylaxis - adult,,,2025-01-28 00:00:00.000,120.00,HY2
+1033,3,D0274,Bitewings - four images,,,2025-01-28 00:00:00.000,75.00,HY2
+1033,4,D0120,Periodic oral evaluation,,,2025-07-31 00:00:00.000,65.00,DR1
+1033,5,D1110,Prophylaxis - adult,,,2025-07-31 00:00:00.000,120.00,HY2
+1033,6,D0120,Periodic oral evaluation,,,2026-02-04 00:00:00.000,65.00,DR1
+1033,7,D1110,Prophylaxis - adult,,,2026-02-04 00:00:00.000,120.00,HY2
+1033,8,D0274,Bitewings - four images,,,2026-02-04 00:00:00.000,75.00,HY2
+1033,9,D0120,Periodic oral evaluation,,,2026-08-10 00:00:00.000,65.00,DR1
+1033,10,D1110,Prophylaxis - adult,,,2026-08-10 00:00:00.000,120.00,HY2
+1033,11,D2150,"Amalgam - two surfaces, primary or permanent",5,MO,2026-08-17 00:00:00.000,180.00,DR1
+1034,1,D0120,Periodic oral evaluation,,,2025-01-10 00:00:00.000,65.00,DR2
+1034,2,D1110,Prophylaxis - adult,,,2025-01-10 00:00:00.000,120.00,HY1
+1034,3,D0274,Bitewings - four images,,,2025-01-10 00:00:00.000,75.00,HY1
+1034,4,D0120,Periodic oral evaluation,,,2025-07-29 00:00:00.000,65.00,DR2
+1034,5,D1110,Prophylaxis - adult,,,2025-07-29 00:00:00.000,120.00,HY1
+1034,6,D0120,Periodic oral evaluation,,,2026-01-26 00:00:00.000,65.00,DR2
+1034,7,D1110,Prophylaxis - adult,,,2026-01-26 00:00:00.000,120.00,HY1
+1034,8,D0274,Bitewings - four images,,,2026-01-26 00:00:00.000,75.00,HY1
+1034,9,D0120,Periodic oral evaluation,,,2026-07-16 00:00:00.000,65.00,DR2
+1034,10,D1110,Prophylaxis - adult,,,2026-07-16 00:00:00.000,120.00,HY1
+1035,1,D0120,Periodic oral evaluation,,,2025-01-10 00:00:00.000,65.00,DR1
+1035,2,D1110,Prophylaxis - adult,,,2025-01-10 00:00:00.000,120.00,HY1
+1035,3,D0274,Bitewings - four images,,,2025-01-10 00:00:00.000,75.00,HY1
+1035,4,D0120,Periodic oral evaluation,,,2025-06-30 00:00:00.000,65.00,DR1
+1035,5,D1110,Prophylaxis - adult,,,2025-06-30 00:00:00.000,120.00,HY1
+1035,6,D0120,Periodic oral evaluation,,,2026-01-13 00:00:00.000,65.00,DR1
+1035,7,D1110,Prophylaxis - adult,,,2026-01-13 00:00:00.000,120.00,HY1
+1035,8,D0274,Bitewings - four images,,,2026-01-13 00:00:00.000,75.00,HY1
+1035,9,D2393,"Resin-based composite - three surfaces, posterior",12,DLM,2026-01-27 00:00:00.000,255.00,DR1
+1035,10,D0120,Periodic oral evaluation,,,2026-07-16 00:00:00.000,65.00,DR1
+1035,11,D1110,Prophylaxis - adult,,,2026-07-16 00:00:00.000,120.00,HY1
+1036,1,D0120,Periodic oral evaluation,,,2025-02-03 00:00:00.000,65.00,DR1
+1036,2,D1110,Prophylaxis - adult,,,2025-02-03 00:00:00.000,120.00,HY2
+1036,3,D0274,Bitewings - four images,,,2025-02-03 00:00:00.000,75.00,HY2
+1036,4,D0120,Periodic oral evaluation,,,2025-08-11 00:00:00.000,65.00,DR1
+1036,5,D1110,Prophylaxis - adult,,,2025-08-11 00:00:00.000,120.00,HY2
+1036,6,D0120,Periodic oral evaluation,,,2026-02-06 00:00:00.000,65.00,DR1
+1036,7,D1110,Prophylaxis - adult,,,2026-02-06 00:00:00.000,120.00,HY2
+1036,8,D0274,Bitewings - four images,,,2026-02-06 00:00:00.000,75.00,HY2
+1036,9,D0120,Periodic oral evaluation,,,2026-08-11 00:00:00.000,65.00,DR1
+1036,10,D1110,Prophylaxis - adult,,,2026-08-11 00:00:00.000,120.00,HY2
+1037,1,D0120,Periodic oral evaluation,,,2025-01-20 00:00:00.000,65.00,DR2
+1037,2,D1110,Prophylaxis - adult,,,2025-01-20 00:00:00.000,120.00,HY2
+1037,3,D0274,Bitewings - four images,,,2025-01-20 00:00:00.000,75.00,HY2
+1037,4,D0120,Periodic oral evaluation,,,2025-07-28 00:00:00.000,65.00,DR2
+1037,5,D1110,Prophylaxis - adult,,,2025-07-28 00:00:00.000,120.00,HY2
+1037,6,D0120,Periodic oral evaluation,,,2026-01-26 00:00:00.000,65.00,DR2
+1037,7,D1110,Prophylaxis - adult,,,2026-01-26 00:00:00.000,120.00,HY2
+1037,8,D0274,Bitewings - four images,,,2026-01-26 00:00:00.000,75.00,HY2
+1037,9,D0120,Periodic oral evaluation,,,2026-07-28 00:00:00.000,65.00,DR2
+1037,10,D1110,Prophylaxis - adult,,,2026-07-28 00:00:00.000,120.00,HY2
+1038,1,D0120,Periodic oral evaluation,,,2025-02-11 00:00:00.000,65.00,DR2
+1038,2,D1110,Prophylaxis - adult,,,2025-02-11 00:00:00.000,120.00,HY1
+1038,3,D0274,Bitewings - four images,,,2025-02-11 00:00:00.000,75.00,HY1
+1038,4,D0120,Periodic oral evaluation,,,2025-08-28 00:00:00.000,65.00,DR2
+1038,5,D1110,Prophylaxis - adult,,,2025-08-28 00:00:00.000,120.00,HY1
+1038,6,D0120,Periodic oral evaluation,,,2026-03-16 00:00:00.000,65.00,DR2
+1038,7,D1110,Prophylaxis - adult,,,2026-03-16 00:00:00.000,120.00,HY1
+1038,8,D0274,Bitewings - four images,,,2026-03-16 00:00:00.000,75.00,HY1
+1038,9,D0120,Periodic oral evaluation,,,2026-09-02 00:00:00.000,65.00,DR2
+1038,10,D1110,Prophylaxis - adult,,,2026-09-02 00:00:00.000,120.00,HY1
+1040,1,D0120,Periodic oral evaluation,,,2025-01-28 00:00:00.000,65.00,DR1
+1040,2,D1110,Prophylaxis - adult,,,2025-01-28 00:00:00.000,120.00,HY1
+1040,3,D0274,Bitewings - four images,,,2025-01-28 00:00:00.000,75.00,HY1
+1040,4,D2393,"Resin-based composite - three surfaces, posterior",19,OMB,2025-02-11 00:00:00.000,255.00,DR1
+1040,5,D0120,Periodic oral evaluation,,,2025-08-07 00:00:00.000,65.00,DR1
+1040,6,D1110,Prophylaxis - adult,,,2025-08-07 00:00:00.000,120.00,HY1
+1040,7,D2150,"Amalgam - two surfaces, primary or permanent",28,ML,2025-08-15 00:00:00.000,180.00,DR1
+1040,8,D0120,Periodic oral evaluation,,,2026-02-23 00:00:00.000,65.00,DR1
+1040,9,D1110,Prophylaxis - adult,,,2026-02-23 00:00:00.000,120.00,HY1
+1040,10,D0274,Bitewings - four images,,,2026-02-23 00:00:00.000,75.00,HY1
+1040,11,D0120,Periodic oral evaluation,,,2026-09-07 00:00:00.000,65.00,DR1
+1040,12,D1110,Prophylaxis - adult,,,2026-09-07 00:00:00.000,120.00,HY1
+1040,13,D2393,"Resin-based composite - three surfaces, posterior",4,BLD,2026-09-14 00:00:00.000,255.00,DR1
+1041,1,D0120,Periodic oral evaluation,,,2025-01-07 00:00:00.000,65.00,DR1
+1041,2,D1110,Prophylaxis - adult,,,2025-01-07 00:00:00.000,120.00,HY1
+1041,3,D0274,Bitewings - four images,,,2025-01-07 00:00:00.000,75.00,HY1
+1041,4,D0120,Periodic oral evaluation,,,2025-06-26 00:00:00.000,65.00,DR1
+1041,5,D1110,Prophylaxis - adult,,,2025-06-26 00:00:00.000,120.00,HY1
+1041,6,D0120,Periodic oral evaluation,,,2025-12-24 00:00:00.000,65.00,DR1
+1041,7,D1110,Prophylaxis - adult,,,2025-12-24 00:00:00.000,120.00,HY1
+1041,8,D0274,Bitewings - four images,,,2025-12-24 00:00:00.000,75.00,HY1
+1041,9,D0120,Periodic oral evaluation,,,2026-06-18 00:00:00.000,65.00,DR1
+1041,10,D1110,Prophylaxis - adult,,,2026-06-18 00:00:00.000,120.00,HY1
+1041,11,D2392,"Resin-based composite - two surfaces, posterior",31,OM,2026-06-29 00:00:00.000,210.00,DR1
+1042,1,D0120,Periodic oral evaluation,,,2025-01-14 00:00:00.000,65.00,DR2
+1042,2,D1110,Prophylaxis - adult,,,2025-01-14 00:00:00.000,120.00,HY1
+1042,3,D0274,Bitewings - four images,,,2025-01-14 00:00:00.000,75.00,HY1
+1042,4,D0120,Periodic oral evaluation,,,2025-07-23 00:00:00.000,65.00,DR2
+1042,5,D1110,Prophylaxis - adult,,,2025-07-23 00:00:00.000,120.00,HY1
+1042,6,D0120,Periodic oral evaluation,,,2026-01-22 00:00:00.000,65.00,DR2
+1042,7,D1110,Prophylaxis - adult,,,2026-01-22 00:00:00.000,120.00,HY1
+1042,8,D0274,Bitewings - four images,,,2026-01-22 00:00:00.000,75.00,HY1
+1042,9,D0120,Periodic oral evaluation,,,2026-07-27 00:00:00.000,65.00,DR2
+1042,10,D1110,Prophylaxis - adult,,,2026-07-27 00:00:00.000,120.00,HY1
+1042,11,D2391,"Resin-based composite - one surface, posterior",3,B,2026-08-11 00:00:00.000,175.00,DR2
+1043,1,D0120,Periodic oral evaluation,,,2025-01-30 00:00:00.000,65.00,DR1
+1043,2,D1110,Prophylaxis - adult,,,2025-01-30 00:00:00.000,120.00,HY1
+1043,3,D0274,Bitewings - four images,,,2025-01-30 00:00:00.000,75.00,HY1
+1043,4,D2393,"Resin-based composite - three surfaces, posterior",3,BLO,2025-02-13 00:00:00.000,255.00,DR1
+1043,5,D0120,Periodic oral evaluation,,,2025-07-22 00:00:00.000,65.00,DR1
+1043,6,D1110,Prophylaxis - adult,,,2025-07-22 00:00:00.000,120.00,HY1
+1043,7,D0120,Periodic oral evaluation,,,2026-02-04 00:00:00.000,65.00,DR1
+1043,8,D1110,Prophylaxis - adult,,,2026-02-04 00:00:00.000,120.00,HY1
+1043,9,D0274,Bitewings - four images,,,2026-02-04 00:00:00.000,75.00,HY1
+1043,10,D0120,Periodic oral evaluation,,,2026-08-04 00:00:00.000,65.00,DR1
+1043,11,D1110,Prophylaxis - adult,,,2026-08-04 00:00:00.000,120.00,HY1
+1044,1,D0120,Periodic oral evaluation,,,2025-01-21 00:00:00.000,65.00,DR2
+1044,2,D1110,Prophylaxis - adult,,,2025-01-21 00:00:00.000,120.00,HY1
+1044,3,D0274,Bitewings - four images,,,2025-01-21 00:00:00.000,75.00,HY1
+1044,4,D0120,Periodic oral evaluation,,,2025-07-28 00:00:00.000,65.00,DR2
+1044,5,D1110,Prophylaxis - adult,,,2025-07-28 00:00:00.000,120.00,HY1
+1044,6,D0120,Periodic oral evaluation,,,2026-02-03 00:00:00.000,65.00,DR2
+1044,7,D1110,Prophylaxis - adult,,,2026-02-03 00:00:00.000,120.00,HY1
+1044,8,D0274,Bitewings - four images,,,2026-02-03 00:00:00.000,75.00,HY1
+1044,9,D0120,Periodic oral evaluation,,,2026-08-13 00:00:00.000,65.00,DR2
+1044,10,D1110,Prophylaxis - adult,,,2026-08-13 00:00:00.000,120.00,HY1
+1045,1,D0120,Periodic oral evaluation,,,2025-01-31 00:00:00.000,65.00,DR1
+1045,2,D1110,Prophylaxis - adult,,,2025-01-31 00:00:00.000,120.00,HY1
+1045,3,D0274,Bitewings - four images,,,2025-01-31 00:00:00.000,75.00,HY1
+1045,4,D2393,"Resin-based composite - three surfaces, posterior",20,BOL,2025-02-11 00:00:00.000,255.00,DR1
+1045,5,D0120,Periodic oral evaluation,,,2025-08-20 00:00:00.000,65.00,DR1
+1045,6,D1110,Prophylaxis - adult,,,2025-08-20 00:00:00.000,120.00,HY1
+1045,7,D0120,Periodic oral evaluation,,,2026-02-11 00:00:00.000,65.00,DR1
+1045,8,D1110,Prophylaxis - adult,,,2026-02-11 00:00:00.000,120.00,HY1
+1045,9,D0274,Bitewings - four images,,,2026-02-11 00:00:00.000,75.00,HY1
+1045,10,D0120,Periodic oral evaluation,,,2026-08-28 00:00:00.000,65.00,DR1
+1045,11,D1110,Prophylaxis - adult,,,2026-08-28 00:00:00.000,120.00,HY1
+1045,12,D2150,"Amalgam - two surfaces, primary or permanent",20,BO,2026-09-07 00:00:00.000,180.00,DR1
+1046,1,D0120,Periodic oral evaluation,,,2025-01-23 00:00:00.000,65.00,DR1
+1046,2,D1110,Prophylaxis - adult,,,2025-01-23 00:00:00.000,120.00,HY1
+1046,3,D0274,Bitewings - four images,,,2025-01-23 00:00:00.000,75.00,HY1
+1046,4,D0120,Periodic oral evaluation,,,2025-07-16 00:00:00.000,65.00,DR1
+1046,5,D1110,Prophylaxis - adult,,,2025-07-16 00:00:00.000,120.00,HY1
+1046,6,D0120,Periodic oral evaluation,,,2026-01-13 00:00:00.000,65.00,DR1
+1046,7,D1110,Prophylaxis - adult,,,2026-01-13 00:00:00.000,120.00,HY1
+1046,8,D0274,Bitewings - four images,,,2026-01-13 00:00:00.000,75.00,HY1
+1046,9,D2393,"Resin-based composite - three surfaces, posterior",30,BML,2026-02-03 00:00:00.000,255.00,DR1
+1046,10,D0120,Periodic oral evaluation,,,2026-07-20 00:00:00.000,65.00,DR1
+1046,11,D1110,Prophylaxis - adult,,,2026-07-20 00:00:00.000,120.00,HY1
+1047,1,D0120,Periodic oral evaluation,,,2025-01-17 00:00:00.000,65.00,DR1
+1047,2,D1120,Prophylaxis - child,,,2025-01-17 00:00:00.000,85.00,HY2
+1047,3,D1206,Topical application of fluoride varnish,,,2025-01-17 00:00:00.000,45.00,HY2
+1047,4,D1351,Sealant - per tooth,30,,2025-01-17 00:00:00.000,55.00,HY2
+1047,5,D0120,Periodic oral evaluation,,,2025-08-04 00:00:00.000,65.00,DR1
+1047,6,D1120,Prophylaxis - child,,,2025-08-04 00:00:00.000,85.00,HY2
+1047,7,D1206,Topical application of fluoride varnish,,,2025-08-04 00:00:00.000,45.00,HY2
+1047,8,D0120,Periodic oral evaluation,,,2026-01-22 00:00:00.000,65.00,DR1
+1047,9,D1120,Prophylaxis - child,,,2026-01-22 00:00:00.000,85.00,HY2
+1047,10,D1206,Topical application of fluoride varnish,,,2026-01-22 00:00:00.000,45.00,HY2
+1047,11,D0120,Periodic oral evaluation,,,2026-07-27 00:00:00.000,65.00,DR1
+1047,12,D1120,Prophylaxis - child,,,2026-07-27 00:00:00.000,85.00,HY2
+1047,13,D1206,Topical application of fluoride varnish,,,2026-07-27 00:00:00.000,45.00,HY2
+1048,1,D0120,Periodic oral evaluation,,,2025-01-21 00:00:00.000,65.00,DR2
+1048,2,D1120,Prophylaxis - child,,,2025-01-21 00:00:00.000,85.00,HY1
+1048,3,D1206,Topical application of fluoride varnish,,,2025-01-21 00:00:00.000,45.00,HY1
+1048,4,D0120,Periodic oral evaluation,,,2025-07-14 00:00:00.000,65.00,DR2
+1048,5,D1120,Prophylaxis - child,,,2025-07-14 00:00:00.000,85.00,HY1
+1048,6,D1206,Topical application of fluoride varnish,,,2025-07-14 00:00:00.000,45.00,HY1
+1048,7,D0120,Periodic oral evaluation,,,2026-01-14 00:00:00.000,65.00,DR2
+1048,8,D1120,Prophylaxis - child,,,2026-01-14 00:00:00.000,85.00,HY1
+1048,9,D1206,Topical application of fluoride varnish,,,2026-01-14 00:00:00.000,45.00,HY1
+1048,10,D0120,Periodic oral evaluation,,,2026-07-03 00:00:00.000,65.00,DR2
+1048,11,D1120,Prophylaxis - child,,,2026-07-03 00:00:00.000,85.00,HY1
+1048,12,D1206,Topical application of fluoride varnish,,,2026-07-03 00:00:00.000,45.00,HY1
+1049,1,D0120,Periodic oral evaluation,,,2025-02-11 00:00:00.000,65.00,DR1
+1049,2,D1120,Prophylaxis - child,,,2025-02-11 00:00:00.000,85.00,HY2
+1049,3,D1206,Topical application of fluoride varnish,,,2025-02-11 00:00:00.000,45.00,HY2
+1049,4,D1351,Sealant - per tooth,30,,2025-02-11 00:00:00.000,55.00,HY2
+1049,5,D0120,Periodic oral evaluation,,,2025-08-19 00:00:00.000,65.00,DR1
+1049,6,D1120,Prophylaxis - child,,,2025-08-19 00:00:00.000,85.00,HY2
+1049,7,D1206,Topical application of fluoride varnish,,,2025-08-19 00:00:00.000,45.00,HY2
+1049,8,D0120,Periodic oral evaluation,,,2026-02-23 00:00:00.000,65.00,DR1
+1049,9,D1120,Prophylaxis - child,,,2026-02-23 00:00:00.000,85.00,HY2
+1049,10,D1206,Topical application of fluoride varnish,,,2026-02-23 00:00:00.000,45.00,HY2
+1049,11,D0120,Periodic oral evaluation,,,2026-08-31 00:00:00.000,65.00,DR1
+1049,12,D1120,Prophylaxis - child,,,2026-08-31 00:00:00.000,85.00,HY2
+1049,13,D1206,Topical application of fluoride varnish,,,2026-08-31 00:00:00.000,45.00,HY2
+1050,1,D0120,Periodic oral evaluation,,,2025-01-28 00:00:00.000,65.00,DR2
+1050,2,D1110,Prophylaxis - adult,,,2025-01-28 00:00:00.000,120.00,HY2
+1050,3,D0274,Bitewings - four images,,,2025-01-28 00:00:00.000,75.00,HY2
+1050,4,D0120,Periodic oral evaluation,,,2025-07-25 00:00:00.000,65.00,DR2
+1050,5,D1110,Prophylaxis - adult,,,2025-07-25 00:00:00.000,120.00,HY2
+1050,6,D2392,"Resin-based composite - two surfaces, posterior",19,DB,2025-08-14 00:00:00.000,210.00,DR2
+1050,7,D0120,Periodic oral evaluation,,,2026-01-27 00:00:00.000,65.00,DR2
+1050,8,D1110,Prophylaxis - adult,,,2026-01-27 00:00:00.000,120.00,HY2
+1050,9,D0274,Bitewings - four images,,,2026-01-27 00:00:00.000,75.00,HY2
+1050,10,D0120,Periodic oral evaluation,,,2026-08-04 00:00:00.000,65.00,DR2
+1050,11,D1110,Prophylaxis - adult,,,2026-08-04 00:00:00.000,120.00,HY2
+1051,1,D0120,Periodic oral evaluation,,,2025-01-20 00:00:00.000,65.00,DR2
+1051,2,D1110,Prophylaxis - adult,,,2025-01-20 00:00:00.000,120.00,HY1
+1051,3,D0274,Bitewings - four images,,,2025-01-20 00:00:00.000,75.00,HY1
+1051,4,D0120,Periodic oral evaluation,,,2025-07-25 00:00:00.000,65.00,DR2
+1051,5,D1110,Prophylaxis - adult,,,2025-07-25 00:00:00.000,120.00,HY1
+1051,6,D0120,Periodic oral evaluation,,,2026-01-20 00:00:00.000,65.00,DR2
+1051,7,D1110,Prophylaxis - adult,,,2026-01-20 00:00:00.000,120.00,HY1
+1051,8,D0274,Bitewings - four images,,,2026-01-20 00:00:00.000,75.00,HY1
+1051,9,D0120,Periodic oral evaluation,,,2026-07-13 00:00:00.000,65.00,DR2
+1051,10,D1110,Prophylaxis - adult,,,2026-07-13 00:00:00.000,120.00,HY1
+1052,1,D0120,Periodic oral evaluation,,,2025-02-17 00:00:00.000,65.00,DR1
+1052,2,D1110,Prophylaxis - adult,,,2025-02-17 00:00:00.000,120.00,HY2
+1052,3,D0274,Bitewings - four images,,,2025-02-17 00:00:00.000,75.00,HY2
+1052,4,D0120,Periodic oral evaluation,,,2025-08-11 00:00:00.000,65.00,DR1
+1052,5,D1110,Prophylaxis - adult,,,2025-08-11 00:00:00.000,120.00,HY2
+1052,6,D0120,Periodic oral evaluation,,,2026-02-02 00:00:00.000,65.00,DR1
+1052,7,D1110,Prophylaxis - adult,,,2026-02-02 00:00:00.000,120.00,HY2
+1052,8,D0274,Bitewings - four images,,,2026-02-02 00:00:00.000,75.00,HY2
+1052,9,D2391,"Resin-based composite - one surface, posterior",15,M,2026-02-17 00:00:00.000,175.00,DR1
+1052,10,D0120,Periodic oral evaluation,,,2026-07-29 00:00:00.000,65.00,DR1
+1052,11,D1110,Prophylaxis - adult,,,2026-07-29 00:00:00.000,120.00,HY2
+1053,1,D0120,Periodic oral evaluation,,,2025-02-06 00:00:00.000,65.00,DR1
+1053,2,D1120,Prophylaxis - child,,,2025-02-06 00:00:00.000,85.00,HY2
+1053,3,D1206,Topical application of fluoride varnish,,,2025-02-06 00:00:00.000,45.00,HY2
+1053,4,D1351,Sealant - per tooth,30,,2025-02-06 00:00:00.000,55.00,HY2
+1053,5,D0120,Periodic oral evaluation,,,2025-08-14 00:00:00.000,65.00,DR1
+1053,6,D1120,Prophylaxis - child,,,2025-08-14 00:00:00.000,85.00,HY2
+1053,7,D1206,Topical application of fluoride varnish,,,2025-08-14 00:00:00.000,45.00,HY2
+1053,8,D0120,Periodic oral evaluation,,,2026-02-09 00:00:00.000,65.00,DR1
+1053,9,D1120,Prophylaxis - child,,,2026-02-09 00:00:00.000,85.00,HY2
+1053,10,D1206,Topical application of fluoride varnish,,,2026-02-09 00:00:00.000,45.00,HY2
+1053,11,D0120,Periodic oral evaluation,,,2026-08-24 00:00:00.000,65.00,DR1
+1053,12,D1120,Prophylaxis - child,,,2026-08-24 00:00:00.000,85.00,HY2
+1053,13,D1206,Topical application of fluoride varnish,,,2026-08-24 00:00:00.000,45.00,HY2
+1054,1,D0120,Periodic oral evaluation,,,2025-02-07 00:00:00.000,65.00,DR2
+1054,2,D1110,Prophylaxis - adult,,,2025-02-07 00:00:00.000,120.00,HY2
+1054,3,D0274,Bitewings - four images,,,2025-02-07 00:00:00.000,75.00,HY2
+1054,4,D0120,Periodic oral evaluation,,,2025-08-13 00:00:00.000,65.00,DR2
+1054,5,D1110,Prophylaxis - adult,,,2025-08-13 00:00:00.000,120.00,HY2
+1054,6,D0120,Periodic oral evaluation,,,2026-02-16 00:00:00.000,65.00,DR2
+1054,7,D1110,Prophylaxis - adult,,,2026-02-16 00:00:00.000,120.00,HY2
+1054,8,D0274,Bitewings - four images,,,2026-02-16 00:00:00.000,75.00,HY2
+1054,9,D0120,Periodic oral evaluation,,,2026-08-27 00:00:00.000,65.00,DR2
+1054,10,D1110,Prophylaxis - adult,,,2026-08-27 00:00:00.000,120.00,HY2
+1055,1,D0120,Periodic oral evaluation,,,2025-01-24 00:00:00.000,65.00,DR1
+1055,2,D1110,Prophylaxis - adult,,,2025-01-24 00:00:00.000,120.00,HY1
+1055,3,D0274,Bitewings - four images,,,2025-01-24 00:00:00.000,75.00,HY1
+1055,4,D0120,Periodic oral evaluation,,,2025-08-12 00:00:00.000,65.00,DR1
+1055,5,D1110,Prophylaxis - adult,,,2025-08-12 00:00:00.000,120.00,HY1
+1055,6,D0120,Periodic oral evaluation,,,2026-01-30 00:00:00.000,65.00,DR1
+1055,7,D1110,Prophylaxis - adult,,,2026-01-30 00:00:00.000,120.00,HY1
+1055,8,D0274,Bitewings - four images,,,2026-01-30 00:00:00.000,75.00,HY1
+1055,9,D0120,Periodic oral evaluation,,,2026-08-14 00:00:00.000,65.00,DR1
+1055,10,D1110,Prophylaxis - adult,,,2026-08-14 00:00:00.000,120.00,HY1
+1056,1,D0120,Periodic oral evaluation,,,2025-02-14 00:00:00.000,65.00,DR2
+1056,2,D1110,Prophylaxis - adult,,,2025-02-14 00:00:00.000,120.00,HY2
+1056,3,D0274,Bitewings - four images,,,2025-02-14 00:00:00.000,75.00,HY2
+1056,4,D0120,Periodic oral evaluation,,,2025-08-25 00:00:00.000,65.00,DR2
+1056,5,D1110,Prophylaxis - adult,,,2025-08-25 00:00:00.000,120.00,HY2
+1056,6,D0120,Periodic oral evaluation,,,2026-02-25 00:00:00.000,65.00,DR2
+1056,7,D1110,Prophylaxis - adult,,,2026-02-25 00:00:00.000,120.00,HY2
+1056,8,D0274,Bitewings - four images,,,2026-02-25 00:00:00.000,75.00,HY2
+1056,9,D0120,Periodic oral evaluation,,,2026-09-04 00:00:00.000,65.00,DR2
+1056,10,D1110,Prophylaxis - adult,,,2026-09-04 00:00:00.000,120.00,HY2
+1057,1,D0120,Periodic oral evaluation,,,2025-01-20 00:00:00.000,65.00,DR2
+1057,2,D1110,Prophylaxis - adult,,,2025-01-20 00:00:00.000,120.00,HY1
+1057,3,D0274,Bitewings - four images,,,2025-01-20 00:00:00.000,75.00,HY1
+1057,4,D0120,Periodic oral evaluation,,,2025-07-21 00:00:00.000,65.00,DR2
+1057,5,D1110,Prophylaxis - adult,,,2025-07-21 00:00:00.000,120.00,HY1
+1057,6,D0120,Periodic oral evaluation,,,2026-01-23 00:00:00.000,65.00,DR2
+1057,7,D1110,Prophylaxis - adult,,,2026-01-23 00:00:00.000,120.00,HY1
+1057,8,D0274,Bitewings - four images,,,2026-01-23 00:00:00.000,75.00,HY1
+1057,9,D0120,Periodic oral evaluation,,,2026-07-21 00:00:00.000,65.00,DR2
+1057,10,D1110,Prophylaxis - adult,,,2026-07-21 00:00:00.000,120.00,HY1
+1058,1,D0120,Periodic oral evaluation,,,2025-02-07 00:00:00.000,65.00,DR1
+1058,2,D1110,Prophylaxis - adult,,,2025-02-07 00:00:00.000,120.00,HY1
+1058,3,D0274,Bitewings - four images,,,2025-02-07 00:00:00.000,75.00,HY1
+1058,4,D0120,Periodic oral evaluation,,,2025-08-26 00:00:00.000,65.00,DR1
+1058,5,D1110,Prophylaxis - adult,,,2025-08-26 00:00:00.000,120.00,HY1
+1058,6,D0120,Periodic oral evaluation,,,2026-02-20 00:00:00.000,65.00,DR1
+1058,7,D1110,Prophylaxis - adult,,,2026-02-20 00:00:00.000,120.00,HY1
+1058,8,D0274,Bitewings - four images,,,2026-02-20 00:00:00.000,75.00,HY1
+1058,9,D0120,Periodic oral evaluation,,,2026-08-26 00:00:00.000,65.00,DR1
+1058,10,D1110,Prophylaxis - adult,,,2026-08-26 00:00:00.000,120.00,HY1
+1059,1,D0120,Periodic oral evaluation,,,2025-01-28 00:00:00.000,65.00,DR1
+1059,2,D1110,Prophylaxis - adult,,,2025-01-28 00:00:00.000,120.00,HY2
+1059,3,D0274,Bitewings - four images,,,2025-01-28 00:00:00.000,75.00,HY2
+1059,4,D0120,Periodic oral evaluation,,,2025-07-25 00:00:00.000,65.00,DR1
+1059,5,D1110,Prophylaxis - adult,,,2025-07-25 00:00:00.000,120.00,HY2
+1059,6,D2391,"Resin-based composite - one surface, posterior",28,D,2025-08-05 00:00:00.000,175.00,DR1
+1059,7,D0120,Periodic oral evaluation,,,2026-02-05 00:00:00.000,65.00,DR1
+1059,8,D1110,Prophylaxis - adult,,,2026-02-05 00:00:00.000,120.00,HY2
+1059,9,D0274,Bitewings - four images,,,2026-02-05 00:00:00.000,75.00,HY2
+1059,10,D0120,Periodic oral evaluation,,,2026-08-19 00:00:00.000,65.00,DR1
+1059,11,D1110,Prophylaxis - adult,,,2026-08-19 00:00:00.000,120.00,HY2
+1060,1,D0120,Periodic oral evaluation,,,2025-01-13 00:00:00.000,65.00,DR2
+1060,2,D1110,Prophylaxis - adult,,,2025-01-13 00:00:00.000,120.00,HY1
+1060,3,D0274,Bitewings - four images,,,2025-01-13 00:00:00.000,75.00,HY1
+1060,4,D0120,Periodic oral evaluation,,,2025-07-02 00:00:00.000,65.00,DR2
+1060,5,D1110,Prophylaxis - adult,,,2025-07-02 00:00:00.000,120.00,HY1
+1060,6,D0120,Periodic oral evaluation,,,2026-01-19 00:00:00.000,65.00,DR2
+1060,7,D1110,Prophylaxis - adult,,,2026-01-19 00:00:00.000,120.00,HY1
+1060,8,D0274,Bitewings - four images,,,2026-01-19 00:00:00.000,75.00,HY1
+1060,9,D0120,Periodic oral evaluation,,,2026-07-22 00:00:00.000,65.00,DR2
+1060,10,D1110,Prophylaxis - adult,,,2026-07-22 00:00:00.000,120.00,HY1
+1061,1,D0120,Periodic oral evaluation,,,2025-01-13 00:00:00.000,65.00,DR2
+1061,2,D1110,Prophylaxis - adult,,,2025-01-13 00:00:00.000,120.00,HY2
+1061,3,D0274,Bitewings - four images,,,2025-01-13 00:00:00.000,75.00,HY2
+1061,4,D0120,Periodic oral evaluation,,,2025-07-08 00:00:00.000,65.00,DR2
+1061,5,D1110,Prophylaxis - adult,,,2025-07-08 00:00:00.000,120.00,HY2
+1061,6,D0120,Periodic oral evaluation,,,2026-01-20 00:00:00.000,65.00,DR2
+1061,7,D1110,Prophylaxis - adult,,,2026-01-20 00:00:00.000,120.00,HY2
+1061,8,D0274,Bitewings - four images,,,2026-01-20 00:00:00.000,75.00,HY2
+1061,9,D0120,Periodic oral evaluation,,,2026-07-21 00:00:00.000,65.00,DR2
+1061,10,D1110,Prophylaxis - adult,,,2026-07-21 00:00:00.000,120.00,HY2
+1062,1,D0120,Periodic oral evaluation,,,2025-01-30 00:00:00.000,65.00,DR1
+1062,2,D1110,Prophylaxis - adult,,,2025-01-30 00:00:00.000,120.00,HY2
+1062,3,D0274,Bitewings - four images,,,2025-01-30 00:00:00.000,75.00,HY2
+1062,4,D0120,Periodic oral evaluation,,,2025-07-22 00:00:00.000,65.00,DR1
+1062,5,D1110,Prophylaxis - adult,,,2025-07-22 00:00:00.000,120.00,HY2
+1062,6,D0120,Periodic oral evaluation,,,2026-02-02 00:00:00.000,65.00,DR1
+1062,7,D1110,Prophylaxis - adult,,,2026-02-02 00:00:00.000,120.00,HY2
+1062,8,D0274,Bitewings - four images,,,2026-02-02 00:00:00.000,75.00,HY2
+1062,9,D0120,Periodic oral evaluation,,,2026-08-14 00:00:00.000,65.00,DR1
+1062,10,D1110,Prophylaxis - adult,,,2026-08-14 00:00:00.000,120.00,HY2
+1062,11,D2393,"Resin-based composite - three surfaces, posterior",19,MDL,2026-09-08 00:00:00.000,255.00,DR1
+1063,1,D0120,Periodic oral evaluation,,,2025-01-27 00:00:00.000,65.00,DR1
+1063,2,D1120,Prophylaxis - child,,,2025-01-27 00:00:00.000,85.00,HY1
+1063,3,D1206,Topical application of fluoride varnish,,,2025-01-27 00:00:00.000,45.00,HY1
+1063,4,D0120,Periodic oral evaluation,,,2025-07-28 00:00:00.000,65.00,DR1
+1063,5,D1120,Prophylaxis - child,,,2025-07-28 00:00:00.000,85.00,HY1
+1063,6,D1206,Topical application of fluoride varnish,,,2025-07-28 00:00:00.000,45.00,HY1
+1063,7,D0120,Periodic oral evaluation,,,2026-02-13 00:00:00.000,65.00,DR1
+1063,8,D1120,Prophylaxis - child,,,2026-02-13 00:00:00.000,85.00,HY1
+1063,9,D1206,Topical application of fluoride varnish,,,2026-02-13 00:00:00.000,45.00,HY1
+1063,10,D0120,Periodic oral evaluation,,,2026-08-07 00:00:00.000,65.00,DR1
+1063,11,D1120,Prophylaxis - child,,,2026-08-07 00:00:00.000,85.00,HY1
+1063,12,D1206,Topical application of fluoride varnish,,,2026-08-07 00:00:00.000,45.00,HY1
+1064,1,D0120,Periodic oral evaluation,,,2025-01-28 00:00:00.000,65.00,DR1
+1064,2,D1110,Prophylaxis - adult,,,2025-01-28 00:00:00.000,120.00,HY1
+1064,3,D0274,Bitewings - four images,,,2025-01-28 00:00:00.000,75.00,HY1
+1064,4,D0120,Periodic oral evaluation,,,2025-08-05 00:00:00.000,65.00,DR1
+1064,5,D1110,Prophylaxis - adult,,,2025-08-05 00:00:00.000,120.00,HY1
+1064,6,D0120,Periodic oral evaluation,,,2026-02-11 00:00:00.000,65.00,DR1
+1064,7,D1110,Prophylaxis - adult,,,2026-02-11 00:00:00.000,120.00,HY1
+1064,8,D0274,Bitewings - four images,,,2026-02-11 00:00:00.000,75.00,HY1
+1064,9,D0120,Periodic oral evaluation,,,2026-08-04 00:00:00.000,65.00,DR1
+1064,10,D1110,Prophylaxis - adult,,,2026-08-04 00:00:00.000,120.00,HY1
+1065,1,D0120,Periodic oral evaluation,,,2025-01-09 00:00:00.000,65.00,DR1
+1065,2,D1110,Prophylaxis - adult,,,2025-01-09 00:00:00.000,120.00,HY2
+1065,3,D0274,Bitewings - four images,,,2025-01-09 00:00:00.000,75.00,HY2
+1065,4,D0120,Periodic oral evaluation,,,2025-07-17 00:00:00.000,65.00,DR1
+1065,5,D1110,Prophylaxis - adult,,,2025-07-17 00:00:00.000,120.00,HY2
+1065,6,D0120,Periodic oral evaluation,,,2026-01-09 00:00:00.000,65.00,DR1
+1065,7,D1110,Prophylaxis - adult,,,2026-01-09 00:00:00.000,120.00,HY2
+1065,8,D0274,Bitewings - four images,,,2026-01-09 00:00:00.000,75.00,HY2
+1065,9,D0120,Periodic oral evaluation,,,2026-07-06 00:00:00.000,65.00,DR1
+1065,10,D1110,Prophylaxis - adult,,,2026-07-06 00:00:00.000,120.00,HY2
+1066,1,D0120,Periodic oral evaluation,,,2025-01-29 00:00:00.000,65.00,DR1
+1066,2,D1120,Prophylaxis - child,,,2025-01-29 00:00:00.000,85.00,HY1
+1066,3,D1206,Topical application of fluoride varnish,,,2025-01-29 00:00:00.000,45.00,HY1
+1066,4,D1351,Sealant - per tooth,3,,2025-01-29 00:00:00.000,55.00,HY1
+1066,5,D0120,Periodic oral evaluation,,,2025-08-05 00:00:00.000,65.00,DR1
+1066,6,D1120,Prophylaxis - child,,,2025-08-05 00:00:00.000,85.00,HY1
+1066,7,D1206,Topical application of fluoride varnish,,,2025-08-05 00:00:00.000,45.00,HY1
+1066,8,D0120,Periodic oral evaluation,,,2026-01-27 00:00:00.000,65.00,DR1
+1066,9,D1120,Prophylaxis - child,,,2026-01-27 00:00:00.000,85.00,HY1
+1066,10,D1206,Topical application of fluoride varnish,,,2026-01-27 00:00:00.000,45.00,HY1
+1066,11,D0120,Periodic oral evaluation,,,2026-07-17 00:00:00.000,65.00,DR1
+1066,12,D1120,Prophylaxis - child,,,2026-07-17 00:00:00.000,85.00,HY1
+1066,13,D1206,Topical application of fluoride varnish,,,2026-07-17 00:00:00.000,45.00,HY1
+1067,1,D0120,Periodic oral evaluation,,,2025-01-06 00:00:00.000,65.00,DR1
+1067,2,D1120,Prophylaxis - child,,,2025-01-06 00:00:00.000,85.00,HY2
+1067,3,D1206,Topical application of fluoride varnish,,,2025-01-06 00:00:00.000,45.00,HY2
+1067,4,D1351,Sealant - per tooth,3,,2025-01-06 00:00:00.000,55.00,HY2
+1067,5,D0120,Periodic oral evaluation,,,2025-07-14 00:00:00.000,65.00,DR1
+1067,6,D1120,Prophylaxis - child,,,2025-07-14 00:00:00.000,85.00,HY2
+1067,7,D1206,Topical application of fluoride varnish,,,2025-07-14 00:00:00.000,45.00,HY2
+1067,8,D0120,Periodic oral evaluation,,,2026-01-19 00:00:00.000,65.00,DR1
+1067,9,D1110,Prophylaxis - adult,,,2026-01-19 00:00:00.000,120.00,HY2
+1067,10,D0274,Bitewings - four images,,,2026-01-19 00:00:00.000,75.00,HY2
+1067,11,D0120,Periodic oral evaluation,,,2026-08-03 00:00:00.000,65.00,DR1
+1067,12,D1110,Prophylaxis - adult,,,2026-08-03 00:00:00.000,120.00,HY2
+1068,1,D0120,Periodic oral evaluation,,,2025-01-20 00:00:00.000,65.00,DR1
+1068,2,D1110,Prophylaxis - adult,,,2025-01-20 00:00:00.000,120.00,HY2
+1068,3,D0274,Bitewings - four images,,,2025-01-20 00:00:00.000,75.00,HY2
+1068,4,D0120,Periodic oral evaluation,,,2025-07-24 00:00:00.000,65.00,DR1
+1068,5,D1110,Prophylaxis - adult,,,2025-07-24 00:00:00.000,120.00,HY2
+1068,6,D2150,"Amalgam - two surfaces, primary or permanent",30,BM,2025-08-04 00:00:00.000,180.00,DR1
+1068,7,D0120,Periodic oral evaluation,,,2026-01-23 00:00:00.000,65.00,DR1
+1068,8,D1110,Prophylaxis - adult,,,2026-01-23 00:00:00.000,120.00,HY2
+1068,9,D0274,Bitewings - four images,,,2026-01-23 00:00:00.000,75.00,HY2
+1068,10,D0120,Periodic oral evaluation,,,2026-07-20 00:00:00.000,65.00,DR1
+1068,11,D1110,Prophylaxis - adult,,,2026-07-20 00:00:00.000,120.00,HY2
+1069,1,D0120,Periodic oral evaluation,,,2025-01-07 00:00:00.000,65.00,DR2
+1069,2,D1120,Prophylaxis - child,,,2025-01-07 00:00:00.000,85.00,HY2
+1069,3,D1206,Topical application of fluoride varnish,,,2025-01-07 00:00:00.000,45.00,HY2
+1069,4,D1351,Sealant - per tooth,3,,2025-01-07 00:00:00.000,55.00,HY2
+1069,5,D0120,Periodic oral evaluation,,,2025-07-25 00:00:00.000,65.00,DR2
+1069,6,D1120,Prophylaxis - child,,,2025-07-25 00:00:00.000,85.00,HY2
+1069,7,D1206,Topical application of fluoride varnish,,,2025-07-25 00:00:00.000,45.00,HY2
+1069,8,D2150,"Amalgam - two surfaces, primary or permanent",20,LB,2025-08-11 00:00:00.000,180.00,DR2
+1069,9,D0120,Periodic oral evaluation,,,2026-01-14 00:00:00.000,65.00,DR2
+1069,10,D1120,Prophylaxis - child,,,2026-01-14 00:00:00.000,85.00,HY2
+1069,11,D1206,Topical application of fluoride varnish,,,2026-01-14 00:00:00.000,45.00,HY2
+1069,12,D0120,Periodic oral evaluation,,,2026-07-03 00:00:00.000,65.00,DR2
+1069,13,D1110,Prophylaxis - adult,,,2026-07-03 00:00:00.000,120.00,HY2
+1070,1,D0120,Periodic oral evaluation,,,2025-01-28 00:00:00.000,65.00,DR2
+1070,2,D1110,Prophylaxis - adult,,,2025-01-28 00:00:00.000,120.00,HY2
+1070,3,D0274,Bitewings - four images,,,2025-01-28 00:00:00.000,75.00,HY2
+1070,4,D0120,Periodic oral evaluation,,,2025-07-28 00:00:00.000,65.00,DR2
+1070,5,D1110,Prophylaxis - adult,,,2025-07-28 00:00:00.000,120.00,HY2
+1070,6,D0120,Periodic oral evaluation,,,2026-01-23 00:00:00.000,65.00,DR2
+1070,7,D1110,Prophylaxis - adult,,,2026-01-23 00:00:00.000,120.00,HY2
+1070,8,D0274,Bitewings - four images,,,2026-01-23 00:00:00.000,75.00,HY2
+1070,9,D0120,Periodic oral evaluation,,,2026-07-23 00:00:00.000,65.00,DR2
+1070,10,D1110,Prophylaxis - adult,,,2026-07-23 00:00:00.000,120.00,HY2
+1071,1,D0120,Periodic oral evaluation,,,2025-02-12 00:00:00.000,65.00,DR1
+1071,2,D1110,Prophylaxis - adult,,,2025-02-12 00:00:00.000,120.00,HY2
+1071,3,D0274,Bitewings - four images,,,2025-02-12 00:00:00.000,75.00,HY2
+1071,4,D2391,"Resin-based composite - one surface, posterior",14,B,2025-02-28 00:00:00.000,175.00,DR1
+1071,5,D0120,Periodic oral evaluation,,,2025-08-18 00:00:00.000,65.00,DR1
+1071,6,D1110,Prophylaxis - adult,,,2025-08-18 00:00:00.000,120.00,HY2
+1071,7,D2150,"Amalgam - two surfaces, primary or permanent",3,OB,2025-09-01 00:00:00.000,180.00,DR1
+1071,8,D0120,Periodic oral evaluation,,,2026-02-04 00:00:00.000,65.00,DR1
+1071,9,D1110,Prophylaxis - adult,,,2026-02-04 00:00:00.000,120.00,HY2
+1071,10,D0274,Bitewings - four images,,,2026-02-04 00:00:00.000,75.00,HY2
+1071,11,D2150,"Amalgam - two surfaces, primary or permanent",31,BO,2026-03-02 00:00:00.000,180.00,DR1
+1071,12,D0120,Periodic oral evaluation,,,2026-08-05 00:00:00.000,65.00,DR1
+1071,13,D1110,Prophylaxis - adult,,,2026-08-05 00:00:00.000,120.00,HY2
+1071,14,D2150,"Amalgam - two surfaces, primary or permanent",13,LD,2026-08-19 00:00:00.000,180.00,DR1
+1072,1,D0120,Periodic oral evaluation,,,2025-01-13 00:00:00.000,65.00,DR2
+1072,2,D1120,Prophylaxis - child,,,2025-01-13 00:00:00.000,85.00,HY2
+1072,3,D1206,Topical application of fluoride varnish,,,2025-01-13 00:00:00.000,45.00,HY2
+1072,4,D0120,Periodic oral evaluation,,,2025-07-18 00:00:00.000,65.00,DR2
+1072,5,D1120,Prophylaxis - child,,,2025-07-18 00:00:00.000,85.00,HY2
+1072,6,D1206,Topical application of fluoride varnish,,,2025-07-18 00:00:00.000,45.00,HY2
+1072,7,D0120,Periodic oral evaluation,,,2026-01-12 00:00:00.000,65.00,DR2
+1072,8,D1120,Prophylaxis - child,,,2026-01-12 00:00:00.000,85.00,HY2
+1072,9,D1206,Topical application of fluoride varnish,,,2026-01-12 00:00:00.000,45.00,HY2
+1072,10,D0120,Periodic oral evaluation,,,2026-07-22 00:00:00.000,65.00,DR2
+1072,11,D1120,Prophylaxis - child,,,2026-07-22 00:00:00.000,85.00,HY2
+1072,12,D1206,Topical application of fluoride varnish,,,2026-07-22 00:00:00.000,45.00,HY2
+1073,1,D0120,Periodic oral evaluation,,,2025-01-17 00:00:00.000,65.00,DR1
+1073,2,D1120,Prophylaxis - child,,,2025-01-17 00:00:00.000,85.00,HY1
+1073,3,D1206,Topical application of fluoride varnish,,,2025-01-17 00:00:00.000,45.00,HY1
+1073,4,D1351,Sealant - per tooth,30,,2025-01-17 00:00:00.000,55.00,HY1
+1073,5,D0120,Periodic oral evaluation,,,2025-08-05 00:00:00.000,65.00,DR1
+1073,6,D1120,Prophylaxis - child,,,2025-08-05 00:00:00.000,85.00,HY1
+1073,7,D1206,Topical application of fluoride varnish,,,2025-08-05 00:00:00.000,45.00,HY1
+1073,8,D0120,Periodic oral evaluation,,,2026-02-16 00:00:00.000,65.00,DR1
+1073,9,D1120,Prophylaxis - child,,,2026-02-16 00:00:00.000,85.00,HY1
+1073,10,D1206,Topical application of fluoride varnish,,,2026-02-16 00:00:00.000,45.00,HY1
+1073,11,D0120,Periodic oral evaluation,,,2026-08-31 00:00:00.000,65.00,DR1
+1073,12,D1120,Prophylaxis - child,,,2026-08-31 00:00:00.000,85.00,HY1
+1073,13,D1206,Topical application of fluoride varnish,,,2026-08-31 00:00:00.000,45.00,HY1
+1073,14,D2391,"Resin-based composite - one surface, posterior",30,B,2026-09-15 00:00:00.000,175.00,DR1
+1074,1,D0120,Periodic oral evaluation,,,2025-01-15 00:00:00.000,65.00,DR2
+1074,2,D1120,Prophylaxis - child,,,2025-01-15 00:00:00.000,85.00,HY2
+1074,3,D1206,Topical application of fluoride varnish,,,2025-01-15 00:00:00.000,45.00,HY2
+1074,4,D1351,Sealant - per tooth,14,,2025-01-15 00:00:00.000,55.00,HY2
+1074,5,D0120,Periodic oral evaluation,,,2025-07-18 00:00:00.000,65.00,DR2
+1074,6,D1120,Prophylaxis - child,,,2025-07-18 00:00:00.000,85.00,HY2
+1074,7,D1206,Topical application of fluoride varnish,,,2025-07-18 00:00:00.000,45.00,HY2
+1074,8,D0120,Periodic oral evaluation,,,2026-01-19 00:00:00.000,65.00,DR2
+1074,9,D1120,Prophylaxis - child,,,2026-01-19 00:00:00.000,85.00,HY2
+1074,10,D1206,Topical application of fluoride varnish,,,2026-01-19 00:00:00.000,45.00,HY2
+1074,11,D0120,Periodic oral evaluation,,,2026-07-20 00:00:00.000,65.00,DR2
+1074,12,D1120,Prophylaxis - child,,,2026-07-20 00:00:00.000,85.00,HY2
+1074,13,D1206,Topical application of fluoride varnish,,,2026-07-20 00:00:00.000,45.00,HY2
+1075,1,D0120,Periodic oral evaluation,,,2025-01-13 00:00:00.000,65.00,DR2
+1075,2,D1110,Prophylaxis - adult,,,2025-01-13 00:00:00.000,120.00,HY2
+1075,3,D0274,Bitewings - four images,,,2025-01-13 00:00:00.000,75.00,HY2
+1075,4,D0120,Periodic oral evaluation,,,2025-07-09 00:00:00.000,65.00,DR2
+1075,5,D1110,Prophylaxis - adult,,,2025-07-09 00:00:00.000,120.00,HY2
+1075,6,D0120,Periodic oral evaluation,,,2026-01-06 00:00:00.000,65.00,DR2
+1075,7,D1110,Prophylaxis - adult,,,2026-01-06 00:00:00.000,120.00,HY2
+1075,8,D0274,Bitewings - four images,,,2026-01-06 00:00:00.000,75.00,HY2
+1075,9,D0120,Periodic oral evaluation,,,2026-07-22 00:00:00.000,65.00,DR2
+1075,10,D1110,Prophylaxis - adult,,,2026-07-22 00:00:00.000,120.00,HY2
+1076,1,D0120,Periodic oral evaluation,,,2025-01-29 00:00:00.000,65.00,DR1
+1076,2,D1110,Prophylaxis - adult,,,2025-01-29 00:00:00.000,120.00,HY2
+1076,3,D0274,Bitewings - four images,,,2025-01-29 00:00:00.000,75.00,HY2
+1076,4,D0120,Periodic oral evaluation,,,2025-07-29 00:00:00.000,65.00,DR1
+1076,5,D1110,Prophylaxis - adult,,,2025-07-29 00:00:00.000,120.00,HY2
+1076,6,D0120,Periodic oral evaluation,,,2026-01-22 00:00:00.000,65.00,DR1
+1076,7,D1110,Prophylaxis - adult,,,2026-01-22 00:00:00.000,120.00,HY2
+1076,8,D0274,Bitewings - four images,,,2026-01-22 00:00:00.000,75.00,HY2
+1076,9,D0120,Periodic oral evaluation,,,2026-07-30 00:00:00.000,65.00,DR1
+1076,10,D1110,Prophylaxis - adult,,,2026-07-30 00:00:00.000,120.00,HY2
+1077,1,D0120,Periodic oral evaluation,,,2025-02-12 00:00:00.000,65.00,DR1
+1077,2,D1120,Prophylaxis - child,,,2025-02-12 00:00:00.000,85.00,HY2
+1077,3,D1206,Topical application of fluoride varnish,,,2025-02-12 00:00:00.000,45.00,HY2
+1077,4,D0120,Periodic oral evaluation,,,2025-08-11 00:00:00.000,65.00,DR1
+1077,5,D1120,Prophylaxis - child,,,2025-08-11 00:00:00.000,85.00,HY2
+1077,6,D1206,Topical application of fluoride varnish,,,2025-08-11 00:00:00.000,45.00,HY2
+1077,7,D0120,Periodic oral evaluation,,,2026-02-04 00:00:00.000,65.00,DR1
+1077,8,D1120,Prophylaxis - child,,,2026-02-04 00:00:00.000,85.00,HY2
+1077,9,D1206,Topical application of fluoride varnish,,,2026-02-04 00:00:00.000,45.00,HY2
+1077,10,D0120,Periodic oral evaluation,,,2026-08-17 00:00:00.000,65.00,DR1
+1077,11,D1120,Prophylaxis - child,,,2026-08-17 00:00:00.000,85.00,HY2
+1077,12,D1206,Topical application of fluoride varnish,,,2026-08-17 00:00:00.000,45.00,HY2
+1078,1,D0120,Periodic oral evaluation,,,2025-02-04 00:00:00.000,65.00,DR2
+1078,2,D1120,Prophylaxis - child,,,2025-02-04 00:00:00.000,85.00,HY1
+1078,3,D1206,Topical application of fluoride varnish,,,2025-02-04 00:00:00.000,45.00,HY1
+1078,4,D1351,Sealant - per tooth,3,,2025-02-04 00:00:00.000,55.00,HY1
+1078,5,D0120,Periodic oral evaluation,,,2025-08-07 00:00:00.000,65.00,DR2
+1078,6,D1120,Prophylaxis - child,,,2025-08-07 00:00:00.000,85.00,HY1
+1078,7,D1206,Topical application of fluoride varnish,,,2025-08-07 00:00:00.000,45.00,HY1
+1078,8,D0120,Periodic oral evaluation,,,2026-02-05 00:00:00.000,65.00,DR2
+1078,9,D1120,Prophylaxis - child,,,2026-02-05 00:00:00.000,85.00,HY1
+1078,10,D1206,Topical application of fluoride varnish,,,2026-02-05 00:00:00.000,45.00,HY1
+1078,11,D0120,Periodic oral evaluation,,,2026-07-29 00:00:00.000,65.00,DR2
+1078,12,D1120,Prophylaxis - child,,,2026-07-29 00:00:00.000,85.00,HY1
+1078,13,D1206,Topical application of fluoride varnish,,,2026-07-29 00:00:00.000,45.00,HY1
+1079,1,D0120,Periodic oral evaluation,,,2025-01-31 00:00:00.000,65.00,DR1
+1079,2,D1110,Prophylaxis - adult,,,2025-01-31 00:00:00.000,120.00,HY2
+1079,3,D0274,Bitewings - four images,,,2025-01-31 00:00:00.000,75.00,HY2
+1079,4,D0120,Periodic oral evaluation,,,2025-07-23 00:00:00.000,65.00,DR1
+1079,5,D1110,Prophylaxis - adult,,,2025-07-23 00:00:00.000,120.00,HY2
+1079,6,D0120,Periodic oral evaluation,,,2026-02-05 00:00:00.000,65.00,DR1
+1079,7,D1110,Prophylaxis - adult,,,2026-02-05 00:00:00.000,120.00,HY2
+1079,8,D0274,Bitewings - four images,,,2026-02-05 00:00:00.000,75.00,HY2
+1079,9,D0120,Periodic oral evaluation,,,2026-08-14 00:00:00.000,65.00,DR1
+1079,10,D1110,Prophylaxis - adult,,,2026-08-14 00:00:00.000,120.00,HY2
+1080,1,D0120,Periodic oral evaluation,,,2025-01-29 00:00:00.000,65.00,DR2
+1080,2,D1110,Prophylaxis - adult,,,2025-01-29 00:00:00.000,120.00,HY1
+1080,3,D0274,Bitewings - four images,,,2025-01-29 00:00:00.000,75.00,HY1
+1080,4,D0120,Periodic oral evaluation,,,2025-07-31 00:00:00.000,65.00,DR2
+1080,5,D1110,Prophylaxis - adult,,,2025-07-31 00:00:00.000,120.00,HY1
+1080,6,D0120,Periodic oral evaluation,,,2026-01-30 00:00:00.000,65.00,DR2
+1080,7,D1110,Prophylaxis - adult,,,2026-01-30 00:00:00.000,120.00,HY1
+1080,8,D0274,Bitewings - four images,,,2026-01-30 00:00:00.000,75.00,HY1
+1080,9,D2150,"Amalgam - two surfaces, primary or permanent",21,ML,2026-02-25 00:00:00.000,180.00,DR2
+1080,10,D0120,Periodic oral evaluation,,,2026-07-30 00:00:00.000,65.00,DR2
+1080,11,D1110,Prophylaxis - adult,,,2026-07-30 00:00:00.000,120.00,HY1
+1081,1,D0120,Periodic oral evaluation,,,2025-02-10 00:00:00.000,65.00,DR2
+1081,2,D1110,Prophylaxis - adult,,,2025-02-10 00:00:00.000,120.00,HY1
+1081,3,D0274,Bitewings - four images,,,2025-02-10 00:00:00.000,75.00,HY1
+1081,4,D0120,Periodic oral evaluation,,,2025-07-30 00:00:00.000,65.00,DR2
+1081,5,D1110,Prophylaxis - adult,,,2025-07-30 00:00:00.000,120.00,HY1
+1081,6,D0120,Periodic oral evaluation,,,2026-02-10 00:00:00.000,65.00,DR2
+1081,7,D1110,Prophylaxis - adult,,,2026-02-10 00:00:00.000,120.00,HY1
+1081,8,D0274,Bitewings - four images,,,2026-02-10 00:00:00.000,75.00,HY1
+1081,9,D0120,Periodic oral evaluation,,,2026-08-17 00:00:00.000,65.00,DR2
+1081,10,D1110,Prophylaxis - adult,,,2026-08-17 00:00:00.000,120.00,HY1
+1082,1,D0120,Periodic oral evaluation,,,2025-02-17 00:00:00.000,65.00,DR2
+1082,2,D1110,Prophylaxis - adult,,,2025-02-17 00:00:00.000,120.00,HY1
+1082,3,D0274,Bitewings - four images,,,2025-02-17 00:00:00.000,75.00,HY1
+1082,4,D0120,Periodic oral evaluation,,,2025-08-25 00:00:00.000,65.00,DR2
+1082,5,D1110,Prophylaxis - adult,,,2025-08-25 00:00:00.000,120.00,HY1
+1082,6,D0120,Periodic oral evaluation,,,2026-03-12 00:00:00.000,65.00,DR2
+1082,7,D1110,Prophylaxis - adult,,,2026-03-12 00:00:00.000,120.00,HY1
+1082,8,D0274,Bitewings - four images,,,2026-03-12 00:00:00.000,75.00,HY1
+1082,9,D0120,Periodic oral evaluation,,,2026-09-14 00:00:00.000,65.00,DR2
+1082,10,D1110,Prophylaxis - adult,,,2026-09-14 00:00:00.000,120.00,HY1
+1083,1,D0120,Periodic oral evaluation,,,2025-02-10 00:00:00.000,65.00,DR1
+1083,2,D1110,Prophylaxis - adult,,,2025-02-10 00:00:00.000,120.00,HY2
+1083,3,D0274,Bitewings - four images,,,2025-02-10 00:00:00.000,75.00,HY2
+1083,4,D0120,Periodic oral evaluation,,,2025-08-12 00:00:00.000,65.00,DR1
+1083,5,D1110,Prophylaxis - adult,,,2025-08-12 00:00:00.000,120.00,HY2
+1083,6,D0120,Periodic oral evaluation,,,2026-02-19 00:00:00.000,65.00,DR1
+1083,7,D1110,Prophylaxis - adult,,,2026-02-19 00:00:00.000,120.00,HY2
+1083,8,D0274,Bitewings - four images,,,2026-02-19 00:00:00.000,75.00,HY2
+1083,9,D0120,Periodic oral evaluation,,,2026-08-17 00:00:00.000,65.00,DR1
+1083,10,D1110,Prophylaxis - adult,,,2026-08-17 00:00:00.000,120.00,HY2
+1084,1,D0120,Periodic oral evaluation,,,2025-02-10 00:00:00.000,65.00,DR2
+1084,2,D1120,Prophylaxis - child,,,2025-02-10 00:00:00.000,85.00,HY1
+1084,3,D1206,Topical application of fluoride varnish,,,2025-02-10 00:00:00.000,45.00,HY1
+1084,4,D1351,Sealant - per tooth,19,,2025-02-10 00:00:00.000,55.00,HY1
+1084,5,D0120,Periodic oral evaluation,,,2025-08-28 00:00:00.000,65.00,DR2
+1084,6,D1120,Prophylaxis - child,,,2025-08-28 00:00:00.000,85.00,HY1
+1084,7,D1206,Topical application of fluoride varnish,,,2025-08-28 00:00:00.000,45.00,HY1
+1084,8,D0120,Periodic oral evaluation,,,2026-02-27 00:00:00.000,65.00,DR2
+1084,9,D1120,Prophylaxis - child,,,2026-02-27 00:00:00.000,85.00,HY1
+1084,10,D1206,Topical application of fluoride varnish,,,2026-02-27 00:00:00.000,45.00,HY1
+1084,11,D0120,Periodic oral evaluation,,,2026-08-24 00:00:00.000,65.00,DR2
+1084,12,D1120,Prophylaxis - child,,,2026-08-24 00:00:00.000,85.00,HY1
+1084,13,D1206,Topical application of fluoride varnish,,,2026-08-24 00:00:00.000,45.00,HY1
+1085,1,D0120,Periodic oral evaluation,,,2025-02-07 00:00:00.000,65.00,DR1
+1085,2,D1120,Prophylaxis - child,,,2025-02-07 00:00:00.000,85.00,HY2
+1085,3,D1206,Topical application of fluoride varnish,,,2025-02-07 00:00:00.000,45.00,HY2
+1085,4,D0120,Periodic oral evaluation,,,2025-08-22 00:00:00.000,65.00,DR1
+1085,5,D1120,Prophylaxis - child,,,2025-08-22 00:00:00.000,85.00,HY2
+1085,6,D1206,Topical application of fluoride varnish,,,2025-08-22 00:00:00.000,45.00,HY2
+1085,7,D0120,Periodic oral evaluation,,,2026-03-09 00:00:00.000,65.00,DR1
+1085,8,D1120,Prophylaxis - child,,,2026-03-09 00:00:00.000,85.00,HY2
+1085,9,D1206,Topical application of fluoride varnish,,,2026-03-09 00:00:00.000,45.00,HY2
+1085,10,D0120,Periodic oral evaluation,,,2026-08-28 00:00:00.000,65.00,DR1
+1085,11,D1120,Prophylaxis - child,,,2026-08-28 00:00:00.000,85.00,HY2
+1085,12,D1206,Topical application of fluoride varnish,,,2026-08-28 00:00:00.000,45.00,HY2
+1086,1,D0120,Periodic oral evaluation,,,2025-01-08 00:00:00.000,65.00,DR1
+1086,2,D1110,Prophylaxis - adult,,,2025-01-08 00:00:00.000,120.00,HY2
+1086,3,D0274,Bitewings - four images,,,2025-01-08 00:00:00.000,75.00,HY2
+1086,4,D0120,Periodic oral evaluation,,,2025-07-18 00:00:00.000,65.00,DR1
+1086,5,D1110,Prophylaxis - adult,,,2025-07-18 00:00:00.000,120.00,HY2
+1086,6,D0120,Periodic oral evaluation,,,2026-01-22 00:00:00.000,65.00,DR1
+1086,7,D1110,Prophylaxis - adult,,,2026-01-22 00:00:00.000,120.00,HY2
+1086,8,D0274,Bitewings - four images,,,2026-01-22 00:00:00.000,75.00,HY2
+1086,9,D2392,"Resin-based composite - two surfaces, posterior",29,LM,2026-02-02 00:00:00.000,210.00,DR1
+1086,10,D0120,Periodic oral evaluation,,,2026-08-04 00:00:00.000,65.00,DR1
+1086,11,D1110,Prophylaxis - adult,,,2026-08-04 00:00:00.000,120.00,HY2
+1087,1,D0120,Periodic oral evaluation,,,2025-01-23 00:00:00.000,65.00,DR1
+1087,2,D1120,Prophylaxis - child,,,2025-01-23 00:00:00.000,85.00,HY2
+1087,3,D1206,Topical application of fluoride varnish,,,2025-01-23 00:00:00.000,45.00,HY2
+1087,4,D1351,Sealant - per tooth,19,,2025-01-23 00:00:00.000,55.00,HY2
+1087,5,D0120,Periodic oral evaluation,,,2025-08-05 00:00:00.000,65.00,DR1
+1087,6,D1120,Prophylaxis - child,,,2025-08-05 00:00:00.000,85.00,HY2
+1087,7,D1206,Topical application of fluoride varnish,,,2025-08-05 00:00:00.000,45.00,HY2
+1087,8,D0120,Periodic oral evaluation,,,2026-02-17 00:00:00.000,65.00,DR1
+1087,9,D1120,Prophylaxis - child,,,2026-02-17 00:00:00.000,85.00,HY2
+1087,10,D1206,Topical application of fluoride varnish,,,2026-02-17 00:00:00.000,45.00,HY2
+1087,11,D0120,Periodic oral evaluation,,,2026-08-10 00:00:00.000,65.00,DR1
+1087,12,D1120,Prophylaxis - child,,,2026-08-10 00:00:00.000,85.00,HY2
+1087,13,D1206,Topical application of fluoride varnish,,,2026-08-10 00:00:00.000,45.00,HY2
+1088,1,D0120,Periodic oral evaluation,,,2025-01-31 00:00:00.000,65.00,DR2
+1088,2,D1110,Prophylaxis - adult,,,2025-01-31 00:00:00.000,120.00,HY2
+1088,3,D0274,Bitewings - four images,,,2025-01-31 00:00:00.000,75.00,HY2
+1088,4,D0120,Periodic oral evaluation,,,2025-08-12 00:00:00.000,65.00,DR2
+1088,5,D1110,Prophylaxis - adult,,,2025-08-12 00:00:00.000,120.00,HY2
+1088,6,D2150,"Amalgam - two surfaces, primary or permanent",29,DM,2025-08-25 00:00:00.000,180.00,DR2
+1088,7,D0120,Periodic oral evaluation,,,2026-02-27 00:00:00.000,65.00,DR2
+1088,8,D1110,Prophylaxis - adult,,,2026-02-27 00:00:00.000,120.00,HY2
+1088,9,D0274,Bitewings - four images,,,2026-02-27 00:00:00.000,75.00,HY2
+1088,10,D2150,"Amalgam - two surfaces, primary or permanent",3,DB,2026-03-19 00:00:00.000,180.00,DR2
+1088,11,D0120,Periodic oral evaluation,,,2026-08-17 00:00:00.000,65.00,DR2
+1088,12,D1110,Prophylaxis - adult,,,2026-08-17 00:00:00.000,120.00,HY2
+1089,1,D0120,Periodic oral evaluation,,,2025-01-16 00:00:00.000,65.00,DR1
+1089,2,D1110,Prophylaxis - adult,,,2025-01-16 00:00:00.000,120.00,HY1
+1089,3,D0274,Bitewings - four images,,,2025-01-16 00:00:00.000,75.00,HY1
+1089,4,D0120,Periodic oral evaluation,,,2025-07-24 00:00:00.000,65.00,DR1
+1089,5,D1110,Prophylaxis - adult,,,2025-07-24 00:00:00.000,120.00,HY1
+1089,6,D2391,"Resin-based composite - one surface, posterior",4,M,2025-08-04 00:00:00.000,175.00,DR1
+1089,7,D0120,Periodic oral evaluation,,,2026-01-14 00:00:00.000,65.00,DR1
+1089,8,D1110,Prophylaxis - adult,,,2026-01-14 00:00:00.000,120.00,HY1
+1089,9,D0274,Bitewings - four images,,,2026-01-14 00:00:00.000,75.00,HY1
+1089,10,D0120,Periodic oral evaluation,,,2026-07-13 00:00:00.000,65.00,DR1
+1089,11,D1110,Prophylaxis - adult,,,2026-07-13 00:00:00.000,120.00,HY1
+1090,1,D0120,Periodic oral evaluation,,,2025-02-03 00:00:00.000,65.00,DR1
+1090,2,D1110,Prophylaxis - adult,,,2025-02-03 00:00:00.000,120.00,HY1
+1090,3,D0274,Bitewings - four images,,,2025-02-03 00:00:00.000,75.00,HY1
+1090,4,D0120,Periodic oral evaluation,,,2025-08-12 00:00:00.000,65.00,DR1
+1090,5,D1110,Prophylaxis - adult,,,2025-08-12 00:00:00.000,120.00,HY1
+1090,6,D0120,Periodic oral evaluation,,,2026-02-06 00:00:00.000,65.00,DR1
+1090,7,D1110,Prophylaxis - adult,,,2026-02-06 00:00:00.000,120.00,HY1
+1090,8,D0274,Bitewings - four images,,,2026-02-06 00:00:00.000,75.00,HY1
+1090,9,D0120,Periodic oral evaluation,,,2026-08-17 00:00:00.000,65.00,DR1
+1090,10,D1110,Prophylaxis - adult,,,2026-08-17 00:00:00.000,120.00,HY1
+1090,11,D2392,"Resin-based composite - two surfaces, posterior",20,LD,2026-09-10 00:00:00.000,210.00,DR1
+1091,1,D0120,Periodic oral evaluation,,,2025-01-29 00:00:00.000,65.00,DR2
+1091,2,D1110,Prophylaxis - adult,,,2025-01-29 00:00:00.000,120.00,HY2
+1091,3,D0274,Bitewings - four images,,,2025-01-29 00:00:00.000,75.00,HY2
+1091,4,D2392,"Resin-based composite - two surfaces, posterior",13,LD,2025-02-05 00:00:00.000,210.00,DR2
+1091,5,D0120,Periodic oral evaluation,,,2025-07-21 00:00:00.000,65.00,DR2
+1091,6,D1110,Prophylaxis - adult,,,2025-07-21 00:00:00.000,120.00,HY2
+1091,7,D0120,Periodic oral evaluation,,,2026-01-26 00:00:00.000,65.00,DR2
+1091,8,D1110,Prophylaxis - adult,,,2026-01-26 00:00:00.000,120.00,HY2
+1091,9,D0274,Bitewings - four images,,,2026-01-26 00:00:00.000,75.00,HY2
+1091,10,D0120,Periodic oral evaluation,,,2026-07-28 00:00:00.000,65.00,DR2
+1091,11,D1110,Prophylaxis - adult,,,2026-07-28 00:00:00.000,120.00,HY2
+1091,12,D2392,"Resin-based composite - two surfaces, posterior",30,LM,2026-08-10 00:00:00.000,210.00,DR2
+1092,1,D0120,Periodic oral evaluation,,,2025-01-24 00:00:00.000,65.00,DR2
+1092,2,D1120,Prophylaxis - child,,,2025-01-24 00:00:00.000,85.00,HY1
+1092,3,D1206,Topical application of fluoride varnish,,,2025-01-24 00:00:00.000,45.00,HY1
+1092,4,D1351,Sealant - per tooth,30,,2025-01-24 00:00:00.000,55.00,HY1
+1092,5,D2391,"Resin-based composite - one surface, posterior",18,M,2025-02-13 00:00:00.000,175.00,DR2
+1092,6,D0120,Periodic oral evaluation,,,2025-07-22 00:00:00.000,65.00,DR2
+1092,7,D1120,Prophylaxis - child,,,2025-07-22 00:00:00.000,85.00,HY1
+1092,8,D1206,Topical application of fluoride varnish,,,2025-07-22 00:00:00.000,45.00,HY1
+1092,9,D0120,Periodic oral evaluation,,,2026-02-06 00:00:00.000,65.00,DR2
+1092,10,D1120,Prophylaxis - child,,,2026-02-06 00:00:00.000,85.00,HY1
+1092,11,D1206,Topical application of fluoride varnish,,,2026-02-06 00:00:00.000,45.00,HY1
+1092,12,D0120,Periodic oral evaluation,,,2026-08-10 00:00:00.000,65.00,DR2
+1092,13,D1120,Prophylaxis - child,,,2026-08-10 00:00:00.000,85.00,HY1
+1092,14,D1206,Topical application of fluoride varnish,,,2026-08-10 00:00:00.000,45.00,HY1
+1093,1,D0120,Periodic oral evaluation,,,2025-01-27 00:00:00.000,65.00,DR2
+1093,2,D1110,Prophylaxis - adult,,,2025-01-27 00:00:00.000,120.00,HY1
+1093,3,D0274,Bitewings - four images,,,2025-01-27 00:00:00.000,75.00,HY1
+1093,4,D0120,Periodic oral evaluation,,,2025-07-28 00:00:00.000,65.00,DR2
+1093,5,D1110,Prophylaxis - adult,,,2025-07-28 00:00:00.000,120.00,HY1
+1093,6,D0120,Periodic oral evaluation,,,2026-02-12 00:00:00.000,65.00,DR2
+1093,7,D1110,Prophylaxis - adult,,,2026-02-12 00:00:00.000,120.00,HY1
+1093,8,D0274,Bitewings - four images,,,2026-02-12 00:00:00.000,75.00,HY1
+1093,9,D0120,Periodic oral evaluation,,,2026-08-03 00:00:00.000,65.00,DR2
+1093,10,D1110,Prophylaxis - adult,,,2026-08-03 00:00:00.000,120.00,HY1
+1094,1,D0120,Periodic oral evaluation,,,2025-01-22 00:00:00.000,65.00,DR1
+1094,2,D1110,Prophylaxis - adult,,,2025-01-22 00:00:00.000,120.00,HY1
+1094,3,D0274,Bitewings - four images,,,2025-01-22 00:00:00.000,75.00,HY1
+1094,4,D0120,Periodic oral evaluation,,,2025-07-29 00:00:00.000,65.00,DR1
+1094,5,D1110,Prophylaxis - adult,,,2025-07-29 00:00:00.000,120.00,HY1
+1094,6,D0120,Periodic oral evaluation,,,2026-02-02 00:00:00.000,65.00,DR1
+1094,7,D1110,Prophylaxis - adult,,,2026-02-02 00:00:00.000,120.00,HY1
+1094,8,D0274,Bitewings - four images,,,2026-02-02 00:00:00.000,75.00,HY1
+1094,9,D0120,Periodic oral evaluation,,,2026-07-29 00:00:00.000,65.00,DR1
+1094,10,D1110,Prophylaxis - adult,,,2026-07-29 00:00:00.000,120.00,HY1
+1095,1,D0120,Periodic oral evaluation,,,2025-01-20 00:00:00.000,65.00,DR1
+1095,2,D1120,Prophylaxis - child,,,2025-01-20 00:00:00.000,85.00,HY1
+1095,3,D1206,Topical application of fluoride varnish,,,2025-01-20 00:00:00.000,45.00,HY1
+1095,4,D1351,Sealant - per tooth,19,,2025-01-20 00:00:00.000,55.00,HY1
+1095,5,D0120,Periodic oral evaluation,,,2025-07-29 00:00:00.000,65.00,DR1
+1095,6,D1110,Prophylaxis - adult,,,2025-07-29 00:00:00.000,120.00,HY1
+1095,7,D0120,Periodic oral evaluation,,,2026-02-11 00:00:00.000,65.00,DR1
+1095,8,D1110,Prophylaxis - adult,,,2026-02-11 00:00:00.000,120.00,HY1
+1095,9,D0274,Bitewings - four images,,,2026-02-11 00:00:00.000,75.00,HY1
+1095,10,D0120,Periodic oral evaluation,,,2026-08-11 00:00:00.000,65.00,DR1
+1095,11,D1110,Prophylaxis - adult,,,2026-08-11 00:00:00.000,120.00,HY1
+1096,1,D0120,Periodic oral evaluation,,,2025-01-17 00:00:00.000,65.00,DR1
+1096,2,D1120,Prophylaxis - child,,,2025-01-17 00:00:00.000,85.00,HY1
+1096,3,D1206,Topical application of fluoride varnish,,,2025-01-17 00:00:00.000,45.00,HY1
+1096,4,D1351,Sealant - per tooth,30,,2025-01-17 00:00:00.000,55.00,HY1
+1096,5,D0120,Periodic oral evaluation,,,2025-08-04 00:00:00.000,65.00,DR1
+1096,6,D1120,Prophylaxis - child,,,2025-08-04 00:00:00.000,85.00,HY1
+1096,7,D1206,Topical application of fluoride varnish,,,2025-08-04 00:00:00.000,45.00,HY1
+1096,8,D0120,Periodic oral evaluation,,,2026-02-02 00:00:00.000,65.00,DR1
+1096,9,D1120,Prophylaxis - child,,,2026-02-02 00:00:00.000,85.00,HY1
+1096,10,D1206,Topical application of fluoride varnish,,,2026-02-02 00:00:00.000,45.00,HY1
+1096,11,D0120,Periodic oral evaluation,,,2026-07-30 00:00:00.000,65.00,DR1
+1096,12,D1120,Prophylaxis - child,,,2026-07-30 00:00:00.000,85.00,HY1
+1096,13,D1206,Topical application of fluoride varnish,,,2026-07-30 00:00:00.000,45.00,HY1
+1097,1,D0120,Periodic oral evaluation,,,2025-01-30 00:00:00.000,65.00,DR2
+1097,2,D1120,Prophylaxis - child,,,2025-01-30 00:00:00.000,85.00,HY1
+1097,3,D1206,Topical application of fluoride varnish,,,2025-01-30 00:00:00.000,45.00,HY1
+1097,4,D1351,Sealant - per tooth,19,,2025-01-30 00:00:00.000,55.00,HY1
+1097,5,D2391,"Resin-based composite - one surface, posterior",12,M,2025-02-21 00:00:00.000,175.00,DR2
+1097,6,D0120,Periodic oral evaluation,,,2025-08-01 00:00:00.000,65.00,DR2
+1097,7,D1120,Prophylaxis - child,,,2025-08-01 00:00:00.000,85.00,HY1
+1097,8,D1206,Topical application of fluoride varnish,,,2025-08-01 00:00:00.000,45.00,HY1
+1097,9,D0120,Periodic oral evaluation,,,2026-02-03 00:00:00.000,65.00,DR2
+1097,10,D1120,Prophylaxis - child,,,2026-02-03 00:00:00.000,85.00,HY1
+1097,11,D1206,Topical application of fluoride varnish,,,2026-02-03 00:00:00.000,45.00,HY1
+1097,12,D0120,Periodic oral evaluation,,,2026-08-18 00:00:00.000,65.00,DR2
+1097,13,D1120,Prophylaxis - child,,,2026-08-18 00:00:00.000,85.00,HY1
+1097,14,D1206,Topical application of fluoride varnish,,,2026-08-18 00:00:00.000,45.00,HY1
+1098,1,D0120,Periodic oral evaluation,,,2025-02-11 00:00:00.000,65.00,DR1
+1098,2,D1110,Prophylaxis - adult,,,2025-02-11 00:00:00.000,120.00,HY1
+1098,3,D0274,Bitewings - four images,,,2025-02-11 00:00:00.000,75.00,HY1
+1098,4,D0120,Periodic oral evaluation,,,2025-08-25 00:00:00.000,65.00,DR1
+1098,5,D1110,Prophylaxis - adult,,,2025-08-25 00:00:00.000,120.00,HY1
+1098,6,D0120,Periodic oral evaluation,,,2026-03-05 00:00:00.000,65.00,DR1
+1098,7,D1110,Prophylaxis - adult,,,2026-03-05 00:00:00.000,120.00,HY1
+1098,8,D0274,Bitewings - four images,,,2026-03-05 00:00:00.000,75.00,HY1
+1098,9,D0120,Periodic oral evaluation,,,2026-09-02 00:00:00.000,65.00,DR1
+1098,10,D1110,Prophylaxis - adult,,,2026-09-02 00:00:00.000,120.00,HY1
+1099,1,D0120,Periodic oral evaluation,,,2025-02-04 00:00:00.000,65.00,DR2
+1099,2,D1110,Prophylaxis - adult,,,2025-02-04 00:00:00.000,120.00,HY1
+1099,3,D0274,Bitewings - four images,,,2025-02-04 00:00:00.000,75.00,HY1
+1099,4,D0120,Periodic oral evaluation,,,2025-08-18 00:00:00.000,65.00,DR2
+1099,5,D1110,Prophylaxis - adult,,,2025-08-18 00:00:00.000,120.00,HY1
+1099,6,D2150,"Amalgam - two surfaces, primary or permanent",28,OL,2025-09-12 00:00:00.000,180.00,DR2
+1099,7,D0120,Periodic oral evaluation,,,2026-02-12 00:00:00.000,65.00,DR2
+1099,8,D1110,Prophylaxis - adult,,,2026-02-12 00:00:00.000,120.00,HY1
+1099,9,D0274,Bitewings - four images,,,2026-02-12 00:00:00.000,75.00,HY1
+1099,10,D0120,Periodic oral evaluation,,,2026-08-13 00:00:00.000,65.00,DR2
+1099,11,D1110,Prophylaxis - adult,,,2026-08-13 00:00:00.000,120.00,HY1
+1099,12,D2150,"Amalgam - two surfaces, primary or permanent",12,BL,2026-09-01 00:00:00.000,180.00,DR2
+1100,1,D0120,Periodic oral evaluation,,,2025-01-15 00:00:00.000,65.00,DR1
+1100,2,D1110,Prophylaxis - adult,,,2025-01-15 00:00:00.000,120.00,HY2
+1100,3,D0274,Bitewings - four images,,,2025-01-15 00:00:00.000,75.00,HY2
+1100,4,D0120,Periodic oral evaluation,,,2025-08-05 00:00:00.000,65.00,DR1
+1100,5,D1110,Prophylaxis - adult,,,2025-08-05 00:00:00.000,120.00,HY2
+1100,6,D0120,Periodic oral evaluation,,,2026-02-10 00:00:00.000,65.00,DR1
+1100,7,D1110,Prophylaxis - adult,,,2026-02-10 00:00:00.000,120.00,HY2
+1100,8,D0274,Bitewings - four images,,,2026-02-10 00:00:00.000,75.00,HY2
+1100,9,D0120,Periodic oral evaluation,,,2026-08-04 00:00:00.000,65.00,DR1
+1100,10,D1110,Prophylaxis - adult,,,2026-08-04 00:00:00.000,120.00,HY2
+1029,11,D0220,Intraoral - periapical first image,19,,2026-03-10 00:00:00.000,35.00,DR1
+1029,12,D3330,"Endodontic therapy, molar tooth",19,,2026-03-10 00:00:00.000,1150.00,DR1
+1029,13,D2950,"Core buildup, including any pins when required",19,,2026-03-30 00:00:00.000,285.00,DR1
+1029,14,D2740,Crown - porcelain/ceramic,19,,2026-03-30 00:00:00.000,1250.00,DR1
+1030,11,D7210,"Extraction, erupted tooth requiring removal of bone",30,,2025-09-15 00:00:00.000,325.00,DR2
+1030,12,D6010,Surgical placement of implant body: endosteal implant,30,,2026-01-12 00:00:00.000,2200.00,DR2
+1030,13,D6065,Implant supported porcelain/ceramic crown,30,,2026-05-18 00:00:00.000,1550.00,DR2
+1034,11,WHITEN,In-office whitening (practice code),,,2026-06-25 00:00:00.000,450.00,DR1
+1035,12,NOSHOW,Missed appointment fee (practice code),,,2026-04-06 00:00:00.000,50.00,DR1
+1035,13,NOSHOW,Missed appointment fee (practice code),,,2026-08-03 00:00:00.000,50.00,DR1
+1042,12,D0140,Limited oral evaluation - problem focused,,,2026-09-02 00:00:00.000,85.00,DR2
+1042,13,D0220,Intraoral - periapical first image,14,,2026-09-02 00:00:00.000,35.00,DR2
+1042,14,D9110,Palliative treatment of dental pain - per visit,,,2026-09-02 00:00:00.000,95.00,DR2
+1025,13,D0150,Comprehensive oral evaluation,,,2026-02-04 00:00:00.000,110.00,DR1
+1025,14,D1206,Topical application of fluoride varnish,,,2026-02-04 00:00:00.000,45.00,HY1
+1025,15,D0120,Periodic oral evaluation,,,2026-08-12 00:00:00.000,65.00,DR1
+1025,16,D1206,Topical application of fluoride varnish,,,2026-08-12 00:00:00.000,45.00,HY1

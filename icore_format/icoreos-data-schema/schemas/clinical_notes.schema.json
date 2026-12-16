@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:clinical_notes.schema.json",
+  "title": "clinical_notes.csv",
+  "description": "Clinical / progress notes written by a provider. Target table: chart_notes. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/clinical_notes.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "provider_source_id",
+    "note_date",
+    "service_date",
+    "note_type",
+    "status",
+    "appointment_source_id",
+    "procedure_source_ids",
+    "tooth",
+    "code",
+    "content",
+    "signed_at"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "appointment_source_id",
+      "references": "appointments.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "procedure_source_ids",
+      "references": "procedures.csv",
+      "referencesColumn": "source_id",
+      "list": true
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ chart_notes.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ chart_notes.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "provider_source_id": {
+      "type": "string",
+      "description": "Author. → chart_notes.provider_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "providers.source_id",
+      "x-type": "ref"
+    },
+    "note_date": {
+      "type": "string",
+      "description": "When written. → chart_notes.created_at",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+      "x-type": "datetime"
+    },
+    "service_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Visit date the note is about. → chart_notes.service_date",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Visit date the note is about. → chart_notes.service_date"
+    },
+    "note_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `progress`. → chart_notes.note_type",
+          "enum": [
+            "soap",
+            "progress",
+            "treatment_plan",
+            "clinical"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `progress`. → chart_notes.note_type"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Imported notes are normally `locked`. → chart_notes.status",
+          "enum": [
+            "draft",
+            "pending_review",
+            "signed",
+            "amended",
+            "locked"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Imported notes are normally `locked`. → chart_notes.status"
+    },
+    "appointment_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ chart_notes.appointment_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "appointments.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ chart_notes.appointment_id"
+    },
+    "procedure_source_ids": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "`|`-separated procedures.csv `source_id`s the note documents. → chart_notes.treatment_plan_item_ids",
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "`|`-separated procedures.csv `source_id`s the note documents. → chart_notes.treatment_plan_item_ids"
+    },
+    "tooth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ chart_notes.tooth_number",
+          "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])$",
+          "x-type": "tooth"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ chart_notes.tooth_number"
+    },
+    "code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ chart_notes.cdt_code",
+          "pattern": "^[A-Za-z0-9.\\-]{1,20}$",
+          "maxLength": 255,
+          "x-type": "code"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ chart_notes.cdt_code"
+    },
+    "content": {
+      "type": "string",
+      "description": "Full note text. → chart_notes.content",
+      "maxLength": 65535,
+      "x-type": "string"
+    },
+    "signed_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ chart_notes.signed_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+          "x-type": "datetime"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ chart_notes.signed_at"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "provider_source_id",
+    "note_date",
+    "content"
+  ],
+  "additionalProperties": false
+}

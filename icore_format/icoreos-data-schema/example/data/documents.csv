@@ -1,0 +1,2 @@
+source_id,patient_source_id,file_path,filename,kind,document_date,mime_type,sha256,location_source_id,claim_source_id,appointment_source_id,note
+D-1,P1001,files/documents/P1001/insurance-card-front.jpg,Insurance card (front).jpg,insurance_card,2024-02-10T11:05:00,image/jpeg,bc060f33618c57a6be1ef399033f0ee63e3a69bdd332bdd08335332f691cd14c,1,,,

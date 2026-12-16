@@ -1,0 +1,158 @@
+note_id,patient_id,date_entered,user_id,note_type,description,note,tooth,surface,service_code,tran_num,status,color,locked_eod
+880001,1001,2025-02-04 09:00:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880002,1001,2025-08-04 14:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880003,1001,2026-02-19 15:00:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880004,1002,2025-01-14 09:30:00.000,DR2,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880005,1002,2025-07-11 10:30:00.000,DR2,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880006,1003,2025-08-06 13:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1120, D1206. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880007,1004,2025-02-10 14:30:00.000,DR1,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880008,1004,2026-02-23 08:30:00.000,DR1,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880009,1005,2026-08-25 08:00:00.000,DR2,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880010,1006,2025-02-24 14:30:00.000,DR1,C,Clinical note,"Pt presents for D2150. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880011,1006,2026-03-04 14:30:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880012,1006,2026-08-28 09:30:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880013,1008,2025-08-26 14:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880014,1010,2026-01-26 13:30:00.000,DR2,C,Clinical note,"D0120, D1120, D1206 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880015,1013,2025-01-15 15:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880016,1013,2026-02-09 16:00:00.000,DR2,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880017,1014,2025-01-30 08:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880018,1015,2025-07-30 08:00:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880019,1016,2025-07-21 14:30:00.000,DR2,C,Clinical note,D2393 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880020,1016,2026-07-02 11:00:00.000,DR2,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880021,1019,2025-07-15 09:00:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880022,1019,2026-01-05 13:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880023,1020,2025-01-27 10:00:00.000,DR2,C,Clinical note,"Pt presents for D2392. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880024,1021,2025-02-12 11:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880025,1021,2026-02-25 08:00:00.000,DR2,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880026,1022,2025-08-11 10:30:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880027,1022,2026-09-17 15:00:00.000,DR1,C,Clinical note,"Pt presents for D2393. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880028,1023,2026-08-12 15:00:00.000,DR1,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880029,1024,2025-02-10 10:00:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880030,1024,2025-02-28 09:00:00.000,DR1,C,Clinical note,"Pt presents for D2393. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880031,1024,2025-08-04 11:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880032,1025,2026-08-20 09:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1120, D1206. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880033,1026,2025-01-16 15:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880034,1027,2025-01-14 08:00:00.000,HY2,C,Clinical note,D4341 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880035,1027,2025-01-28 10:00:00.000,HY2,C,Clinical note,"Completed D4341. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880036,1027,2025-07-17 09:30:00.000,HY2,C,Clinical note,"Pt presents for D4910, D0120. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880037,1028,2026-06-08 14:00:00.000,HY2,C,Clinical note,"D4910, D0120, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880038,1028,2026-09-08 09:00:00.000,HY2,C,Clinical note,"Pt presents for D4910, D0120. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880039,1030,2025-08-05 14:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880040,1031,2025-01-13 15:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880041,1031,2025-08-25 15:30:00.000,DR1,C,Clinical note,D2391 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880042,1031,2026-02-03 14:30:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880043,1032,2025-01-14 08:30:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880044,1032,2025-07-29 13:00:00.000,DR1,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880045,1032,2025-08-12 11:00:00.000,DR1,C,Clinical note,D2392 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880046,1032,2026-01-27 16:00:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880047,1033,2026-08-17 08:00:00.000,DR1,C,Clinical note,D2150 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880048,1034,2026-07-16 08:30:00.000,DR2,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880049,1035,2026-01-27 08:30:00.000,DR1,C,Clinical note,D2393 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880050,1037,2025-01-20 10:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880051,1040,2025-01-28 13:30:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880052,1040,2026-02-23 09:30:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880053,1040,2026-09-14 10:30:00.000,DR1,C,Clinical note,"Pt presents for D2393. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880054,1041,2025-12-24 13:00:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880055,1042,2026-07-27 09:30:00.000,DR2,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880056,1043,2025-02-13 09:00:00.000,DR1,C,Clinical note,"Completed D2393. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880057,1043,2025-07-22 16:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880058,1043,2026-02-04 13:00:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880059,1044,2025-01-21 08:00:00.000,DR2,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880060,1044,2025-07-28 11:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880061,1045,2025-01-31 13:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880062,1046,2025-07-16 09:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880063,1046,2026-01-13 14:30:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880064,1047,2026-07-27 09:30:00.000,DR1,C,Clinical note,"D0120, D1120, D1206 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880065,1048,2025-07-14 10:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1120, D1206. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880066,1050,2025-08-14 10:00:00.000,DR2,C,Clinical note,D2392 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880067,1050,2026-01-27 16:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880068,1050,2026-08-04 09:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880069,1051,2025-07-25 15:00:00.000,DR2,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880070,1052,2026-02-17 09:00:00.000,DR1,C,Clinical note,"Completed D2391. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880071,1052,2026-07-29 11:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880072,1053,2025-08-14 15:00:00.000,DR1,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880073,1055,2026-01-30 14:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880074,1057,2025-07-21 14:30:00.000,DR2,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880075,1058,2025-02-07 10:30:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880076,1059,2025-07-25 15:00:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880077,1059,2025-08-05 14:30:00.000,DR1,C,Clinical note,"Pt presents for D2391. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880078,1059,2026-08-19 10:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880079,1060,2026-07-22 10:00:00.000,DR2,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880080,1061,2025-01-13 14:00:00.000,DR2,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880081,1062,2026-02-02 11:00:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880082,1062,2026-08-14 10:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880083,1064,2025-08-05 09:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880084,1064,2026-08-04 09:30:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880085,1065,2025-07-17 08:30:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880086,1065,2026-01-09 09:00:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880087,1066,2026-01-27 13:30:00.000,DR1,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880088,1067,2025-07-14 13:30:00.000,DR1,C,Clinical note,"D0120, D1120, D1206 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880089,1068,2026-07-20 11:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880090,1069,2025-07-25 08:30:00.000,DR2,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880091,1069,2026-01-14 15:30:00.000,DR2,C,Clinical note,"D0120, D1120, D1206 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880092,1070,2025-07-28 16:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880093,1070,2026-01-23 08:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880094,1071,2025-08-18 08:30:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880095,1071,2025-09-01 13:00:00.000,DR1,C,Clinical note,D2150 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880096,1072,2026-01-12 15:30:00.000,DR2,C,Clinical note,"D0120, D1120, D1206 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880097,1073,2026-02-16 13:00:00.000,DR1,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880098,1073,2026-08-31 13:30:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1120, D1206. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880099,1075,2025-07-09 08:30:00.000,DR2,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880100,1075,2026-01-06 11:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880101,1076,2025-01-29 08:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880102,1076,2026-01-22 13:30:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880103,1077,2026-02-04 14:30:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1120, D1206. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880104,1078,2025-02-04 13:00:00.000,DR2,C,Clinical note,"Completed D0120, D1120, D1206, D1351. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880105,1078,2025-08-07 09:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1120, D1206. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880106,1079,2025-01-31 10:00:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880107,1079,2025-07-23 10:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880108,1079,2026-02-05 13:00:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880109,1079,2026-08-14 15:30:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880110,1080,2026-01-30 09:00:00.000,DR2,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880111,1081,2025-02-10 13:00:00.000,DR2,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880112,1081,2025-07-30 10:00:00.000,DR2,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880113,1081,2026-02-10 14:00:00.000,DR2,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880114,1082,2025-02-17 13:00:00.000,DR2,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880115,1083,2025-02-10 08:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880116,1083,2025-08-12 14:30:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880117,1084,2026-02-27 08:00:00.000,DR2,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880118,1084,2026-08-24 13:30:00.000,DR2,C,Clinical note,"D0120, D1120, D1206 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880119,1085,2026-03-09 11:00:00.000,DR1,C,Clinical note,"D0120, D1120, D1206 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880120,1086,2025-01-08 08:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880121,1086,2026-08-04 14:00:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880122,1087,2025-01-23 16:00:00.000,DR1,C,Clinical note,"D0120, D1120, D1206, D1351 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880123,1087,2026-08-10 13:00:00.000,DR1,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880124,1088,2025-01-31 15:30:00.000,DR2,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880125,1088,2025-08-12 11:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880126,1088,2026-02-27 14:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880127,1088,2026-03-19 10:00:00.000,DR2,C,Clinical note,D2150 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880128,1088,2026-08-17 09:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880129,1089,2025-01-16 10:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880130,1089,2026-07-13 13:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880131,1090,2025-02-03 10:30:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880132,1091,2025-01-29 11:00:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880133,1091,2025-07-21 13:00:00.000,DR2,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880134,1092,2026-02-06 15:30:00.000,DR2,C,Clinical note,"D0120, D1120, D1206 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880135,1093,2025-01-27 08:30:00.000,DR2,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880136,1095,2026-02-11 11:00:00.000,DR1,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880137,1095,2026-08-11 13:30:00.000,DR1,C,Clinical note,"D0120, D1110 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880138,1096,2025-01-17 08:00:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1120, D1206, D1351. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880139,1096,2026-07-30 13:00:00.000,DR1,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880140,1097,2025-02-21 10:30:00.000,DR2,C,Clinical note,D2391 done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880141,1097,2025-08-01 14:00:00.000,DR2,C,Clinical note,"Completed D0120, D1120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880142,1098,2026-03-05 14:30:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110, D0274. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880143,1098,2026-09-02 10:30:00.000,DR1,C,Clinical note,"Completed D0120, D1110. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880144,1099,2025-02-04 10:00:00.000,DR2,C,Clinical note,"Completed D0120, D1110, D0274. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880145,1099,2026-09-01 08:30:00.000,DR2,C,Clinical note,"Pt presents for D2150. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880146,1100,2025-08-05 15:30:00.000,DR1,C,Clinical note,"Pt presents for D0120, D1110. Reviewed med hx, no changes. Pt tolerated well.",,,,,A,32768,Y
+880147,1100,2026-02-10 14:30:00.000,DR1,C,Clinical note,"D0120, D1110, D0274 done. BP 128/82. Discussed findings; pt to return in 6 months.",,,,,A,32768,Y
+880148,1029,2026-03-10 09:30:00.000,DR1,C,Clinical note,"Completed D0220, D3330. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880149,1029,2026-03-30 10:30:00.000,DR1,C,Clinical note,"Completed D2950, D2740. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880150,1030,2025-09-15 16:00:00.000,DR2,C,Clinical note,"Completed D7210. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880151,1034,2026-06-25 15:30:00.000,DR1,C,Clinical note,WHITEN done. BP 128/82. Discussed findings; pt to return in 6 months.,,,,,A,32768,Y
+880152,1025,2026-08-12 13:30:00.000,DR1,C,Clinical note,"Completed D0120, D1206. Light calculus, generalized gingivitis. OHI given: floss daily.",,,,,A,32768,Y
+880153,1031,2026-05-20 10:15:00.000,AS1,A,Account note,"Called Bluebonnet re: denied claim. Prophy frequency 2/yr already used. Pt notified, balance due.",,,,,A,0,Y
+880154,1009,2026-09-01 14:00:00.000,AS1,A,Account note,Statement #3 sent. No response to calls. Consider payment plan.,,,,,A,0,Y
+880155,1010,2026-03-03 09:00:00.000,AS1,A,Account note,Mother speaks Spanish only - use interpreter line. Bring Medicaid card each visit.,,,,,A,0,Y
+880156,1024,2025-02-10 11:30:00.000,AS1,A,Account note,PREMED REQUIRED before any treatment - amoxicillin 2g 1 hr prior.,,,,,A,0,Y
+880157,1007,2026-08-15 16:45:00.000,AS1,A,Account note,Pt has credit on account; apply to next visit unless refund requested.,,,,,A,0,Y

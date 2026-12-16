@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:fee_schedules.schema.json",
+  "title": "fee_schedules.csv",
+  "description": "One row per schedule × procedure code (× office/provider when fees differ). Must include the office UCR schedule. Target table: fee_schedules. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/fee_schedules.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "schedule_name",
+    "network_type",
+    "code",
+    "fee",
+    "location_source_id",
+    "provider_source_id",
+    "description",
+    "effective_from",
+    "effective_until"
+  ],
+  "x-primary-key": [
+    "schedule_name",
+    "code",
+    "location_source_id",
+    "provider_source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "schedule_name": {
+      "type": "string",
+      "description": "e.g. `UCR`, `Delta PPO`. Referenced by plans/policies. → fee_schedules.schedule_name",
+      "maxLength": 64,
+      "x-type": "string"
+    },
+    "network_type": {
+      "type": "string",
+      "description": "→ fee_schedules.network_type",
+      "enum": [
+        "ucr",
+        "in_network",
+        "out_of_network",
+        "copay",
+        "fixed_benefit"
+      ],
+      "x-type": "enum"
+    },
+    "code": {
+      "type": "string",
+      "description": "→ fee_schedules.cdt_code",
+      "pattern": "^[A-Za-z0-9.\\-]{1,20}$",
+      "maxLength": 63,
+      "x-type": "code"
+    },
+    "fee": {
+      "type": "string",
+      "description": "→ fee_schedules.fee",
+      "pattern": "^\\d+(\\.\\d{1,2})?$",
+      "x-type": "money"
+    },
+    "location_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Only if this fee is for one office. → fee_schedules.location_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "locations.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Only if this fee is for one office. → fee_schedules.location_id"
+    },
+    "provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Only if this fee is for one provider. → fee_schedules.provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Only if this fee is for one provider. → fee_schedules.provider_id"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Practice's description of the code. → fee_schedules.custom_description",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Practice's description of the code. → fee_schedules.custom_description"
+    },
+    "effective_from": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ fee_schedules.effective_from",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ fee_schedules.effective_from"
+    },
+    "effective_until": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ fee_schedules.effective_until",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ fee_schedules.effective_until"
+    }
+  },
+  "required": [
+    "schedule_name",
+    "network_type",
+    "code",
+    "fee"
+  ],
+  "additionalProperties": false
+}

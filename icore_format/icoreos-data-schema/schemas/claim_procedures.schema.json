@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:claim_procedures.schema.json",
+  "title": "claim_procedures.csv",
+  "description": "Lines of each claim, with the payer's adjudication when known. Target table: claim_procedures. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/claim_procedures.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "claim_source_id",
+    "procedure_source_id",
+    "line_number",
+    "code",
+    "description",
+    "service_date",
+    "tooth",
+    "surfaces",
+    "provider_source_id",
+    "fee",
+    "insurance_estimate",
+    "allowed_amount",
+    "deductible",
+    "insurance_paid",
+    "writeoff",
+    "patient_portion",
+    "remarks"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "claim_source_id",
+      "references": "claims.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "procedure_source_id",
+      "references": "procedures.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ claim_procedures.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "claim_source_id": {
+      "type": "string",
+      "description": "→ claim_procedures.claim_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "claims.source_id",
+      "x-type": "ref"
+    },
+    "procedure_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Procedure in procedures.csv this line bills. → claim_procedures.treatment_plan_item_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "procedures.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Procedure in procedures.csv this line bills. → claim_procedures.treatment_plan_item_id"
+    },
+    "line_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.sequence",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.sequence"
+    },
+    "code": {
+      "type": "string",
+      "description": "→ claim_procedures.code",
+      "pattern": "^[A-Za-z0-9.\\-]{1,20}$",
+      "maxLength": 20,
+      "x-type": "code"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.description",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.description"
+    },
+    "service_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.service_date",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.service_date"
+    },
+    "tooth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.tooth_number",
+          "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])$",
+          "x-type": "tooth"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.tooth_number"
+    },
+    "surfaces": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.surface",
+          "pattern": "^(whole|mesial|occlusal|distal|buccal|facial|lingual|incisal)(\\|(whole|mesial|occlusal|distal|buccal|facial|lingual|incisal))*$",
+          "x-type": "enum_list"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.surface"
+    },
+    "provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.provider_id"
+    },
+    "fee": {
+      "type": "string",
+      "description": "Billed. → claim_procedures.fee",
+      "pattern": "^\\d+(\\.\\d{1,2})?$",
+      "x-type": "money"
+    },
+    "insurance_estimate": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.ins_estimate",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.ins_estimate"
+    },
+    "allowed_amount": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.allowed_amount",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.allowed_amount"
+    },
+    "deductible": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Deductible applied by the payer. → claim_procedures.deductible",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Deductible applied by the payer. → claim_procedures.deductible"
+    },
+    "insurance_paid": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.insurance_pay",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.insurance_pay"
+    },
+    "writeoff": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.writeoff",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.writeoff"
+    },
+    "patient_portion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claim_procedures.patient_responsibility",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claim_procedures.patient_responsibility"
+    },
+    "remarks": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Payer remark codes / text. → claim_procedures.remarks",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Payer remark codes / text. → claim_procedures.remarks"
+    }
+  },
+  "required": [
+    "source_id",
+    "claim_source_id",
+    "code",
+    "fee"
+  ],
+  "additionalProperties": false
+}

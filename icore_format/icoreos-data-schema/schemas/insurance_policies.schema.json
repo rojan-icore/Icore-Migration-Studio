@@ -1,0 +1,566 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:insurance_policies.schema.json",
+  "title": "insurance_policies.csv",
+  "description": "One row per patient per coverage (primary, secondary…). Target table: insurance_policies. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/insurance_policies.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "payer_source_id",
+    "plan_source_id",
+    "rank",
+    "member_id",
+    "group_number",
+    "group_name",
+    "status",
+    "plan_type",
+    "network_status",
+    "effective_date",
+    "termination_date",
+    "subscriber_relationship",
+    "subscriber_source_id",
+    "subscriber_first_name",
+    "subscriber_last_name",
+    "subscriber_dob",
+    "subscriber_gender",
+    "cob_type",
+    "annual_max",
+    "annual_max_used",
+    "deductible",
+    "deductible_met",
+    "ortho_max",
+    "ortho_max_used",
+    "coinsurance_preventive",
+    "coinsurance_basic",
+    "coinsurance_major",
+    "benefit_renewal_month",
+    "fee_schedule_name",
+    "assignment_of_benefits",
+    "release_info",
+    "plan_note"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "payer_source_id",
+      "references": "payers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "plan_source_id",
+      "references": "insurance_plans.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "subscriber_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ insurance_policies.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "The covered patient. → insurance_policies.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "payer_source_id": {
+      "type": "string",
+      "description": "→ insurance_policies.payer_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "payers.source_id",
+      "x-type": "ref"
+    },
+    "plan_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.plan_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "insurance_plans.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.plan_id"
+    },
+    "rank": {
+      "type": "string",
+      "description": "→ insurance_policies.rank",
+      "enum": [
+        "primary",
+        "secondary",
+        "tertiary",
+        "alternate"
+      ],
+      "x-type": "enum"
+    },
+    "member_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Subscriber ID on the card. → insurance_policies.member_id",
+          "maxLength": 256,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Subscriber ID on the card. → insurance_policies.member_id"
+    },
+    "group_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.group_number",
+          "maxLength": 256,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.group_number"
+    },
+    "group_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.group_name",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.group_name"
+    },
+    "status": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `active` when there is no termination date. → insurance_policies.status",
+          "enum": [
+            "active",
+            "pending",
+            "terminated",
+            "unknown"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `active` when there is no termination date. → insurance_policies.status"
+    },
+    "plan_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.plan_type",
+          "enum": [
+            "ppo",
+            "dhmo",
+            "epo",
+            "indemnity",
+            "discount",
+            "medicaid",
+            "medicare",
+            "tricare",
+            "self_pay",
+            "other",
+            "unknown"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.plan_type"
+    },
+    "network_status": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.network_status",
+          "enum": [
+            "in_network",
+            "out_of_network",
+            "unknown"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.network_status"
+    },
+    "effective_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.effective_date",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.effective_date"
+    },
+    "termination_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.termination_date",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.termination_date"
+    },
+    "subscriber_relationship": {
+      "type": "string",
+      "description": "Patient's relationship to the subscriber. → insurance_policies.subscriber_relationship",
+      "enum": [
+        "self",
+        "spouse",
+        "child",
+        "other"
+      ],
+      "x-type": "enum"
+    },
+    "subscriber_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Subscriber's row in patients.csv. Required unless relationship is `self` or the subscriber name/DOB columns are filled. → insurance_policies.subscriber_patient_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "patients.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Subscriber's row in patients.csv. Required unless relationship is `self` or the subscriber name/DOB columns are filled. → insurance_policies.subscriber_patient_id"
+    },
+    "subscriber_first_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Only when the subscriber is not in patients.csv. → insurance_policies.subscriber_first_name",
+          "maxLength": 120,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Only when the subscriber is not in patients.csv. → insurance_policies.subscriber_first_name"
+    },
+    "subscriber_last_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.subscriber_last_name",
+          "maxLength": 120,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.subscriber_last_name"
+    },
+    "subscriber_dob": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.subscriber_dob",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.subscriber_dob"
+    },
+    "subscriber_gender": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.subscriber_gender",
+          "enum": [
+            "male",
+            "female",
+            "other",
+            "unknown"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.subscriber_gender"
+    },
+    "cob_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `standard`. → insurance_policies.cob_type",
+          "enum": [
+            "standard",
+            "non_duplication",
+            "carve_out"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `standard`. → insurance_policies.cob_type"
+    },
+    "annual_max": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Overrides the plan's. → insurance_policies.annual_max",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Overrides the plan's. → insurance_policies.annual_max"
+    },
+    "annual_max_used": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Used this benefit year at cut-over. → insurance_policies.annual_max_used",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Used this benefit year at cut-over. → insurance_policies.annual_max_used"
+    },
+    "deductible": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.deductible",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.deductible"
+    },
+    "deductible_met": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Met this benefit year at cut-over. → insurance_policies.deductible_met",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Met this benefit year at cut-over. → insurance_policies.deductible_met"
+    },
+    "ortho_max": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.ortho_max",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.ortho_max"
+    },
+    "ortho_max_used": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.ortho_max_used",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.ortho_max_used"
+    },
+    "coinsurance_preventive": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.coinsurance_preventive",
+          "pattern": "^(100|[1-9]?\\d)$",
+          "x-type": "percent"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.coinsurance_preventive"
+    },
+    "coinsurance_basic": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.coinsurance_basic",
+          "pattern": "^(100|[1-9]?\\d)$",
+          "x-type": "percent"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.coinsurance_basic"
+    },
+    "coinsurance_major": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.coinsurance_major",
+          "pattern": "^(100|[1-9]?\\d)$",
+          "x-type": "percent"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.coinsurance_major"
+    },
+    "benefit_renewal_month": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "1–12. → insurance_policies.benefit_renewal_month",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "1–12. → insurance_policies.benefit_renewal_month"
+    },
+    "fee_schedule_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.fee_schedule_name",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.fee_schedule_name"
+    },
+    "assignment_of_benefits": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.assignment_of_benefits",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.assignment_of_benefits"
+    },
+    "release_info": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.release_info",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.release_info"
+    },
+    "plan_note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ insurance_policies.plan_note",
+          "maxLength": 10000,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ insurance_policies.plan_note"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "payer_source_id",
+    "rank",
+    "subscriber_relationship"
+  ],
+  "additionalProperties": false
+}

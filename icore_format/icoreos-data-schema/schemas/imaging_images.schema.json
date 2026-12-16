@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:imaging_images.schema.json",
+  "title": "imaging_images.csv",
+  "description": "Each image file in an exam. Target table: documents + imaging_document_references. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/imaging_images.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "exam_source_id",
+    "patient_source_id",
+    "file_path",
+    "modality",
+    "teeth",
+    "mount_position",
+    "acquired_at",
+    "mime_type",
+    "sha256"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "exam_source_id",
+      "references": "imaging_exams.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Image ID in the imaging system. → documents.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "exam_source_id": {
+      "type": "string",
+      "description": "→ imaging_document_references.exam_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "imaging_exams.source_id",
+      "x-type": "ref"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "Must match the exam's patient. → documents.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "file_path": {
+      "type": "string",
+      "description": "e.g. `files/imaging/P1001/EX-1/BW-R.dcm`. → documents.storage_key",
+      "pattern": "^files/[^\\\\]+$",
+      "maxLength": 1024,
+      "x-type": "path"
+    },
+    "modality": {
+      "type": "string",
+      "description": "→ documents.kind / imaging_exams.modalities",
+      "enum": [
+        "intraoral_xray",
+        "bitewing",
+        "periapical",
+        "pano",
+        "ceph",
+        "cbct",
+        "intraoral_photo",
+        "extraoral_photo",
+        "other"
+      ],
+      "x-type": "enum"
+    },
+    "teeth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Teeth visible in the image. → imaging_exams.tooth_numbers",
+          "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])(\\|(?:[1-9]|[12][0-9]|3[0-2]|[A-T]))*$",
+          "x-type": "tooth_list"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Teeth visible in the image. → imaging_exams.tooth_numbers"
+    },
+    "mount_position": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Slot in the mount template. → documents.metadata",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Slot in the mount template. → documents.metadata"
+    },
+    "acquired_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Defaults to the exam date. → documents.created_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+          "x-type": "datetime"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Defaults to the exam date. → documents.created_at"
+    },
+    "mime_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "e.g. `application/dicom`, `image/jpeg`. → documents.mime",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "e.g. `application/dicom`, `image/jpeg`. → documents.mime"
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ documents.content_sha256",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-type": "sha256"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ documents.content_sha256"
+    }
+  },
+  "required": [
+    "source_id",
+    "exam_source_id",
+    "patient_source_id",
+    "file_path",
+    "modality"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:perio_measurements.schema.json",
+  "title": "perio_measurements.csv",
+  "description": "Perio charting: one row per exam × tooth × site (6 sites per tooth). Target table: perio_measurements. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/perio_measurements.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "exam_source_id",
+    "patient_source_id",
+    "exam_date",
+    "provider_source_id",
+    "tooth",
+    "site",
+    "pocket_depth",
+    "recession",
+    "bleeding",
+    "suppuration",
+    "plaque",
+    "calculus",
+    "mgj"
+  ],
+  "x-primary-key": [
+    "exam_source_id",
+    "tooth",
+    "site"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "exam_source_id": {
+      "type": "string",
+      "description": "Groups all rows of one perio exam. → perio_measurements.batch_id",
+      "maxLength": 255,
+      "x-type": "string"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ perio_measurements.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "exam_date": {
+      "type": "string",
+      "description": "→ perio_measurements.exam_at",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "x-type": "date"
+    },
+    "provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ perio_measurements.provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ perio_measurements.provider_id"
+    },
+    "tooth": {
+      "type": "string",
+      "description": "→ perio_measurements.tooth_number",
+      "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])$",
+      "x-type": "tooth"
+    },
+    "site": {
+      "type": "string",
+      "description": "→ perio_measurements.site",
+      "enum": [
+        "mesial_buccal",
+        "buccal",
+        "distal_buccal",
+        "mesial_lingual",
+        "lingual",
+        "distal_lingual"
+      ],
+      "x-type": "enum"
+    },
+    "pocket_depth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "mm. → perio_measurements.pocket_depth",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "mm. → perio_measurements.pocket_depth"
+    },
+    "recession": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "mm (gingival margin; negative = hyperplasia). → perio_measurements.recession",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "mm (gingival margin; negative = hyperplasia). → perio_measurements.recession"
+    },
+    "bleeding": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ perio_measurements.bleeding",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ perio_measurements.bleeding"
+    },
+    "suppuration": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ perio_measurements.suppuration",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ perio_measurements.suppuration"
+    },
+    "plaque": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ perio_measurements.plaque",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ perio_measurements.plaque"
+    },
+    "calculus": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ perio_measurements.calculus",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ perio_measurements.calculus"
+    },
+    "mgj": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Mucogingival junction, mm. → perio_measurements.mgj",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Mucogingival junction, mm. → perio_measurements.mgj"
+    }
+  },
+  "required": [
+    "exam_source_id",
+    "patient_source_id",
+    "exam_date",
+    "tooth",
+    "site"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:appointments.schema.json",
+  "title": "appointments.csv",
+  "description": "Past and future visits, plus schedule blocks (rows with no patient). Target table: appointments. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/appointments.csv",
+  "x-required-file": true,
+  "x-columns": [
+    "source_id",
+    "location_source_id",
+    "patient_source_id",
+    "provider_source_id",
+    "hygienist_source_id",
+    "operatory_source_id",
+    "start_at",
+    "end_at",
+    "status",
+    "cancelled_at",
+    "cancellation_reason",
+    "confirmed",
+    "block_label",
+    "color",
+    "notes",
+    "primary_policy_source_id"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "hygienist_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "operatory_source_id",
+      "references": "operatories.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "primary_policy_source_id",
+      "references": "insurance_policies.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ appointments.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "location_source_id": {
+      "type": "string",
+      "description": "→ appointments.location_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "locations.source_id",
+      "x-type": "ref"
+    },
+    "patient_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Blank only for a schedule block (lunch, meeting). → appointments.patient_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "patients.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Blank only for a schedule block (lunch, meeting). → appointments.patient_id"
+    },
+    "provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Dentist or hygienist the visit is booked with. → appointments.provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Dentist or hygienist the visit is booked with. → appointments.provider_id"
+    },
+    "hygienist_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Second provider (e.g. hygienist on a doctor visit). → appointments.assistant_provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Second provider (e.g. hygienist on a doctor visit). → appointments.assistant_provider_id"
+    },
+    "operatory_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ appointments.operatory_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "operatories.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ appointments.operatory_id"
+    },
+    "start_at": {
+      "type": "string",
+      "description": "→ appointments.start_at",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+      "x-type": "datetime"
+    },
+    "end_at": {
+      "type": "string",
+      "description": "Must be after `start_at`. → appointments.end_at",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+      "x-type": "datetime"
+    },
+    "status": {
+      "type": "string",
+      "description": "Past visits whose outcome the source never recorded: `outcome_unknown` (not `no_show`). → appointments.status",
+      "enum": [
+        "scheduled",
+        "confirmed",
+        "checked_in",
+        "in_chair",
+        "completed",
+        "checked_out",
+        "cancelled",
+        "no_show",
+        "pending_reschedule",
+        "outcome_unknown",
+        "ready",
+        "financial_consult"
+      ],
+      "x-type": "enum"
+    },
+    "cancelled_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ appointments.cancelled_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+          "x-type": "datetime"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ appointments.cancelled_at"
+    },
+    "cancellation_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ appointments.cancellation_note",
+          "maxLength": 500,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ appointments.cancellation_note"
+    },
+    "confirmed": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ appointments.status (confirmed)",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ appointments.status (confirmed)"
+    },
+    "block_label": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Text for a schedule block (no patient). → appointments.block_details",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Text for a schedule block (no patient). → appointments.block_details"
+    },
+    "color": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "`#RRGGBB`. → appointments.color_hex",
+          "maxLength": 7,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "`#RRGGBB`. → appointments.color_hex"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Appointment note. → appointments.notes",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Appointment note. → appointments.notes"
+    },
+    "primary_policy_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Coverage billed for this visit. → appointments.insurance_policy_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "insurance_policies.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Coverage billed for this visit. → appointments.insurance_policy_id"
+    }
+  },
+  "required": [
+    "source_id",
+    "location_source_id",
+    "start_at",
+    "end_at",
+    "status"
+  ],
+  "additionalProperties": false
+}

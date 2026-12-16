@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:locations.schema.json",
+  "title": "locations.csv",
+  "description": "Each physical office. Everything else is placed in one of these. Target table: locations. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/locations.csv",
+  "x-required-file": true,
+  "x-columns": [
+    "source_id",
+    "name",
+    "timezone",
+    "address_line1",
+    "address_line2",
+    "city",
+    "state",
+    "zip",
+    "phone",
+    "fax",
+    "email",
+    "npi",
+    "tax_id",
+    "taxonomy_code",
+    "archived"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Office ID in the source system (≤64 characters). → locations.pms_clinic_id",
+      "maxLength": 64,
+      "minLength": 1,
+      "x-type": "id"
+    },
+    "name": {
+      "type": "string",
+      "description": "Office name as patients see it. → locations.name",
+      "maxLength": 128,
+      "x-type": "string"
+    },
+    "timezone": {
+      "type": "string",
+      "description": "Office timezone. Used to read every wall-clock datetime for this office. → locations.timezone",
+      "pattern": "^[A-Za-z]+(/[A-Za-z0-9_+\\-]+)+$|^UTC$",
+      "x-type": "timezone"
+    },
+    "address_line1": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.address_line1",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.address_line1"
+    },
+    "address_line2": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.address_line2",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.address_line2"
+    },
+    "city": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.city",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.city"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.state",
+          "pattern": "^[A-Z]{2}$",
+          "x-type": "state"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.state"
+    },
+    "zip": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.zip",
+          "pattern": "^\\d{5}(-\\d{4})?$",
+          "x-type": "zip"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.zip"
+    },
+    "phone": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.phone",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.phone"
+    },
+    "fax": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.fax",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.fax"
+    },
+    "email": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.email",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 255,
+          "x-type": "email"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.email"
+    },
+    "npi": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Type 2 (group) NPI, 10 digits. → locations.npi",
+          "maxLength": 10,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Type 2 (group) NPI, 10 digits. → locations.npi"
+    },
+    "tax_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "TIN/EIN as billed. → locations.tax_id",
+          "maxLength": 16,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "TIN/EIN as billed. → locations.tax_id"
+    },
+    "taxonomy_code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ locations.taxonomy_code",
+          "maxLength": 10,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ locations.taxonomy_code"
+    },
+    "archived": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "`true` if the office is closed. → locations.archived_at",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "`true` if the office is closed. → locations.archived_at"
+    }
+  },
+  "required": [
+    "source_id",
+    "name",
+    "timezone"
+  ],
+  "additionalProperties": false
+}

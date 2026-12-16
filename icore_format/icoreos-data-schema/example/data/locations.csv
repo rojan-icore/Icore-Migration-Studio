@@ -1,0 +1,2 @@
+source_id,name,timezone,address_line1,address_line2,city,state,zip,phone,fax,email,npi,tax_id,taxonomy_code,archived
+1,Sample Family Dental,America/Chicago,742 Oak Street,,Austin,TX,78701,5125550100,,,1234567893,74-1234567,,

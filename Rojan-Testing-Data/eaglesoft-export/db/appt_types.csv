@@ -1,0 +1,5 @@
+type_id,description,appt_minutes,type_color
+1,Hygiene,60,32768
+2,Restorative,60,255
+3,New Patient,60,16711680
+4,Emergency,30,65535

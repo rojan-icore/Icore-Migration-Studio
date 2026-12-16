@@ -1,0 +1,8 @@
+alert_id,description,alert_type,warn_user
+1,Allergy - Penicillin,2,Y
+2,Allergy - Latex,2,Y
+3,Premedicate - artificial heart valve,2,Y
+4,Diabetes Type 2,2,Y
+5,Blood thinner - Warfarin,2,Y
+6,High blood pressure,2,Y
+7,Allergy - Codeine,2,Y

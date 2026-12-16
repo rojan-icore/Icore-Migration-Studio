@@ -1,0 +1,676 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:patients.schema.json",
+  "title": "patients.csv",
+  "description": "One row per person, including guarantors and subscribers who are not patients themselves (`patient_status` = `non_patient`). Target table: patients. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/patients.csv",
+  "x-required-file": true,
+  "x-columns": [
+    "source_id",
+    "chart_number",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "preferred_name",
+    "date_of_birth",
+    "gender",
+    "marital_status",
+    "patient_status",
+    "email",
+    "phone_mobile",
+    "phone_home",
+    "phone_work",
+    "address_line1",
+    "address_line2",
+    "city",
+    "state",
+    "zip",
+    "preferred_language",
+    "preferred_channel",
+    "do_not_text",
+    "do_not_call",
+    "do_not_email",
+    "primary_location_source_id",
+    "preferred_provider_source_id",
+    "preferred_hygienist_source_id",
+    "guarantor_source_id",
+    "guarantor_relationship",
+    "referral_source",
+    "emergency_contact_name",
+    "emergency_contact_relation",
+    "emergency_contact_phone",
+    "primary_physician_name",
+    "primary_physician_phone",
+    "pharmacy_name",
+    "pharmacy_phone",
+    "ssn",
+    "first_visit_date",
+    "notes"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "primary_location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "preferred_provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "preferred_hygienist_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "guarantor_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [
+    [
+      "chart_number"
+    ]
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Patient ID in the source system. → patients.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "chart_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Chart number staff search by. Unique if given. → patients.chart_number",
+          "maxLength": 32,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Chart number staff search by. Unique if given. → patients.chart_number"
+    },
+    "first_name": {
+      "type": "string",
+      "description": "→ patients.first_name",
+      "maxLength": 128,
+      "x-type": "string"
+    },
+    "middle_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.middle_name",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.middle_name"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "→ patients.last_name",
+      "maxLength": 128,
+      "x-type": "string"
+    },
+    "preferred_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.preferred_name",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.preferred_name"
+    },
+    "date_of_birth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Strongly expected for every real patient. → patients.date_of_birth",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Strongly expected for every real patient. → patients.date_of_birth"
+    },
+    "gender": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.gender",
+          "enum": [
+            "male",
+            "female",
+            "other",
+            "unknown"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.gender"
+    },
+    "marital_status": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.marital_status",
+          "enum": [
+            "single",
+            "married",
+            "divorced",
+            "widowed",
+            "separated",
+            "other",
+            "unknown"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.marital_status"
+    },
+    "patient_status": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `active`. → patients.patient_status",
+          "enum": [
+            "active",
+            "inactive",
+            "prospect",
+            "non_patient",
+            "deceased",
+            "archived"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `active`. → patients.patient_status"
+    },
+    "email": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.email",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 255,
+          "x-type": "email"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.email"
+    },
+    "phone_mobile": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.phones / patient_phones",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.phones / patient_phones"
+    },
+    "phone_home": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.phones / patient_phones",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.phones / patient_phones"
+    },
+    "phone_work": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.phones / patient_phones",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.phones / patient_phones"
+    },
+    "address_line1": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.address_line1",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.address_line1"
+    },
+    "address_line2": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.address_line2",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.address_line2"
+    },
+    "city": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.city",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.city"
+    },
+    "state": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.state",
+          "pattern": "^[A-Z]{2}$",
+          "x-type": "state"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.state"
+    },
+    "zip": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.zip",
+          "pattern": "^\\d{5}(-\\d{4})?$",
+          "x-type": "zip"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.zip"
+    },
+    "preferred_language": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `english`. → patients.preferred_language",
+          "enum": [
+            "english",
+            "spanish",
+            "vietnamese",
+            "mandarin",
+            "punjabi",
+            "hindi",
+            "arabic",
+            "russian",
+            "tagalog",
+            "korean",
+            "portuguese"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `english`. → patients.preferred_language"
+    },
+    "preferred_channel": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.preferred_channel",
+          "enum": [
+            "sms",
+            "email",
+            "phone"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.preferred_channel"
+    },
+    "do_not_text": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.do_not_text",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.do_not_text"
+    },
+    "do_not_call": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.do_not_call",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.do_not_call"
+    },
+    "do_not_email": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.do_not_email",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.do_not_email"
+    },
+    "primary_location_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Home office. → patient_locations",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "locations.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Home office. → patient_locations"
+    },
+    "preferred_provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Primary dentist. → patients.preferred_provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Primary dentist. → patients.preferred_provider_id"
+    },
+    "preferred_hygienist_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_provider_preferences",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_provider_preferences"
+    },
+    "guarantor_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Person responsible for the bill. Blank or own `source_id` = self. → patients.guarantor_patient_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "patients.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Person responsible for the bill. Blank or own `source_id` = self. → patients.guarantor_patient_id"
+    },
+    "guarantor_relationship": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Patient's relationship to the guarantor. → patients.guarantor_relationship_type",
+          "enum": [
+            "self",
+            "spouse",
+            "child",
+            "other"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Patient's relationship to the guarantor. → patients.guarantor_relationship_type"
+    },
+    "referral_source": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.referral_source",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.referral_source"
+    },
+    "emergency_contact_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.emergency_contact_name",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.emergency_contact_name"
+    },
+    "emergency_contact_relation": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.emergency_contact_relation",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.emergency_contact_relation"
+    },
+    "emergency_contact_phone": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.emergency_contact_phone",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.emergency_contact_phone"
+    },
+    "primary_physician_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.primary_physician_name",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.primary_physician_name"
+    },
+    "primary_physician_phone": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.primary_physician_phone",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.primary_physician_phone"
+    },
+    "pharmacy_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.pharmacy_name",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.pharmacy_name"
+    },
+    "pharmacy_phone": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.pharmacy_phone",
+          "pattern": "^\\d{10}$",
+          "x-type": "phone"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.pharmacy_phone"
+    },
+    "ssn": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "9 digits, no dashes. Stored encrypted; only the last 4 are shown. Leave blank unless the practice needs it. → patients.ssn_encrypted / ssn_last4",
+          "maxLength": 9,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "9 digits, no dashes. Stored encrypted; only the last 4 are shown. Leave blank unless the practice needs it. → patients.ssn_encrypted / ssn_last4"
+    },
+    "first_visit_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patients.created_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patients.created_at"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "General patient note. → patients.notes",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "General patient note. → patients.notes"
+    }
+  },
+  "required": [
+    "source_id",
+    "first_name",
+    "last_name"
+  ],
+  "additionalProperties": false
+}

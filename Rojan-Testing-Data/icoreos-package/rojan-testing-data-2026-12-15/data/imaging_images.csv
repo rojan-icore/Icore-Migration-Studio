@@ -1,0 +1,5 @@
+source_id,exam_source_id,patient_source_id,file_path,modality,teeth,mount_position,acquired_at,mime_type,sha256
+IMG-1,EX-1029,1029,files/imaging/1029/EX-1029/img-1.jpg,periapical,19,1,2026-03-09T09:01:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58
+IMG-2,EX-1029,1029,files/imaging/1029/EX-1029/img-2.jpg,bitewing,2|3|4|5|28|29|30|31,2,2026-03-09T09:02:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58
+IMG-3,EX-1030,1030,files/imaging/1030/EX-1030/img-3.jpg,pano,,3,2026-03-09T09:03:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58
+IMG-4,EX-1027,1027,files/imaging/1027/EX-1027/img-4.jpg,bitewing,12|13|14|15|18|19|20|21,4,2026-03-09T09:04:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58

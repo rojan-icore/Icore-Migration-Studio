@@ -1,0 +1,2 @@
+source_id,patient_source_id,policy_source_id,location_source_id,status,service_date,submitted_at,total_amount,paid_amount,rendering_provider_source_id,billing_provider_source_id,primary_claim_source_id,payer_claim_number,pms_claim_number,prior_authorization_number,place_of_service,filing_code,narrative,remarks,denial_reason,closed_at
+CL-900,P1001,POL-2,1,paid,2026-11-03,2026-11-03T17:05:00,270,188,DR1,DR1,,2026310000123,900,,11,dental,,,,

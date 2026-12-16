@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:patient_notes.schema.json",
+  "title": "patient_notes.csv",
+  "description": "Non-clinical account notes (billing, family, pop-ups, communication log). Target table: patient_notes. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/patient_notes.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "category",
+    "content",
+    "created_at",
+    "author_name",
+    "claim_source_id",
+    "appointment_source_id",
+    "pinned"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "claim_source_id",
+      "references": "claims.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "appointment_source_id",
+      "references": "appointments.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ patient_notes.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ patient_notes.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "category": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `general`. `popup` shows when the chart opens. → patient_notes.category",
+          "enum": [
+            "general",
+            "administrative",
+            "billing",
+            "clinical_flag",
+            "family",
+            "legal",
+            "popup",
+            "hyg_recall",
+            "pending_treatment_followup",
+            "communication",
+            "personal"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `general`. `popup` shows when the chart opens. → patient_notes.category"
+    },
+    "content": {
+      "type": "string",
+      "description": "→ patient_notes.content",
+      "maxLength": 65535,
+      "x-type": "string"
+    },
+    "created_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_notes.created_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+          "x-type": "datetime"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_notes.created_at"
+    },
+    "author_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Name of the staff member who wrote it. → patient_notes.source_author_name_snapshot",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Name of the staff member who wrote it. → patient_notes.source_author_name_snapshot"
+    },
+    "claim_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_notes.claim_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "claims.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_notes.claim_id"
+    },
+    "appointment_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_notes.appointment_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "appointments.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_notes.appointment_id"
+    },
+    "pinned": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_notes.pinned",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_notes.pinned"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "content"
+  ],
+  "additionalProperties": false
+}

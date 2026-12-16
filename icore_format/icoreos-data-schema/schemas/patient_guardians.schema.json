@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:patient_guardians.schema.json",
+  "title": "patient_guardians.csv",
+  "description": "Parents/guardians who may act for a dependent (portal, consent). Both people must be in patients.csv. Target table: patient_guardians. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/patient_guardians.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "guardian_source_id",
+    "dependent_source_id",
+    "access_type",
+    "is_emergency_contact"
+  ],
+  "x-primary-key": [
+    "guardian_source_id",
+    "dependent_source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "guardian_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "dependent_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "guardian_source_id": {
+      "type": "string",
+      "description": "→ patient_guardians.guardian_patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "dependent_source_id": {
+      "type": "string",
+      "description": "→ patient_guardians.dependent_patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "access_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `full`. → patient_guardians.access_type",
+          "enum": [
+            "full",
+            "view_only"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `full`. → patient_guardians.access_type"
+    },
+    "is_emergency_contact": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_guardians.is_emergency_contact",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_guardians.is_emergency_contact"
+    }
+  },
+  "required": [
+    "guardian_source_id",
+    "dependent_source_id"
+  ],
+  "additionalProperties": false
+}

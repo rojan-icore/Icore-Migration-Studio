@@ -1,0 +1,5 @@
+insurance_company_id,name,phone1,address_1,city,state,zipcode,electronic_claims_id,neic_payer_id,status
+1,Bluebonnet Dental PPO,5125550190,PO Box 1001,Austin,TX,78701,BBD01,BBD01,A
+2,Lone Star Dental Mutual,5125550191,PO Box 2002,Dallas,TX,75201,LSD02,LSD02,A
+3,Pecan Valley Indemnity,5125550192,PO Box 3003,San Antonio,TX,78205,PVI03,PVI03,A
+4,Texas Kids Dental Medicaid (Synthetic),5125550193,PO Box 4004,Austin,TX,78701,TKM04,TKM04,A

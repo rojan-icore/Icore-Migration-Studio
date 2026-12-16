@@ -1,0 +1,6 @@
+source_id,patient_source_id,category,content,created_at,author_name,claim_source_id,appointment_source_id,pinned
+880153,1031,billing,"Called Bluebonnet re: denied claim. Prophy frequency 2/yr already used. Pt notified, balance due.",2026-05-20T10:15:00,Casey Morgan,,,
+880154,1009,billing,Statement #3 sent. No response to calls. Consider payment plan.,2026-09-01T14:00:00,Casey Morgan,,,
+880155,1010,popup,Mother speaks Spanish only - use interpreter line. Bring Medicaid card each visit.,2026-03-03T09:00:00,Casey Morgan,,,true
+880156,1024,popup,PREMED REQUIRED before any treatment - amoxicillin 2g 1 hr prior.,2025-02-10T11:30:00,Casey Morgan,,,true
+880157,1007,billing,Pt has credit on account; apply to next visit unless refund requested.,2026-08-15T16:45:00,Casey Morgan,,,

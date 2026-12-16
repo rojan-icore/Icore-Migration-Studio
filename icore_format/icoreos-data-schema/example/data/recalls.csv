@@ -1,0 +1,4 @@
+source_id,patient_source_id,type,interval_months,interval_days,due_date,disabled
+R-1,P1001,prophy,6,,2027-05-03,
+R-2,P1001,bitewings,12,,2027-11-03,
+R-3,P1002,prophy,6,,2027-06-01,

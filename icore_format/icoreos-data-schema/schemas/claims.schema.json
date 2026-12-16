@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:claims.schema.json",
+  "title": "claims.csv",
+  "description": "Insurance claims (not pre-authorizations), with their current status. Target table: claims. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/claims.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "policy_source_id",
+    "location_source_id",
+    "status",
+    "service_date",
+    "submitted_at",
+    "total_amount",
+    "paid_amount",
+    "rendering_provider_source_id",
+    "billing_provider_source_id",
+    "primary_claim_source_id",
+    "payer_claim_number",
+    "pms_claim_number",
+    "prior_authorization_number",
+    "place_of_service",
+    "filing_code",
+    "narrative",
+    "remarks",
+    "denial_reason",
+    "closed_at"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "policy_source_id",
+      "references": "insurance_policies.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "rendering_provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "billing_provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "primary_claim_source_id",
+      "references": "claims.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ claims.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ claims.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "policy_source_id": {
+      "type": "string",
+      "description": "Coverage the claim was sent to. → claims.insurance_policy_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "insurance_policies.source_id",
+      "x-type": "ref"
+    },
+    "location_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.location_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "locations.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.location_id"
+    },
+    "status": {
+      "type": "string",
+      "description": "→ claims.status",
+      "enum": [
+        "draft",
+        "waiting_to_send",
+        "submitted",
+        "in_review",
+        "on_hold",
+        "pending_primary",
+        "approved",
+        "paid",
+        "clearinghouse_accepted",
+        "clearinghouse_rejected",
+        "denied",
+        "appealed",
+        "resubmitted",
+        "closed",
+        "void",
+        "transmitting",
+        "partially_paid",
+        "no_pay",
+        "payer_no_record"
+      ],
+      "x-type": "enum"
+    },
+    "service_date": {
+      "type": "string",
+      "description": "First date of service. → claims.service_date",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "x-type": "date"
+    },
+    "submitted_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.submitted_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+          "x-type": "datetime"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.submitted_at"
+    },
+    "total_amount": {
+      "type": "string",
+      "description": "Billed total; must equal the sum of its lines' `fee`. → claims.total_amount",
+      "pattern": "^\\d+(\\.\\d{1,2})?$",
+      "x-type": "money"
+    },
+    "paid_amount": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Paid so far. → claims.paid_amount",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Paid so far. → claims.paid_amount"
+    },
+    "rendering_provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.rendering_provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.rendering_provider_id"
+    },
+    "billing_provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.billing_provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.billing_provider_id"
+    },
+    "primary_claim_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "For a secondary claim: the primary claim. → claims.primary_claim_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "claims.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "For a secondary claim: the primary claim. → claims.primary_claim_id"
+    },
+    "payer_claim_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Payer's claim control number. → claims.payer_claim_control_number",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Payer's claim control number. → claims.payer_claim_control_number"
+    },
+    "pms_claim_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Claim number shown in the source system. → claims.pms_claim_identifier",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Claim number shown in the source system. → claims.pms_claim_identifier"
+    },
+    "prior_authorization_number": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.prior_authorization_number",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.prior_authorization_number"
+    },
+    "place_of_service": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "2-digit POS code. Default `11`. → claims.place_of_service",
+          "maxLength": 2,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "2-digit POS code. Default `11`. → claims.place_of_service"
+    },
+    "filing_code": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.filing_code",
+          "enum": [
+            "dental",
+            "medical",
+            "medicaid",
+            "other"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.filing_code"
+    },
+    "narrative": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.narrative",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.narrative"
+    },
+    "remarks": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.remarks",
+          "maxLength": 400,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.remarks"
+    },
+    "denial_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.denial_reason",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.denial_reason"
+    },
+    "closed_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ claims.closed_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+          "x-type": "datetime"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ claims.closed_at"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "policy_source_id",
+    "status",
+    "service_date",
+    "total_amount"
+  ],
+  "additionalProperties": false
+}

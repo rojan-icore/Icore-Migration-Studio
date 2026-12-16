@@ -1,0 +1,4 @@
+source_id,claim_source_id,procedure_source_id,line_number,code,description,service_date,tooth,surfaces,provider_source_id,fee,insurance_estimate,allowed_amount,deductible,insurance_paid,writeoff,patient_portion,remarks
+CP-1,CL-900,PR-1,1,D0120,,2026-11-03,,,DR1,65,46,46,0,46,19,0,
+CP-2,CL-900,PR-2,2,D1110,,2026-11-03,,,HY1,120,82,82,0,82,38,0,
+CP-3,CL-900,PR-3,3,D0274,,2026-11-03,,,HY1,85,60,60,0,60,25,0,

@@ -1,0 +1,2 @@
+source_id,patient_source_id,provider_source_id,note_date,service_date,note_type,status,appointment_source_id,procedure_source_ids,tooth,code,content,signed_at
+N-1,P1001,HY1,2026-11-03T10:02:00,2026-11-03,progress,locked,A-500,PR-1|PR-2|PR-3,,,"Prophy, 4BW taken. Light plaque, localized bleeding #3 DL. Caries noted #19 MO, tx planned. OHI given.",2026-11-03T10:05:00

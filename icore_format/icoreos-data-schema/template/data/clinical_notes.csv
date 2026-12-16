@@ -1,0 +1,1 @@
+source_id,patient_source_id,provider_source_id,note_date,service_date,note_type,status,appointment_source_id,procedure_source_ids,tooth,code,content,signed_at

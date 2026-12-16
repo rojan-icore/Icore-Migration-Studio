@@ -1,0 +1,6 @@
+employer_id,name,group_number,group_name,insurance_company_id,lifetime_maximum_yn,lifetime_deductible_yn,maximum_coverage,yearly_deductible,beginning_month,status,fee_schedule,book_id
+1,Acme Logistics,G1001,Acme Logistics,1,N,N,1500.00,50.00,1,A,2,
+2,Hill Country Schools,G2002,Hill Country Schools,1,N,N,2000.00,50.00,1,A,2,
+3,Riverbend Hospital,G3003,Riverbend Hospital,2,N,N,1500.00,75.00,1,A,,
+4,Self-employed (individual),IND-44,Self-employed (individual),3,N,N,1000.00,100.00,1,A,,
+5,Texas Kids Medicaid,MCD,Texas Kids Medicaid,4,N,N,0.00,0.00,1,A,3,

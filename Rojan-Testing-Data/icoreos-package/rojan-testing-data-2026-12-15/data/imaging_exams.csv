@@ -1,0 +1,4 @@
+source_id,patient_source_id,location_source_id,exam_date,imaging_system,template,description
+EX-1029,1029,1,2026-03-09T09:00:00,other,,Synthetic X-rays
+EX-1030,1030,1,2026-03-09T09:00:00,other,,Synthetic X-rays
+EX-1027,1027,1,2026-03-09T09:00:00,other,,Synthetic X-rays

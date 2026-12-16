@@ -1,0 +1,7 @@
+exam_source_id,patient_source_id,exam_date,provider_source_id,tooth,site,pocket_depth,recession,bleeding,suppuration,plaque,calculus,mgj
+PX-1,P1001,2026-11-03,HY1,3,distal_buccal,3,0,false,,,,
+PX-1,P1001,2026-11-03,HY1,3,buccal,2,0,false,,,,
+PX-1,P1001,2026-11-03,HY1,3,mesial_buccal,3,0,true,,,,
+PX-1,P1001,2026-11-03,HY1,3,distal_lingual,4,0,true,,,,
+PX-1,P1001,2026-11-03,HY1,3,lingual,3,0,false,,,,
+PX-1,P1001,2026-11-03,HY1,3,mesial_lingual,3,0,false,,,,

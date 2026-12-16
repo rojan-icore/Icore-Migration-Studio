@@ -1,0 +1,394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:procedures.schema.json",
+  "title": "procedures.csv",
+  "description": "Every procedure: completed work (history), planned/treatment-plan work, and work charted as existing. Completed procedures produce the charges in ledger_transactions.csv. Target table: treatment_plan_items. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/procedures.csv",
+  "x-required-file": true,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "code",
+    "description",
+    "status",
+    "provenance",
+    "fee",
+    "tooth",
+    "teeth",
+    "surfaces",
+    "quadrant_or_arch",
+    "provider_source_id",
+    "location_source_id",
+    "appointment_source_id",
+    "service_date",
+    "planned_date",
+    "phase",
+    "priority",
+    "insurance_estimate",
+    "secondary_insurance_estimate",
+    "patient_estimate",
+    "discount",
+    "material",
+    "note"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "appointment_source_id",
+      "references": "appointments.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ treatment_plan_items.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ treatment_plan_items.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "code": {
+      "type": "string",
+      "description": "→ treatment_plan_items.cdt_code",
+      "pattern": "^[A-Za-z0-9.\\-]{1,20}$",
+      "maxLength": 255,
+      "x-type": "code"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_items.description",
+          "maxLength": 255,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_items.description"
+    },
+    "status": {
+      "type": "string",
+      "description": "`completed` = done here. `proposed`/`accepted`/… = treatment plan. → treatment_plan_items.status",
+      "enum": [
+        "proposed",
+        "presented",
+        "accepted",
+        "declined",
+        "deferred",
+        "scheduled",
+        "completed",
+        "voided"
+      ],
+      "x-type": "enum"
+    },
+    "provenance": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "`pre_existing` = work done elsewhere, charted only. Default `performed_here`. → treatment_plan_items.provenance",
+          "enum": [
+            "performed_here",
+            "pre_existing",
+            "legacy_unadjudicated"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "`pre_existing` = work done elsewhere, charted only. Default `performed_here`. → treatment_plan_items.provenance"
+    },
+    "fee": {
+      "type": "string",
+      "description": "Office fee for this line. → treatment_plan_items.fee",
+      "pattern": "^\\d+(\\.\\d{1,2})?$",
+      "x-type": "money"
+    },
+    "tooth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_items.tooth_number",
+          "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])$",
+          "x-type": "tooth"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_items.tooth_number"
+    },
+    "teeth": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "For multi-tooth work (bridges, quadrant SRP). → treatment_plan_item_regions",
+          "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])(\\|(?:[1-9]|[12][0-9]|3[0-2]|[A-T]))*$",
+          "x-type": "tooth_list"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "For multi-tooth work (bridges, quadrant SRP). → treatment_plan_item_regions"
+    },
+    "surfaces": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_item_regions.surface",
+          "pattern": "^(whole|mesial|occlusal|distal|buccal|facial|lingual|incisal)(\\|(whole|mesial|occlusal|distal|buccal|facial|lingual|incisal))*$",
+          "x-type": "enum_list"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_item_regions.surface"
+    },
+    "quadrant_or_arch": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "`UR`,`UL`,`LR`,`LL`,`U`,`L` when not tooth-specific. → treatment_plan_items.od_tooth_range",
+          "maxLength": 8,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "`UR`,`UL`,`LR`,`LL`,`U`,`L` when not tooth-specific. → treatment_plan_items.od_tooth_range"
+    },
+    "provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Provider who did (or will do) the work. Required when `status` = `completed`. → treatment_plan_items.provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Provider who did (or will do) the work. Required when `status` = `completed`. → treatment_plan_items.provider_id"
+    },
+    "location_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_items.location_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "locations.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_items.location_id"
+    },
+    "appointment_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Visit it was done at / scheduled for. → treatment_plan_items.completed_at_appointment_id / scheduled_at_appointment_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "appointments.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Visit it was done at / scheduled for. → treatment_plan_items.completed_at_appointment_id / scheduled_at_appointment_id"
+    },
+    "service_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Date performed. Required when `status` = `completed`. → treatment_plan_items.service_date",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Date performed. Required when `status` = `completed`. → treatment_plan_items.service_date"
+    },
+    "planned_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Date added to the treatment plan. → treatment_plan_items.charted_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Date added to the treatment plan. → treatment_plan_items.charted_at"
+    },
+    "phase": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Treatment-plan phase/visit number. → treatment_plan_items.phase",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Treatment-plan phase/visit number. → treatment_plan_items.phase"
+    },
+    "priority": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Order within the phase. → treatment_plan_items.sequence",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Order within the phase. → treatment_plan_items.sequence"
+    },
+    "insurance_estimate": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Primary estimate shown on the plan. → treatment_plan_items.insurance_estimate",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Primary estimate shown on the plan. → treatment_plan_items.insurance_estimate"
+    },
+    "secondary_insurance_estimate": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_items.secondary_insurance_estimate",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_items.secondary_insurance_estimate"
+    },
+    "patient_estimate": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_items.patient_estimate",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_items.patient_estimate"
+    },
+    "discount": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_items.discount_amount",
+          "pattern": "^\\d+(\\.\\d{1,2})?$",
+          "x-type": "money"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_items.discount_amount"
+    },
+    "material": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_items.material",
+          "enum": [
+            "gold",
+            "silver",
+            "white"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_items.material"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ treatment_plan_items.note",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ treatment_plan_items.note"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "code",
+    "status",
+    "fee"
+  ],
+  "additionalProperties": false
+}

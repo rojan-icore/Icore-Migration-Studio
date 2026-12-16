@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:perio_tooth_findings.schema.json",
+  "title": "perio_tooth_findings.csv",
+  "description": "Per-tooth perio findings for an exam (mobility, furcation). Target table: perio_tooth_findings. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/perio_tooth_findings.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "exam_source_id",
+    "patient_source_id",
+    "exam_date",
+    "tooth",
+    "mobility",
+    "furcation_buccal",
+    "furcation_lingual",
+    "furcation_mesial",
+    "furcation_distal"
+  ],
+  "x-primary-key": [
+    "exam_source_id",
+    "tooth"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "exam_source_id": {
+      "type": "string",
+      "description": "Same value as in perio_measurements.csv. → perio_tooth_findings.batch_id",
+      "maxLength": 255,
+      "x-type": "string"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ perio_tooth_findings.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "exam_date": {
+      "type": "string",
+      "description": "→ perio_tooth_findings.exam_at",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "x-type": "date"
+    },
+    "tooth": {
+      "type": "string",
+      "description": "→ perio_tooth_findings.tooth_number",
+      "pattern": "^(?:[1-9]|[12][0-9]|3[0-2]|[A-T])$",
+      "x-type": "tooth"
+    },
+    "mobility": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "0–3. → perio_tooth_findings.mobility",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "0–3. → perio_tooth_findings.mobility"
+    },
+    "furcation_buccal": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "0–3. → perio_tooth_findings.furcation_buccal",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "0–3. → perio_tooth_findings.furcation_buccal"
+    },
+    "furcation_lingual": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "0–3. → perio_tooth_findings.furcation_lingual",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "0–3. → perio_tooth_findings.furcation_lingual"
+    },
+    "furcation_mesial": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "0–3. → perio_tooth_findings.furcation_mesial",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "0–3. → perio_tooth_findings.furcation_mesial"
+    },
+    "furcation_distal": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "0–3. → perio_tooth_findings.furcation_distal",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "0–3. → perio_tooth_findings.furcation_distal"
+    }
+  },
+  "required": [
+    "exam_source_id",
+    "patient_source_id",
+    "exam_date",
+    "tooth"
+  ],
+  "additionalProperties": false
+}

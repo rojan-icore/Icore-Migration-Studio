@@ -1,0 +1,2 @@
+source_id,payer_source_id,name,plan_type,group_number,employer_name,fee_schedule_name,annual_max,ortho_max,deductible,family_deductible,coinsurance_preventive,coinsurance_basic,coinsurance_major,benefit_renewal_month,note
+PLAN-55,CAR-7,Acme Corp PPO,ppo,GRP-2201,Acme Corp,Delta PPO,1500,,50,150,100,80,50,1,

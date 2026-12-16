@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:documents.schema.json",
+  "title": "documents.csv",
+  "description": "Scanned and attached files (forms, consents, insurance cards, EOBs, referral letters). Image studies go in imaging_*.csv instead. Target table: documents. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/documents.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "file_path",
+    "filename",
+    "kind",
+    "document_date",
+    "mime_type",
+    "sha256",
+    "location_source_id",
+    "claim_source_id",
+    "appointment_source_id",
+    "note"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "location_source_id",
+      "references": "locations.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "claim_source_id",
+      "references": "claims.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "appointment_source_id",
+      "references": "appointments.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ documents.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Blank only for practice-level documents. → documents.patient_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "patients.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Blank only for practice-level documents. → documents.patient_id"
+    },
+    "file_path": {
+      "type": "string",
+      "description": "e.g. `files/documents/P1001/consent-2024-03-01.pdf`. → documents.storage_key",
+      "pattern": "^files/[^\\\\]+$",
+      "maxLength": 1024,
+      "x-type": "path"
+    },
+    "filename": {
+      "type": "string",
+      "description": "Name shown to staff. → documents.filename",
+      "maxLength": 512,
+      "x-type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "description": "→ documents.kind",
+      "enum": [
+        "xray",
+        "photo",
+        "patient_photo",
+        "intraoral",
+        "pano",
+        "ceph",
+        "video",
+        "intake_form",
+        "patient_record",
+        "consent",
+        "treatment_plan",
+        "insurance_card",
+        "id_card",
+        "referral",
+        "statement",
+        "eob",
+        "prescription",
+        "lab_slip",
+        "perio_chart",
+        "other"
+      ],
+      "x-type": "enum"
+    },
+    "document_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "When the document was created/scanned. → documents.created_at",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})?$",
+          "x-type": "datetime"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "When the document was created/scanned. → documents.created_at"
+    },
+    "mime_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "e.g. `application/pdf`. → documents.mime",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "e.g. `application/pdf`. → documents.mime"
+    },
+    "sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Of the file bytes. → documents.content_sha256",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-type": "sha256"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Of the file bytes. → documents.content_sha256"
+    },
+    "location_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ documents.location_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "locations.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ documents.location_id"
+    },
+    "claim_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ documents.claim_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "claims.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ documents.claim_id"
+    },
+    "appointment_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ documents.appointment_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "appointments.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ documents.appointment_id"
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ documents.note",
+          "maxLength": 65535,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ documents.note"
+    }
+  },
+  "required": [
+    "source_id",
+    "file_path",
+    "filename",
+    "kind"
+  ],
+  "additionalProperties": false
+}

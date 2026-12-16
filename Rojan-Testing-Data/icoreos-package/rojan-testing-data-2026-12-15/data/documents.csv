@@ -1,0 +1,6 @@
+source_id,patient_source_id,file_path,filename,kind,document_date,mime_type,sha256,location_source_id,claim_source_id,appointment_source_id,note
+D-1,1001,files/documents/1001/insurance-card-front.jpg,insurance-card-front.jpg,insurance_card,2026-01-15T10:00:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58,1,,,
+D-2,1002,files/documents/1002/insurance-card-front.jpg,insurance-card-front.jpg,insurance_card,2026-01-15T10:00:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58,1,,,
+D-3,1027,files/documents/1027/insurance-card-front.jpg,insurance-card-front.jpg,insurance_card,2026-01-15T10:00:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58,1,,,
+D-4,1029,files/documents/1029/insurance-card-front.jpg,insurance-card-front.jpg,insurance_card,2026-01-15T10:00:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58,1,,,
+D-5,1030,files/documents/1030/insurance-card-front.jpg,insurance-card-front.jpg,insurance_card,2026-01-15T10:00:00,image/jpeg,59cab4bd55aded8f7a1ac8a5e1e1dfcebe41e78e3c344db81cf7e8301c227a58,1,,,

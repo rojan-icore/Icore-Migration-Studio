@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:providers.schema.json",
+  "title": "providers.csv",
+  "description": "Dentists, hygienists, assistants and billing entities. Every appointment, procedure and note author points here. Target table: providers. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/providers.csv",
+  "x-required-file": true,
+  "x-columns": [
+    "source_id",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "role",
+    "kind",
+    "specialty",
+    "npi",
+    "dea",
+    "state_license",
+    "license_state",
+    "email",
+    "color",
+    "billing_provider_source_id",
+    "location_source_ids",
+    "archived"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "billing_provider_source_id",
+      "references": "providers.csv",
+      "referencesColumn": "source_id"
+    },
+    {
+      "column": "location_source_ids",
+      "references": "locations.csv",
+      "referencesColumn": "source_id",
+      "list": true
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "Provider ID or code in the source system. → providers.source_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "first_name": {
+      "type": "string",
+      "description": "→ providers.first_name",
+      "maxLength": 128,
+      "x-type": "string"
+    },
+    "middle_name": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ providers.middle_name",
+          "maxLength": 128,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ providers.middle_name"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "→ providers.last_name",
+      "maxLength": 128,
+      "x-type": "string"
+    },
+    "role": {
+      "type": "string",
+      "description": "→ providers.role",
+      "enum": [
+        "dentist_owner",
+        "dentist",
+        "hygienist",
+        "assistant"
+      ],
+      "x-type": "enum"
+    },
+    "kind": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `clinician`. Use `billing_entity` for a pay-to/billing-only provider and `non_clinical_staff` for front-desk users who own rows. → providers.kind",
+          "enum": [
+            "clinician",
+            "billing_entity",
+            "non_clinical_staff"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `clinician`. Use `billing_entity` for a pay-to/billing-only provider and `non_clinical_staff` for front-desk users who own rows. → providers.kind"
+    },
+    "specialty": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Default `general`. → providers.specialty",
+          "enum": [
+            "general",
+            "endodontics",
+            "periodontics",
+            "prosthodontics",
+            "oral_surgery",
+            "orthodontics",
+            "pediatric",
+            "other",
+            "unknown"
+          ],
+          "x-type": "enum"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Default `general`. → providers.specialty"
+    },
+    "npi": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Type 1 (individual) NPI, 10 digits. → providers.npi",
+          "maxLength": 10,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Type 1 (individual) NPI, 10 digits. → providers.npi"
+    },
+    "dea": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ providers.dea",
+          "maxLength": 12,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ providers.dea"
+    },
+    "state_license": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "License number. → providers.state_license",
+          "maxLength": 64,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "License number. → providers.state_license"
+    },
+    "license_state": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ providers.license_state",
+          "pattern": "^[A-Z]{2}$",
+          "x-type": "state"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ providers.license_state"
+    },
+    "email": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ providers.email",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "maxLength": 255,
+          "x-type": "email"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ providers.email"
+    },
+    "color": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Schedule colour, `#RRGGBB`. → providers.color",
+          "maxLength": 32,
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Schedule colour, `#RRGGBB`. → providers.color"
+    },
+    "billing_provider_source_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Provider (in this file) that claims bill under. → providers.default_billing_provider_id",
+          "minLength": 1,
+          "maxLength": 200,
+          "x-references": "providers.source_id",
+          "x-type": "ref"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Provider (in this file) that claims bill under. → providers.default_billing_provider_id"
+    },
+    "location_source_ids": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Offices this provider works at, `|`-separated `locations.source_id`s. → provider_locations",
+          "x-type": "string"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Offices this provider works at, `|`-separated `locations.source_id`s. → provider_locations"
+    },
+    "archived": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "`true` if no longer at the practice. → providers.archived_at",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "`true` if no longer at the practice. → providers.archived_at"
+    }
+  },
+  "required": [
+    "source_id",
+    "first_name",
+    "last_name",
+    "role"
+  ],
+  "additionalProperties": false
+}

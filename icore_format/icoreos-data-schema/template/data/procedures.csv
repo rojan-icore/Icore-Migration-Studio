@@ -1,0 +1,1 @@
+source_id,patient_source_id,code,description,status,provenance,fee,tooth,teeth,surfaces,quadrant_or_arch,provider_source_id,location_source_id,appointment_source_id,service_date,planned_date,phase,priority,insurance_estimate,secondary_insurance_estimate,patient_estimate,discount,material,note

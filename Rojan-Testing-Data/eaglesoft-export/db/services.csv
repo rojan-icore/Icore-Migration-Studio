@@ -1,0 +1,32 @@
+service_code,ada_code,description,time_units,status,position_id,fee,submit_on_insurance
+D0120,D0120,Periodic oral evaluation,2,A,1,65.00,Y
+D0140,D0140,Limited oral evaluation - problem focused,2,A,1,85.00,Y
+D0150,D0150,Comprehensive oral evaluation,2,A,1,110.00,Y
+D0180,D0180,Comprehensive periodontal evaluation,2,A,1,120.00,Y
+D0210,D0210,Intraoral - complete series of radiographic images,2,A,1,165.00,Y
+D0220,D0220,Intraoral - periapical first image,2,A,1,35.00,Y
+D0274,D0274,Bitewings - four images,2,A,1,75.00,Y
+D0330,D0330,Panoramic radiographic image,2,A,1,120.00,Y
+D1110,D1110,Prophylaxis - adult,2,A,2,120.00,Y
+D1120,D1120,Prophylaxis - child,2,A,2,85.00,Y
+D1206,D1206,Topical application of fluoride varnish,2,A,2,45.00,Y
+D1351,D1351,Sealant - per tooth,2,A,1,55.00,Y
+D2150,D2150,"Amalgam - two surfaces, primary or permanent",2,A,1,180.00,Y
+D2330,D2330,"Resin-based composite - one surface, anterior",2,A,1,165.00,Y
+D2391,D2391,"Resin-based composite - one surface, posterior",2,A,1,175.00,Y
+D2392,D2392,"Resin-based composite - two surfaces, posterior",2,A,1,210.00,Y
+D2393,D2393,"Resin-based composite - three surfaces, posterior",2,A,1,255.00,Y
+D2740,D2740,Crown - porcelain/ceramic,2,A,1,1250.00,Y
+D2950,D2950,"Core buildup, including any pins when required",2,A,1,285.00,Y
+D3330,D3330,"Endodontic therapy, molar tooth",2,A,1,1150.00,Y
+D4341,D4341,Periodontal scaling and root planing - four or more teeth per quadrant,2,A,2,255.00,Y
+D4910,D4910,Periodontal maintenance,2,A,2,145.00,Y
+D6010,D6010,Surgical placement of implant body: endosteal implant,2,A,1,2200.00,Y
+D6065,D6065,Implant supported porcelain/ceramic crown,2,A,1,1550.00,Y
+D6240,D6240,Pontic - porcelain fused to high noble metal,2,A,1,1150.00,Y
+D6750,D6750,Retainer crown - porcelain fused to high noble metal,2,A,1,1150.00,Y
+D7140,D7140,"Extraction, erupted tooth or exposed root",2,A,1,195.00,Y
+D7210,D7210,"Extraction, erupted tooth requiring removal of bone",2,A,1,325.00,Y
+D9110,D9110,Palliative treatment of dental pain - per visit,2,A,1,95.00,Y
+WHITEN,,In-office whitening (practice code),2,A,1,450.00,N
+NOSHOW,,Missed appointment fee (practice code),2,A,1,50.00,N

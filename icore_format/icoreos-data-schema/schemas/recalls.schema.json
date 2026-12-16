@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:icoreos:import-package:1.0.0:recalls.schema.json",
+  "title": "recalls.csv",
+  "description": "Recall / continuing-care schedule per patient. Target table: patient_recalls. One object = one CSV row; every value is the cell text ('' = empty).",
+  "type": "object",
+  "x-file": "data/recalls.csv",
+  "x-required-file": false,
+  "x-columns": [
+    "source_id",
+    "patient_source_id",
+    "type",
+    "interval_months",
+    "interval_days",
+    "due_date",
+    "disabled"
+  ],
+  "x-primary-key": [
+    "source_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "patient_source_id",
+      "references": "patients.csv",
+      "referencesColumn": "source_id"
+    }
+  ],
+  "x-unique": [],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "description": "→ patient_recalls.id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-type": "id"
+    },
+    "patient_source_id": {
+      "type": "string",
+      "description": "→ patient_recalls.patient_id",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-references": "patients.source_id",
+      "x-type": "ref"
+    },
+    "type": {
+      "type": "string",
+      "description": "→ patient_recalls.type",
+      "enum": [
+        "prophy",
+        "perio_maint",
+        "exam",
+        "pano",
+        "fmx",
+        "bitewings"
+      ],
+      "x-type": "enum"
+    },
+    "interval_months": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Give months or days. → patient_recalls.interval_months",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Give months or days. → patient_recalls.interval_months"
+    },
+    "interval_days": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_recalls.interval_days",
+          "pattern": "^-?\\d+$",
+          "x-type": "int"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_recalls.interval_days"
+    },
+    "due_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "Next due date in the source. → patient_recalls.source_due_date",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+          "x-type": "date"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "Next due date in the source. → patient_recalls.source_due_date"
+    },
+    "disabled": {
+      "anyOf": [
+        {
+          "type": "string",
+          "description": "→ patient_recalls.disabled",
+          "pattern": "^(true|false)$",
+          "x-type": "bool"
+        },
+        {
+          "const": ""
+        }
+      ],
+      "description": "→ patient_recalls.disabled"
+    }
+  },
+  "required": [
+    "source_id",
+    "patient_source_id",
+    "type"
+  ],
+  "additionalProperties": false
+}

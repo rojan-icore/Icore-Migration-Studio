@@ -1,0 +1,141 @@
+{
+  "spec_version": "1.0.0",
+  "package_id": "sample-family-dental-2026-12-15",
+  "practice": {
+    "name": "Sample Family Dental"
+  },
+  "source": {
+    "system": "other",
+    "version": "n/a",
+    "imaging_system": "dexis"
+  },
+  "extracted_at": "2026-12-15T18:00:00-06:00",
+  "cutover_date": "2026-12-15",
+  "ledger_mode": "full_history",
+  "files": [
+    {
+      "name": "locations.csv",
+      "rows": 1,
+      "sha256": "fc61f6d2065d563605a073c297e08bd3fa521c676845b805c31b15e242072582"
+    },
+    {
+      "name": "providers.csv",
+      "rows": 2,
+      "sha256": "df18bf7375205b7815630727149a2069a73d6344da7a02a46ccb539138132ce5"
+    },
+    {
+      "name": "operatories.csv",
+      "rows": 2,
+      "sha256": "cdcae6a13b12d168539b3dacd6feaf27bed4ec0ba80375b0c812416992f0a7fe"
+    },
+    {
+      "name": "patients.csv",
+      "rows": 3,
+      "sha256": "d1f63b0c13a1229721c8ab1697aeb8c4a4095fa41010d326d07b26e4fba7e2d2"
+    },
+    {
+      "name": "patient_guardians.csv",
+      "rows": 1,
+      "sha256": "011c93cd5d205d50ae270374cc6b3557fdf034f193d9e13fda284effdb570506"
+    },
+    {
+      "name": "payers.csv",
+      "rows": 1,
+      "sha256": "2031669b61f86d1459d697b5f0d9dcbb642ca6a42b723a89e76318f8d70dcafe"
+    },
+    {
+      "name": "insurance_plans.csv",
+      "rows": 1,
+      "sha256": "c5e66bce87e9f5b8ca050bfd715c612198e8bf4273956715773521b7621b1db5"
+    },
+    {
+      "name": "insurance_policies.csv",
+      "rows": 3,
+      "sha256": "afb397fc77704b4873aec9b2c5ffcf3c980ab6d03ca922fa2e4085056e50b074"
+    },
+    {
+      "name": "fee_schedules.csv",
+      "rows": 13,
+      "sha256": "c66c947b1646c78a860cb01cc3d9d52d52f7e4911675b03f810667bf1a0f1265"
+    },
+    {
+      "name": "appointments.csv",
+      "rows": 5,
+      "sha256": "29d176dd5c7c913ac1a3371f48e85651151420ce2471982dad63e4a1f65c25ce"
+    },
+    {
+      "name": "procedures.csv",
+      "rows": 7,
+      "sha256": "7e970eb974f7e9c789fcd71afa6cb74903385d39f5a3a5b03aaf46f340777b7f"
+    },
+    {
+      "name": "claims.csv",
+      "rows": 1,
+      "sha256": "5b2c17c982bc31e6e15708e40b571cc0e98f06addd3d62d0d233aa0fc9421cb1"
+    },
+    {
+      "name": "claim_procedures.csv",
+      "rows": 3,
+      "sha256": "e6766ff0b0b60439bb0cb57c998761186dbfb377921c849a4a3e15a7d294c1f3"
+    },
+    {
+      "name": "ledger_transactions.csv",
+      "rows": 9,
+      "sha256": "97c425fcc665c99130b9cfc7f5803797b9fa6a8fd2aa6c256c1c1e3ed6e6eb9d"
+    },
+    {
+      "name": "tooth_conditions.csv",
+      "rows": 3,
+      "sha256": "a8592d8a4978f569048c2fb7f77d397879ae34d25c8130080700ad8b4d0074d7"
+    },
+    {
+      "name": "perio_measurements.csv",
+      "rows": 6,
+      "sha256": "55a254724576819a167f6ddf0e40a4904ad393de30b11fc416e213f1c2b71045"
+    },
+    {
+      "name": "perio_tooth_findings.csv",
+      "rows": 1,
+      "sha256": "eedf46424fff65498a4880319fc3980e556f941f4b658a920bbac01c2151136e"
+    },
+    {
+      "name": "clinical_notes.csv",
+      "rows": 1,
+      "sha256": "fe65ef281b4a3377381425199deee391de9a6ad5f57d7b20b7a2fb29366e767b"
+    },
+    {
+      "name": "patient_notes.csv",
+      "rows": 2,
+      "sha256": "b3382344cc11b3e23cc597fc4539ed8e36e96499199f219aed332a01856d5596"
+    },
+    {
+      "name": "medical_alerts.csv",
+      "rows": 3,
+      "sha256": "878a5a0458d860801520d4144bc122f202e956dcfb488aa800fb5404271b9562"
+    },
+    {
+      "name": "recalls.csv",
+      "rows": 3,
+      "sha256": "c25d76b1e5ff3bda4deae4dcb378350f28898336d804a1bfa879ef10dc5fb914"
+    },
+    {
+      "name": "documents.csv",
+      "rows": 1,
+      "sha256": "9f4fb7a419cea50691e0c05cda84560c80c016d6e8dbb55af23064182de21225"
+    },
+    {
+      "name": "imaging_exams.csv",
+      "rows": 1,
+      "sha256": "1fed65ab36cfae05c3984ee05297b933de41b57da246f918698925bbb63b571e"
+    },
+    {
+      "name": "imaging_images.csv",
+      "rows": 2,
+      "sha256": "983fc637b7d5e28ec3ea07dc37dd04507c00123edf59794e0c2d36056a4c32e8"
+    }
+  ],
+  "attachments": {
+    "file_count": 3,
+    "total_bytes": 98
+  }
+}
