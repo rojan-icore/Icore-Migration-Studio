@@ -118,6 +118,9 @@ def day(expr: dict) -> dict:
     return op("substring", expr, start=0, length=10)
 
 
+PATIENT_SINCE = op("coalesce", date(c("patient.date_entered")), date(c("patient.first_visit_date")))
+
+
 def same_day(a: dict, b: dict) -> dict:
     return eq(day(a), day(b))
 
@@ -246,7 +249,9 @@ target("patients.csv", source("patient", "patient", "patients.csv", {
         (both(eq(t("patient.prim_responsible_id"), t("patient.responsible_party")), eq(up("patient.prim_relationship"), k("C"))), k("child")),
         default=k("other")),
     "ssn": op("regex_extract", op("concat", c("patient.social_security"), sep=""), pattern=r"^\s*(\d{3}-?\d{2}-?\d{4})\s*$", group=1),
-    "first_visit_date": date(c("patient.first_visit_date")),
+    # createdAt in iCoreOS's Eaglesoft import: date_entered, then first_visit_date. A date after
+    # the import day (a new patient booked ahead) is not a "patient since" date.
+    "first_visit_date": case((op("not", gt(day(PATIENT_SINCE), day(op("as_of")))), PATIENT_SINCE)),
     "notes": t("patient.notes"),
 }, reason="patient table, rules from iCoreOS's Eaglesoft import"))
 

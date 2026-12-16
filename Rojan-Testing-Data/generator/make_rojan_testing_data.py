@@ -132,6 +132,11 @@ def phone():
     return "512555" + f"{R.randint(100, 199):04d}"
 
 
+def entered_on(p):
+    """Eaglesoft's date_entered; iCoreOS's import uses it (then first_visit_date) as the patient-since date."""
+    return p["first_visit"] or date(2020, 1, 1)
+
+
 def person(first, last, dob, sex, *, guarantor=None, rel="self", non_patient=False, **kw):
     pid = str(next_np[0] if non_patient else next_pid[0])
     if non_patient:
@@ -826,7 +831,7 @@ for p in people:
         sec_employer_id=sec["plan"] if sec else "", sec_member_id=sec["member"] if sec else "",
         recall_frequency=(3 if p["perio"] else 6) if not p["non_patient"] else "",
         next_recall_date=es_date(last_visit + timedelta(days=(90 if p["perio"] else 182))) if last_visit and not p["deceased"] else "",
-        first_visit_date=es_date(p["first_visit"]), date_entered=es_date(p["first_visit"] or date(2020, 1, 1)),
+        first_visit_date=es_date(p["first_visit"]), date_entered=es_date(entered_on(p)),
         receive_email="N" if p["dne"] or not p["email"] else "Y", receives_sms="N" if p["dnt"] or not p["cell"] else "Y",
         receive_recalls="N" if p["deceased"] else "Y", preferred_dentist="" if p["non_patient"] else p["pref_dentist"],
         preferred_hygienist="" if p["non_patient"] else p["pref_hyg"], notes=p["notes"], chart_id=p["chart"], fee_level_id=""))
@@ -988,7 +993,7 @@ for p in people:
         preferred_hygienist_source_id="" if p["non_patient"] else p["pref_hyg"], guarantor_source_id=p["guarantor"],
         guarantor_relationship=guarantor_relationship(p), referral_source=p["referral"],
         emergency_contact_name=p["emergency"][0] if p["emergency"] else "", emergency_contact_relation=p["emergency"][1] if p["emergency"] else "",
-        ssn=p["ssn"], first_visit_date=d(p["first_visit"]) if not p["no_history"] or p["first_visit"] < TODAY else "", notes=p["notes"]))
+        ssn=p["ssn"], first_visit_date=d(entered_on(p)) if entered_on(p) <= TODAY else "", notes=p["notes"]))
 for k in (kid1, kid2):
     for g in (dad, mom):
         pkg["patient_guardians.csv"].append(dict(guardian_source_id=g["id"], dependent_source_id=k["id"], access_type="full", is_emergency_contact="true"))

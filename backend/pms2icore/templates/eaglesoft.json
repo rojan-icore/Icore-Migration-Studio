@@ -8846,13 +8846,88 @@
        "op": "trim"
       },
       "first_visit_date": {
-       "args": [
+       "cases": [
         {
-         "col": "patient.first_visit_date"
+         "then": {
+          "args": [
+           {
+            "args": [
+             {
+              "col": "patient.date_entered"
+             }
+            ],
+            "format": "auto",
+            "op": "parse_date"
+           },
+           {
+            "args": [
+             {
+              "col": "patient.first_visit_date"
+             }
+            ],
+            "format": "auto",
+            "op": "parse_date"
+           }
+          ],
+          "op": "coalesce"
+         },
+         "when": {
+          "args": [
+           {
+            "args": [
+             {
+              "args": [
+               {
+                "args": [
+                 {
+                  "args": [
+                   {
+                    "col": "patient.date_entered"
+                   }
+                  ],
+                  "format": "auto",
+                  "op": "parse_date"
+                 },
+                 {
+                  "args": [
+                   {
+                    "col": "patient.first_visit_date"
+                   }
+                  ],
+                  "format": "auto",
+                  "op": "parse_date"
+                 }
+                ],
+                "op": "coalesce"
+               }
+              ],
+              "length": 10,
+              "op": "substring",
+              "start": 0
+             },
+             {
+              "args": [
+               {
+                "args": [],
+                "op": "as_of"
+               }
+              ],
+              "length": 10,
+              "op": "substring",
+              "start": 0
+             }
+            ],
+            "op": "gt"
+           }
+          ],
+          "op": "not"
+         }
         }
        ],
-       "format": "auto",
-       "op": "parse_date"
+       "else": {
+        "const": ""
+       },
+       "op": "case"
       },
       "gender": {
        "cases": [

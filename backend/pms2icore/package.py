@@ -78,7 +78,10 @@ def convert(source: Path, output: Path, mapping: dict, files_root: Path | None =
                     writer.writeheader()
                     spec = None if eaglesoft_files and target in eaglesoft_file_stage.OUTPUTS else specs.get(target)
                     if spec:
-                        for row in mapped_rows(spec, store, value_maps, Path(directory), map_stats, as_of_for(mapping)):
+                        rows = mapped_rows(spec, store, value_maps, Path(directory), map_stats, as_of_for(mapping))
+                        if target == "claims.csv":
+                            rows = secondaries_after_primaries(rows)
+                        for row in rows:
                             if target in {"documents.csv", "imaging_images.csv"}:
                                 row = attach(row, target, roots, output, missing, count + 2)
                                 if row is None:
@@ -131,6 +134,22 @@ def location_ref_fields() -> dict[str, list[str]]:
             if field["ref"] == "locations" or field["name"] == "location_source_ids":
                 fields[entity["file"]].append(field["name"])
     return dict(fields)
+
+
+def secondaries_after_primaries(rows):
+    """iCoreOS numbers claims 1, 2, 3... in file order: put each secondary claim right after its primary."""
+    rows = list(rows)
+    primaries = {str(row.get("source_id") or "") for row in rows}
+    follow: defaultdict[str, list] = defaultdict(list)
+    ordered = []
+    for row in rows:
+        primary = str(row.get("primary_claim_source_id") or "")
+        (follow[primary] if primary and primary in primaries else ordered).append(row)
+    for row in ordered:
+        yield row
+        yield from follow.pop(str(row.get("source_id") or ""), [])
+    for rest in follow.values():  # a secondary whose primary is itself a secondary
+        yield from rest
 
 
 def single_location_id(path: Path) -> str:

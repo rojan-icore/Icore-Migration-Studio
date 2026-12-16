@@ -118,3 +118,18 @@ backend/.venv/bin/pytest backend/tests -q
 The default suite uses recorded structured responses and needs no API key. It validates the package against the official validator and compares clinical and financial meaning with the supplied synthetic reference. To run the optional live API smoke test, set `PMS2ICORE_LIVE=1`, set `OPENAI_API_KEY` in `backend/.env`, and run `backend/.venv/bin/pytest backend/tests/test_live.py -q`.
 
 The supplied synthetic source export has no source image or document table or source files. The fixture reference package includes file examples that cannot be reconstructed from the CSVs alone; the converter produces valid empty file CSVs for this fixture. Real exports can use file mapping templates and `--files` for available attachments.
+
+## Dry run through iCoreOS's importer
+
+`tools/icoreos_dry_run.ts` feeds a package to iCoreOS's own import code (`readPackage.ts` and
+`mapPackage.ts`) and stops before the database: nothing is saved anywhere. It reports whether
+iCoreOS accepted the package (its own `file:line` errors if not, never values), the importer's
+counts and, given a reference package, which stored fields differ. Run it from an iCoreOS checkout
+that has the standard-package importer:
+
+    cd <icoreos>/packages/backend
+    ../../node_modules/.bin/tsx <this repo>/backend/tools/icoreos_dry_run.ts <package> [<reference package>]
+
+`tests/test_icoreos_importer.py` runs it on the converted test practice and fails on any
+difference other than the fields the Eaglesoft export does not carry. It finds the checkout through
+`ICOREOS_ROOT` (or `~/Downloads/icoreos/wt-standard-import-package`) and is skipped without one.
